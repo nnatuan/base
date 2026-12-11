@@ -6,10 +6,40 @@
  */
 
 $list_cats = function_exists('get_cat_product_all') ? get_cat_product_all() : [];
+$CI_sb =& get_instance();
+$brand_q = $CI_sb->db->where('nstatus', 1)->order_by('cindex', 'ASC')->get(Fget_ap_table('tbrand_products'));
+$list_brands = ($brand_q && $brand_q->num_rows() > 0) ? $brand_q->result_array() : [];
 $active_type = isset($active_type) ? $active_type : 'all';
 $active_code = isset($active_code) ? $active_code : '';
 ?>
 <aside class="products-sidebar">
+    <?php if (!empty($list_brands)): ?>
+    <div class="sidebar-card" style="margin-bottom: 18px;">
+        <div class="sidebar-title">
+            <i class="fa-solid fa-award"></i>
+            <span>Thương Hiệu Keo Ron</span>
+        </div>
+        <ul class="category-menu-list">
+            <?php foreach ($list_brands as $br):
+                $br_slug = !empty($br['ccode']) ? $br['ccode'] : '';
+                $br_url  = base_url('thuong-hieu/' . $br_slug);
+                $is_br_active = ($active_type === 'brand' && !empty($active_code) && $active_code === $br_slug);
+                $br_count = $CI_sb->db->where('nid_brand_products', (int)$br['nid'])->where('nstatus', 1)->count_all_results(Fget_ap_table('tproducts'));
+            ?>
+                <li class="menu-item-cat">
+                    <a href="<?php echo $br_url; ?>" class="<?php echo $is_br_active ? 'active' : ''; ?>" title="<?php echo htmlspecialchars($br['cbrand_products']); ?>">
+                        <i class="fa-solid fa-certificate"></i>
+                        <span class="cat-name"><?php echo htmlspecialchars($br['cbrand_products']); ?></span>
+                        <?php if ($br_count > 0): ?>
+                            <span class="sidebar-cat-count"><?php echo $br_count; ?></span>
+                        <?php endif; ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+    <?php endif; ?>
+
     <div class="sidebar-card">
         <div class="sidebar-title">
             <i class="fa-solid fa-layer-group"></i>

@@ -1293,21 +1293,118 @@ ul, ol {
     line-height: 1.3;
 }
 
-/* ---------- 6. Social Proof #2 (Reviews) ---------- */
-.basc-reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-bottom: 36px;
+/* ---------- 6. Social Proof #2 (Reviews Carousel 1 Dòng) ---------- */
+.basc-reviews-carousel-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
 }
 
-.basc-review-card {
+.basc-reviews-track-container {
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 4px 18px;
+}
+
+.basc-reviews-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+.basc-reviews-track .basc-review-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: calc((100% - 48px) / 3);
+    box-sizing: border-box;
     background: #FFFFFF;
     border: 1px solid var(--basc-border);
     border-radius: var(--basc-radius-md);
     padding: 26px 22px;
     text-align: center;
     box-shadow: var(--basc-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.basc-reviews-track .basc-review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--basc-shadow-md);
+    border-color: var(--basc-primary-border);
+}
+
+.basc-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1.5px solid var(--basc-border);
+    color: var(--basc-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    transition: all 0.25s ease;
+}
+
+.basc-carousel-arrow:hover {
+    background: var(--basc-primary);
+    border-color: var(--basc-primary);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(140, 5, 1, 0.28);
+}
+
+.basc-carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.basc-carousel-prev {
+    left: -22px;
+}
+
+.basc-carousel-next {
+    right: -22px;
+}
+
+.basc-reviews-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.basc-review-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--basc-radius-pill, 99px);
+    background: #CBD5E1;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.25s ease;
+}
+
+.basc-review-dot:hover {
+    background: #94A3B8;
+}
+
+.basc-review-dot.is-active {
+    width: 26px;
+    background: var(--basc-primary);
 }
 
 .basc-review-avatar {
@@ -1329,6 +1426,7 @@ ul, ol {
     color: var(--basc-text);
     margin: 12px 0 14px;
     font-style: italic;
+    line-height: 1.55;
 }
 
 .basc-review-author {
@@ -1340,6 +1438,40 @@ ul, ol {
 .basc-review-role {
     font-size: 0.8rem;
     color: var(--basc-text-muted);
+}
+
+@media (max-width: 1024px) {
+    .basc-reviews-track .basc-review-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+        min-width: calc((100% - 20px) / 2);
+    }
+    .basc-reviews-track {
+        gap: 20px;
+    }
+    .basc-carousel-prev {
+        left: -12px;
+    }
+    .basc-carousel-next {
+        right: -12px;
+    }
+}
+
+@media (max-width: 640px) {
+    .basc-reviews-track .basc-review-card {
+        flex: 0 0 100%;
+        min-width: 100%;
+    }
+    .basc-carousel-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 0.88rem;
+    }
+    .basc-carousel-prev {
+        left: -8px;
+    }
+    .basc-carousel-next {
+        right: -8px;
+    }
 }
 
 /* ---------- 7. Brand Benefits (Why Choose Us) ---------- */
@@ -1501,10 +1633,11 @@ ul, ol {
 }
 
 .basc-metric-card {
-    background: #FFFFFF;
+    background: #F8FAFC;
     border-radius: var(--basc-radius-md);
     padding: 20px;
     border: 1px solid var(--basc-primary-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .basc-metric-card strong {
@@ -1973,6 +2106,7 @@ ul, ol {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    cursor: pointer;
     transition: var(--basc-transition);
 }
 
@@ -1980,6 +2114,11 @@ ul, ol {
     border-color: var(--basc-primary);
     box-shadow: var(--basc-shadow-md);
     transform: translateY(-4px);
+}
+
+.basc-service-card:hover .basc-service-icon {
+    background: var(--basc-primary);
+    color: #FFFFFF;
 }
 
 .basc-service-icon {
@@ -1992,6 +2131,7 @@ ul, ol {
     align-items: center;
     justify-content: center;
     font-size: 1.4rem;
+    transition: var(--basc-transition);
 }
 
 .basc-service-card h3 {
@@ -1999,6 +2139,18 @@ ul, ol {
     font-weight: 800;
     color: var(--basc-text);
     line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.basc-service-card h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.basc-service-card:hover h3,
+.basc-service-card:hover h3 a {
+    color: var(--basc-primary);
 }
 
 .basc-service-card p {
@@ -2032,6 +2184,156 @@ ul, ol {
 @media (max-width: 768px) {
     .basc-services-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Home News Grid (Tin Tức & Kiến Thức) ---------- */
+.basc-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.basc-news-card {
+    background: #FFFFFF;
+    border: 1px solid var(--basc-border);
+    border-radius: var(--basc-radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--basc-shadow-sm);
+    cursor: pointer;
+    transition: var(--basc-transition);
+}
+
+.basc-news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--basc-shadow-md);
+    border-color: var(--basc-primary-border);
+}
+
+.basc-news-thumb {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.basc-news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.basc-news-card:hover .basc-news-thumb img {
+    transform: scale(1.06);
+}
+
+.basc-news-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFF1F0 0%, #FFE4E2 100%);
+    color: var(--basc-primary);
+    font-size: 2.5rem;
+    opacity: 0.85;
+}
+
+.basc-news-date-badge {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(4px);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--basc-radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.basc-news-body {
+    padding: 20px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.basc-news-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--basc-text);
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.8em;
+    transition: color 0.2s ease;
+}
+
+.basc-news-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.basc-news-card:hover .basc-news-title,
+.basc-news-card:hover .basc-news-title a {
+    color: var(--basc-primary);
+}
+
+.basc-news-excerpt {
+    font-size: 0.88rem;
+    color: var(--basc-text-muted);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 4.1em;
+}
+
+.basc-news-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--basc-border);
+}
+
+.basc-news-link {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--basc-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s ease;
+}
+
+.basc-news-card:hover .basc-news-link {
+    gap: 10px;
+}
+
+@media (max-width: 991px) {
+    .basc-news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .basc-news-grid {
+        grid-template-columns: 1fr;
+    }
+    .basc-news-thumb {
+        height: 190px;
     }
 }
 
@@ -2255,7 +2557,6 @@ ul, ol {
     }
 
     .basc-products-grid,
-    .basc-reviews-grid,
     .basc-footer-grid {
         grid-template-columns: 1fr;
     }
@@ -7748,3 +8049,7420 @@ textarea.form-control-basc {
 
 
 
+
+/* ==========================================================================
+   BASE HOMEPAGE V2 & STICKY BUTTONS (2026-12-07 FUNNEL & UX OVERHAUL)
+   ========================================================================== */
+.basc-home-v2 {
+    background: #FAF8F7;
+    color: #1E293B;
+    padding-bottom: 64px;
+}
+
+.section-pad-v2 {
+    padding: 64px 0 0;
+}
+
+.basc-eyebrow-plain {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8C0501;
+}
+
+.basc-title-v2 {
+    margin: 8px 0 0;
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    font-weight: 900;
+    line-height: 1.24;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+}
+
+.basc-sub-v2 {
+    margin: 8px 0 0;
+    font-size: 0.96rem;
+    color: #475569;
+}
+
+.basc-sec-head-left {
+    margin-bottom: 18px;
+}
+
+.basc-sec-head-center {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 28px;
+}
+
+.basc-sec-head-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.basc-see-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: #8C0501;
+    white-space: nowrap;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.basc-see-all-link:hover {
+    color: #680300;
+    transform: translateX(3px);
+}
+
+/* ---------- 1. Hero Image Banner Slider (Giữ 2 nút nổi trên ảnh) ---------- */
+.basc-hero-image-slider {
+    background: #180909;
+}
+
+.basc-hero-image-slider .basc-slider-container {
+    min-height: 430px;
+    height: 490px;
+}
+
+.basc-slide-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.basc-slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.basc-slide-img-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24, 9, 9, 0.04) 0%, rgba(24, 9, 9, 0.05) 55%, rgba(24, 9, 9, 0.55) 100%);
+    pointer-events: none;
+}
+
+.basc-slide-content-wrap.is-buttons-only {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 74px;
+}
+
+.basc-hero-image-slider .basc-slide-content-wrap:not(.is-buttons-only) {
+    padding-bottom: 68px;
+}
+
+.basc-hero-image-slider .basc-slider-dots {
+    bottom: 56px;
+}
+
+/* ---------- 2. Quick Quote CTA Bar (Phương án C – Thanh gọn 1 dòng) ---------- */
+.basc-quick-quote-wrap {
+    position: relative;
+    z-index: 8;
+    margin-top: -42px;
+}
+
+.basc-quick-quote-card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    box-shadow: 0 18px 46px rgba(140, 5, 1, 0.14), 0 4px 14px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    padding: 14px 18px;
+}
+
+.basc-qq-form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+
+.basc-qq-radios {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.basc-qq-radio {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: 14px;
+    border: 1.5px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #1E293B;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.basc-qq-radio:hover {
+    border-color: #FCA5A5;
+    background: #FFF9F9;
+}
+
+.basc-qq-radio.is-selected {
+    border-color: #8C0501;
+    background: #FFF2F1;
+    box-shadow: 0 2px 8px rgba(140, 5, 1, 0.1);
+}
+
+.basc-qq-dot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 2px solid #CBD5E1;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.basc-qq-radio.is-selected .basc-qq-dot {
+    border: 5px solid #8C0501;
+}
+
+.basc-qq-radio-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.2;
+}
+
+.basc-qq-radio-text strong {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #0F172A;
+    white-space: nowrap;
+}
+
+.basc-qq-radio-text small {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+.basc-qq-field {
+    flex: 1 1 135px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-left: 12px;
+    border-left: 1px solid #E2E8F0;
+}
+
+.basc-qq-field label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    margin: 0;
+}
+
+.basc-qq-field input {
+    width: 100%;
+    height: 30px;
+    border: none;
+    outline: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #0F172A;
+    background: transparent;
+    padding: 0;
+}
+
+.basc-qq-field input::placeholder {
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+.basc-qq-submit {
+    flex: 0 0 auto;
+    height: 48px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: #FFFFFF;
+    font-size: 0.94rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.basc-qq-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42);
+}
+
+.basc-qq-success {
+    align-items: center;
+    gap: 14px;
+    padding: 6px 8px;
+}
+
+.basc-qq-success-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #DCFCE7;
+    color: #16A34A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.basc-qq-success-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.basc-qq-success-text strong {
+    font-size: 1rem;
+    color: #15803D;
+}
+
+.basc-qq-success-text span {
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+.basc-qq-reset {
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #334155;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.basc-qq-trust-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+.basc-qq-trust-line i {
+    color: #16A34A;
+    margin-right: 4px;
+}
+
+.basc-qq-trust-line a {
+    color: #8C0501;
+}
+
+/* ---------- 3. Brand Marquee Bar (Logo đối tác chạy ngang) ---------- */
+.basc-brand-bar-section {
+    padding-top: 26px;
+}
+
+.basc-brand-bar-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.basc-brand-bar-info {
+    flex: 0 0 auto;
+    padding: 14px 24px;
+    border-right: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.basc-brand-bar-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #8C0501;
+}
+
+.basc-brand-bar-sub {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.basc-brand-marquee {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    padding: 12px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.basc-brand-marquee-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: bascBrandMarquee 28s linear infinite;
+}
+
+.basc-brand-marquee:hover .basc-brand-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes bascBrandMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.basc-brand-tile {
+    flex: none;
+    width: 156px;
+    height: 58px;
+    border-radius: 12px;
+    background: #FAF8F7;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    transition: all 0.2s ease;
+}
+
+.basc-brand-tile:hover {
+    background: #FFF2F1;
+    border-color: rgba(140, 5, 1, 0.22);
+    transform: translateY(-2px);
+}
+
+.basc-brand-tile img {
+    max-height: 36px;
+    max-width: 126px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.basc-brand-wordmark {
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1;
+}
+
+/* ---------- 4. Product Listing – Brand Tabs & Cards v2 ---------- */
+.basc-brand-tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 24px;
+}
+
+.basc-brand-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.basc-brand-tab {
+    min-height: 46px;
+    padding: 0 18px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #64748B;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: -1px;
+}
+
+.basc-brand-tab:hover {
+    color: #8C0501;
+}
+
+.basc-brand-tab.is-active {
+    font-weight: 800;
+    color: #8C0501;
+    border-bottom-color: #8C0501;
+}
+
+.basc-products-grid-v2 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.basc-pcard-v2 {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.basc-pcard-v2.is-hidden {
+    display: none !important;
+}
+
+.basc-pcard-v2:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    border-color: rgba(140, 5, 1, 0.3);
+}
+
+.basc-pcard-v2-thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FFF7F6 0%, #F8FAFC 100%);
+    border: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-pcard-v2-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    transition: transform 0.35s ease;
+}
+
+.basc-pcard-v2:hover .basc-pcard-v2-thumb img {
+    transform: scale(1.06);
+}
+
+.basc-pcard-v2-thumb > i {
+    font-size: 3rem;
+    color: #8C0501;
+    opacity: 0.78;
+}
+
+.basc-pcard-chip-auth {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #E4F5EA;
+    color: #146B37;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.basc-pcard-chip-tag {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.basc-pcard-v2-meta {
+    font-size: 0.76rem;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.basc-pcard-v2-meta strong {
+    color: #8C0501;
+    font-weight: 800;
+}
+
+.basc-pcard-v2-name {
+    margin: -2px 0 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #0F172A;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.7em;
+}
+
+.basc-pcard-v2-name a {
+    color: inherit;
+}
+
+.basc-pcard-v2:hover .basc-pcard-v2-name {
+    color: #8C0501;
+}
+
+.basc-pcard-v2-desc {
+    margin: -2px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #64748B;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.9em;
+}
+
+.basc-pcard-v2-price {
+    margin-top: auto;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.basc-pcard-v2-price .basc-price-now {
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: #8C0501;
+}
+
+.basc-pcard-v2-price .basc-price-old {
+    font-size: 0.8rem;
+    color: #94A3B8;
+    text-decoration: line-through;
+}
+
+.basc-pcard-v2-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.basc-btn-cart-v2,
+.basc-btn-quote-v2 {
+    min-height: 40px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.basc-btn-cart-v2 {
+    border: 1.5px solid #1E293B;
+    background: #FFFFFF;
+    color: #1E293B;
+}
+
+.basc-btn-cart-v2:hover {
+    background: #1E293B;
+    color: #FFFFFF;
+}
+
+.basc-btn-quote-v2 {
+    border: 1.5px solid #8C0501;
+    background: #FFF2F1;
+    color: #8C0501;
+}
+
+.basc-btn-quote-v2:hover {
+    background: #8C0501;
+    color: #FFFFFF;
+}
+
+.basc-products-empty {
+    background: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 18px;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.basc-products-empty i {
+    font-size: 2.4rem;
+    color: #94A3B8;
+    margin-bottom: 10px;
+}
+
+.basc-products-empty p {
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+/* ---------- 5. Dịch Vụ Thi Công (Text + Thumb 3 cột + Banner CTA) ---------- */
+.basc-services-thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.basc-srv-thumb-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    color: #1E293B;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.basc-srv-thumb-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    border-color: rgba(140, 5, 1, 0.3);
+    color: #1E293B;
+}
+
+.basc-srv-thumb-media {
+    position: relative;
+    flex: 0 0 138px;
+    min-height: 152px;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.basc-srv-thumb-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.basc-srv-thumb-card:hover .basc-srv-thumb-media img {
+    transform: scale(1.06);
+}
+
+.basc-srv-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #FFF2F1 0%, #FDE2E0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.35rem;
+    color: #8C0501;
+}
+
+.basc-srv-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(140, 5, 1, 0.3);
+}
+
+.basc-srv-thumb-body {
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.basc-srv-pill {
+    align-self: flex-start;
+    background: #FFF2F1;
+    color: #8C0501;
+    font-size: 0.69rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.basc-srv-thumb-body h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #0F172A;
+    transition: color 0.2s ease;
+}
+
+.basc-srv-thumb-card:hover .basc-srv-thumb-body h3 {
+    color: #8C0501;
+}
+
+.basc-srv-check {
+    margin-top: auto;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #15803D;
+}
+
+.basc-srv-more {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #8C0501;
+}
+
+.basc-srv-cta-banner {
+    margin-top: 20px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #180909 0%, #680300 60%, #8C0501 100%);
+    color: #FFFFFF;
+    padding: 22px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.basc-srv-cta-text {
+    flex: 1 1 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.basc-srv-cta-text strong {
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.basc-srv-cta-text span {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.84);
+    line-height: 1.5;
+}
+
+.basc-srv-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------- 6. Showcase TikTok (Frame dọc 9:16) + Overall Rating & Reviews ---------- */
+.basc-tiktok-channel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 0.88rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.basc-tiktok-channel-btn:hover {
+    background: #000000;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.basc-tiktok-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-tiktok-card {
+    margin: 0;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    background: #0F172A;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.basc-tiktok-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+}
+
+.basc-tiktok-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.basc-tiktok-card:hover img {
+    transform: scale(1.04);
+}
+
+.basc-tiktok-fallback-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.4rem;
+    color: rgba(255, 255, 255, 0.22);
+}
+
+.basc-tk-bg-1 { background: linear-gradient(160deg, #334155 0%, #0F172A 100%); }
+.basc-tk-bg-2 { background: linear-gradient(160deg, #57534E 0%, #1C1917 100%); }
+.basc-tk-bg-3 { background: linear-gradient(160deg, #7F1D1D 0%, #180909 100%); }
+.basc-tk-bg-4 { background: linear-gradient(160deg, #0E7490 0%, #0F172A 100%); }
+
+.basc-tiktok-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.88) 100%);
+    pointer-events: none;
+}
+
+.basc-tiktok-top-row {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.basc-tiktok-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+}
+
+.basc-tiktok-ext-link {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.58);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.basc-tiktok-ext-link:hover {
+    background: #8C0501;
+    color: #FFFFFF;
+    transform: scale(1.08);
+}
+
+.basc-tiktok-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.94);
+    color: #180909;
+    font-size: 1.25rem;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+    cursor: pointer;
+    transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.basc-tiktok-card:hover .basc-tiktok-play-btn {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: #FFFFFF;
+}
+
+.basc-tiktok-caption {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 2;
+}
+
+.basc-tiktok-caption strong {
+    font-size: 0.94rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.basc-tiktok-caption span {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+/* Compact Overall Rating + 3 Reviews Row */
+.basc-compact-reviews-row {
+    margin-top: 18px;
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.basc-overall-rating-box {
+    flex: 0 0 250px;
+    background: linear-gradient(150deg, #180909 0%, #8C0501 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.basc-overall-score {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.basc-overall-score span {
+    font-size: 1.35rem;
+    font-weight: 700;
+    opacity: 0.88;
+}
+
+.basc-overall-stars {
+    color: #FBBF24;
+    font-size: 1rem;
+    display: flex;
+    gap: 3px;
+}
+
+.basc-overall-sub {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.4;
+}
+
+.basc-compact-reviews-grid {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-compact-review-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.basc-compact-review-stars {
+    color: #F59E0B;
+    font-size: 0.85rem;
+    display: flex;
+    gap: 2px;
+}
+
+.basc-compact-review-quote {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #475569;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.basc-compact-review-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.basc-compact-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FFF2F1;
+    color: #8C0501;
+    font-weight: 900;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.basc-compact-review-user > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.basc-compact-review-user strong {
+    font-size: 0.86rem;
+    color: #0F172A;
+}
+
+.basc-compact-review-user span {
+    font-size: 0.74rem;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- 7. Phương Án Thi Công (5 Giai Đoạn) ---------- */
+.basc-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-plan-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.basc-plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+}
+
+.basc-plan-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.basc-plan-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.basc-plan-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #FFF5F5 0%, #F1F5F9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: #8C0501;
+}
+
+.basc-plan-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF;
+}
+
+.basc-plan-body {
+    padding: 14px 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.basc-plan-body h3 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 900;
+    line-height: 1.35;
+    color: #0F172A;
+}
+
+.basc-plan-body p {
+    margin: 0;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: #64748B;
+}
+
+.basc-plan-ok {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #15803D;
+}
+
+/* ---------- 8. Vì Sao Nên Chọn Keo Epoxy? (4 Pain Cards + So Sánh) ---------- */
+.basc-pains-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-pain-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.basc-pain-media {
+    height: 112px;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.basc-pain-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.65);
+}
+
+.basc-pain-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: #64748B;
+}
+
+.basc-pain-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.basc-pain-body h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.basc-pain-body p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #64748B;
+}
+
+.basc-epoxy-compare-box {
+    margin-top: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 24px;
+    padding: 30px 32px;
+    box-shadow: 0 4px 18px rgba(140, 5, 1, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: center;
+}
+
+.basc-epoxy-usp {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.basc-epoxy-usp h3 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.3;
+    color: #0F172A;
+}
+
+.basc-epoxy-usp h3 span {
+    color: #8C0501;
+}
+
+.basc-epoxy-usp p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #475569;
+}
+
+.basc-epoxy-usp-list {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.basc-epoxy-usp-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1E293B;
+}
+
+.basc-epoxy-usp-list i {
+    color: #16A34A;
+}
+
+.basc-compare-table-wrap {
+    flex: 1.4 1 520px;
+    overflow-x: auto;
+}
+
+.basc-compare-table {
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    overflow: hidden;
+    font-size: 0.88rem;
+    min-width: 480px;
+}
+
+.basc-ct-head,
+.basc-ct-row {
+    display: grid;
+    grid-template-columns: 0.85fr 1.1fr 1.2fr;
+}
+
+.basc-ct-head {
+    background: #8C0501;
+    color: #FFFFFF;
+    font-weight: 800;
+}
+
+.basc-ct-head > div {
+    padding: 13px 16px;
+}
+
+.basc-ct-head > div.is-epoxy {
+    background: #680300;
+}
+
+.basc-ct-row {
+    border-top: 1px solid #E2E8F0;
+}
+
+.basc-ct-row > div {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.4;
+}
+
+.basc-ct-label {
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.basc-ct-old {
+    color: #64748B;
+}
+
+.basc-ct-old i {
+    color: #DC2626;
+    flex-shrink: 0;
+}
+
+.basc-ct-new {
+    background: #FFF2F1;
+    font-weight: 700;
+    color: #8C0501;
+}
+
+.basc-ct-new i {
+    color: #16A34A;
+    flex-shrink: 0;
+}
+
+/* ---------- 9. FAQs v2 ---------- */
+.basc-faq-v2-container {
+    max-width: 900px;
+}
+
+/* ---------- 11. Final CTA Card v2 ---------- */
+.basc-final-cta-section {
+    padding-bottom: 12px;
+}
+
+.basc-final-cta-card {
+    border-radius: 28px;
+    background: linear-gradient(120deg, #180909 0%, #680300 55%, #8C0501 100%);
+    color: #FFFFFF;
+    padding: 40px 44px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+}
+
+.basc-final-cta-left {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.basc-final-cta-left h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: #FFFFFF;
+}
+
+.basc-final-cta-left p {
+    margin: 0;
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.6;
+}
+
+.basc-final-cta-direct {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.basc-btn-zalo-solid {
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #0068FF;
+    color: #FFFFFF !important;
+    font-weight: 800;
+    font-size: 0.94rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.basc-btn-zalo-solid:hover {
+    background: #0052CC;
+    transform: translateY(-2px);
+}
+
+.basc-final-cta-form-box {
+    flex: 1 1 440px;
+    background: #FFFFFF;
+    color: #1E293B;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.basc-final-form-v2 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.basc-final-form-row2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.basc-final-form-v2 label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+
+.basc-final-form-v2 label span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.basc-final-form-v2 input,
+.basc-final-form-v2 select {
+    width: 100%;
+    height: 46px;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 0.94rem;
+    color: #0F172A;
+    background: #FFFFFF;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.basc-final-form-v2 input:focus,
+.basc-final-form-v2 select:focus {
+    border-color: #8C0501;
+}
+
+.basc-final-submit-v2 {
+    height: 50px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: #FFFFFF;
+    font-size: 0.98rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.basc-final-submit-v2:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42);
+}
+
+/* ---------- Modal TikTok Embed Player (Frame dọc 9:16) ---------- */
+.basc-tiktok-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.basc-tiktok-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.basc-tiktok-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.basc-tiktok-modal-dialog {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 390px;
+    background: #0F172A;
+    color: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.basc-tiktok-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.9rem;
+}
+
+.basc-tiktok-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.basc-tiktok-modal-body {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 70vh;
+    background: #000000;
+}
+
+.basc-tiktok-modal-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.basc-tiktok-modal-foot {
+    padding: 12px 16px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.basc-tiktok-origin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 42px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #0F172A !important;
+    font-weight: 800;
+    font-size: 0.88rem;
+}
+
+/* ---------- 11. 2 Sticky Buttons góc phải dưới toàn website ---------- */
+.basc-floating-v2 {
+    right: 22px;
+    bottom: 22px;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.basc-sticky-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+    group: sticky;
+}
+
+.basc-sticky-label {
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 9px 15px;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(24, 9, 9, 0.16);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    white-space: nowrap;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.basc-sticky-item:hover .basc-sticky-label {
+    transform: translateX(-3px);
+}
+
+.basc-sticky-call:hover .basc-sticky-label {
+    color: #15803D;
+}
+
+.basc-sticky-zalo:hover .basc-sticky-label {
+    color: #0068FF;
+}
+
+.basc-sticky-circle {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #FFFFFF;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+}
+
+.basc-sticky-item:hover .basc-sticky-circle {
+    transform: scale(1.08);
+}
+
+.basc-sticky-circle-call {
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    font-size: 1.25rem;
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.36);
+    animation: bascCallPulseV2 2.2s infinite;
+}
+
+.basc-sticky-circle-zalo {
+    background: #0068FF;
+    font-size: 0.92rem;
+    letter-spacing: -0.02em;
+    box-shadow: 0 8px 22px rgba(0, 104, 255, 0.36);
+    animation: bascZaloPulseV2 2.2s infinite;
+}
+
+@keyframes bascCallPulseV2 {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+@keyframes bascZaloPulseV2 {
+    0% { box-shadow: 0 0 0 0 rgba(0, 104, 255, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 104, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 104, 255, 0); }
+}
+
+/* ---------- Responsive cho Homepage v2 & Sticky Buttons ---------- */
+@media (max-width: 1140px) {
+    .basc-qq-form {
+        flex-wrap: wrap;
+    }
+    .basc-qq-radios {
+        width: 100%;
+    }
+    .basc-qq-radio {
+        flex: 1;
+    }
+    .basc-qq-field {
+        padding-left: 0;
+        border-left: none;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 6px 12px;
+    }
+    .basc-plan-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .basc-products-grid-v2 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .basc-services-thumb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-tiktok-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-compact-reviews-row {
+        flex-direction: column;
+    }
+    .basc-overall-rating-box {
+        flex: none;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+    }
+    .basc-pains-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-brand-bar-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .basc-brand-bar-info {
+        border-right: none;
+        border-bottom: 1px solid #E2E8F0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-pad-v2 {
+        padding-top: 46px;
+    }
+    .basc-hero-image-slider .basc-slider-container {
+        min-height: 360px;
+        height: 410px;
+    }
+    .basc-quick-quote-wrap {
+        margin-top: -28px;
+    }
+    .basc-qq-radios {
+        flex-direction: column;
+    }
+    .basc-qq-radio-text small {
+        white-space: normal;
+    }
+    .basc-qq-submit {
+        width: 100%;
+    }
+    .basc-products-grid-v2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .basc-pcard-v2-actions {
+        grid-template-columns: 1fr;
+    }
+    .basc-services-thumb-grid {
+        grid-template-columns: 1fr;
+    }
+    .basc-compact-reviews-grid {
+        grid-template-columns: 1fr;
+    }
+    .basc-plan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-final-cta-card {
+        padding: 26px 20px;
+    }
+    .basc-final-form-row2 {
+        grid-template-columns: 1fr;
+    }
+    .basc-epoxy-compare-box {
+        padding: 22px 18px;
+    }
+    .basc-floating-v2 {
+        right: 12px;
+        bottom: 14px;
+        gap: 10px;
+    }
+    .basc-sticky-label {
+        font-size: 0.76rem;
+        padding: 7px 11px;
+    }
+    .basc-sticky-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .basc-pains-grid,
+    .basc-plan-grid {
+        grid-template-columns: 1fr;
+    }
+    .basc-srv-thumb-media {
+        flex: 0 0 112px;
+    }
+    .basc-overall-rating-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .basc-sticky-label {
+        display: none;
+    }
+}
+
+/* ---------- Footer V2 (4 Cột chuẩn Home.dc.html) ---------- */
+.basc-footer-v2 {
+    background: #180909;
+    color: rgba(255, 255, 255, 0.82);
+    padding: 52px 0 20px;
+}
+
+.basc-footer-grid-4 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1.1fr 1.15fr;
+    gap: 32px;
+    padding-bottom: 34px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.basc-footer-v2 h4 {
+    color: #FFFFFF;
+    font-size: 0.96rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.basc-footer-desc-v2 {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.basc-footer-v2 .basc-footer-links {
+    gap: 8px;
+    font-size: 0.88rem;
+}
+
+.basc-footer-v2 .basc-footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.basc-footer-v2 .basc-footer-links a:hover {
+    color: #FFFFFF;
+}
+
+.basc-footer-contact-v2 {
+    gap: 10px;
+    font-size: 0.88rem;
+}
+
+.basc-footer-phone-inline {
+    color: #FFFFFF;
+    font-weight: 800;
+}
+
+.basc-footer-phone-inline:hover {
+    color: #FCA5A5;
+}
+
+.basc-footer-bottom-v2 {
+    padding-top: 18px;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 991px) {
+    .basc-footer-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+}
+
+@media (max-width: 576px) {
+    .basc-footer-grid-4 {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+/* ==========================================================================
+   TRANG DỊCH VỤ LISTING & DỊCH VỤ CHI TIẾT V2 (2026-12-07)
+   ========================================================================== */
+.basc-svc-page {
+    background: #FAF8F7;
+    color: #1E293B;
+    padding-bottom: 64px;
+}
+
+/* 1.1 Hero Gradient Đỏ Đô Trang /dich-vu */
+.basc-svc-hero {
+    background: linear-gradient(112deg, #180909 0%, #5C0501 52%, #8C0501 100%);
+    color: #FFFFFF;
+    padding: 36px 0 42px;
+}
+
+.basc-svc-hero-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 14px;
+}
+
+.basc-svc-hero-breadcrumb a {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.basc-svc-hero-breadcrumb a:hover {
+    color: #FBBF24;
+}
+
+.basc-svc-hero-breadcrumb span:last-child {
+    color: #FBBF24;
+    font-weight: 600;
+}
+
+.basc-svc-hero-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.basc-svc-hero-left {
+    flex: 1 1 560px;
+}
+
+.basc-svc-hero-left h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+    font-weight: 900;
+    line-height: 1.18;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+}
+
+.basc-svc-hero-left h1 span {
+    color: #FBBF24;
+}
+
+.basc-svc-hero-desc {
+    margin: 0 0 18px;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 640px;
+}
+
+.basc-svc-hero-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.basc-svc-hero-checks i {
+    color: #FBBF24;
+    margin-right: 5px;
+}
+
+.basc-svc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* 1.2 Thanh bộ lọc theo vị trí thi công */
+.basc-svc-filter-bar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 14px 0;
+    position: sticky;
+    top: 70px;
+    z-index: 25;
+}
+
+.basc-svc-filter-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.basc-svc-filter-label {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.basc-svc-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.basc-svc-filter-pill {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.basc-svc-filter-pill:hover {
+    border-color: #8C0501;
+    color: #8C0501;
+    background: #FFF2F1;
+}
+
+.basc-svc-filter-pill.is-active {
+    background: #8C0501;
+    border-color: #8C0501;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(140, 5, 1, 0.24);
+}
+
+/* 1.3 Lưới thẻ dịch vụ (3 cột + 2 nút CTA) */
+.basc-svc-listing-sec {
+    padding-top: 32px;
+}
+
+.basc-svc-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.basc-svc-full-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.basc-svc-full-card.is-hidden {
+    display: none !important;
+}
+
+.basc-svc-full-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+    border-color: rgba(140, 5, 1, 0.3);
+}
+
+.basc-svc-full-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.basc-svc-full-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.basc-svc-full-card:hover .basc-svc-full-thumb img {
+    transform: scale(1.05);
+}
+
+.basc-svc-full-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #FFF2F1 0%, #FDE2E0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #8C0501;
+}
+
+.basc-svc-full-num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(140, 5, 1, 0.32);
+}
+
+.basc-svc-full-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+}
+
+.basc-svc-full-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.basc-svc-full-tags span {
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.basc-svc-full-body h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 900;
+    line-height: 1.35;
+    color: #0F172A;
+}
+
+.basc-svc-full-body h3 a {
+    color: inherit;
+}
+
+.basc-svc-full-card:hover .basc-svc-full-body h3 {
+    color: #8C0501;
+}
+
+.basc-svc-full-body p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: #64748B;
+    flex: 1;
+}
+
+.basc-svc-full-meta {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #15803D;
+    padding-top: 4px;
+}
+
+.basc-svc-full-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.basc-svc-btn-detail,
+.basc-svc-btn-quote {
+    height: 42px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.basc-svc-btn-detail {
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #1E293B !important;
+}
+
+.basc-svc-btn-detail:hover {
+    border-color: #1E293B;
+    background: #1E293B;
+    color: #FFFFFF !important;
+}
+
+.basc-svc-btn-quote {
+    border: 1.5px solid #8C0501;
+    background: #8C0501;
+    color: #FFFFFF !important;
+}
+
+.basc-svc-btn-quote:hover {
+    background: #680300;
+    border-color: #680300;
+}
+
+/* 1.4.1 Phương án thi công 5 giai đoạn (Dạng thẻ ngang chi tiết) */
+.basc-svc-plan-head {
+    max-width: 760px;
+    margin-bottom: 24px;
+}
+
+.basc-svc-plan-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.basc-svc-plan-badges span {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.basc-svc-plan-badges i {
+    color: #16A34A;
+    margin-right: 4px;
+}
+
+.basc-svc-phases-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.basc-phase-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.basc-phase-step-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 14px;
+    box-shadow: 0 6px 16px rgba(140, 5, 1, 0.25);
+}
+
+.basc-phase-card {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.basc-phase-media {
+    flex: 0 0 210px;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #F1F5F9;
+}
+
+.basc-phase-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.basc-phase-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #FFF5F5 0%, #F1F5F9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #8C0501;
+}
+
+.basc-phase-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.basc-phase-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #8C0501;
+}
+
+.basc-phase-body h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: #0F172A;
+}
+
+.basc-phase-body p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.basc-phase-subboxes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 8px 0 4px;
+}
+
+.basc-phase-subbox {
+    background: #FAF8F7;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.basc-phase-subbox strong {
+    font-size: 0.82rem;
+    color: #8C0501;
+}
+
+.basc-phase-subbox span {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #64748B;
+}
+
+.basc-phase-ok {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #15803D;
+    background: #F0FDF4;
+    border: 1px solid #DCFCE7;
+    padding: 6px 12px;
+    border-radius: 999px;
+    align-self: flex-start;
+}
+
+/* 1.4.2 Chi phí thi công (6 yếu tố ảnh hưởng) */
+.basc-cost-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.basc-cost-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.basc-cost-head > div {
+    max-width: 680px;
+}
+
+.basc-cost-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-cost-item {
+    background: #FAF8F7;
+    border: 1px solid #F1F5F9;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.basc-cost-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.76rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.basc-cost-item h4 {
+    margin: 0 0 4px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.basc-cost-item p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #64748B;
+}
+
+.basc-cost-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.83rem;
+    color: #334155;
+    font-weight: 600;
+}
+
+.basc-cost-footer i {
+    color: #16A34A;
+    margin-right: 4px;
+}
+
+.basc-svc-rating-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 8px 16px;
+    border-radius: 999px;
+}
+
+.basc-svc-rating-inline strong {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #0F172A;
+}
+
+.basc-svc-rating-inline small {
+    color: #64748B;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   TRANG CHI TIẾT DỊCH VỤ (/dich-vu/{slug} - KHÔNG SIDEBAR)
+   ========================================================================== */
+.basc-svc-detail-bc {
+    padding: 18px 0 12px;
+    margin: 0;
+}
+
+.basc-svcd-hero-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 24px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+}
+
+.basc-svcd-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.basc-svcd-badge-main {
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.basc-svcd-badge-sub {
+    background: #FFF2F1;
+    color: #8C0501;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.basc-svcd-hero-left h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #0F172A;
+}
+
+.basc-svcd-hero-desc {
+    margin: 0 0 14px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.basc-svcd-hero-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 16px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.basc-svcd-hero-checks i {
+    color: #16A34A;
+    margin-right: 4px;
+}
+
+.basc-svcd-price-box {
+    background: #FFF2F1;
+    border: 1px solid rgba(140, 5, 1, 0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+}
+
+.basc-svcd-price-box strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #8C0501;
+    margin-bottom: 3px;
+}
+
+.basc-svcd-price-box p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.basc-svcd-price-box a {
+    color: #8C0501;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.basc-svcd-hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.basc-svcd-btn-call {
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid #8C0501;
+    color: #8C0501 !important;
+    background: #FFFFFF;
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.basc-svcd-btn-call:hover {
+    background: #8C0501;
+    color: #FFFFFF !important;
+}
+
+.basc-svcd-hero-right {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #F1F5F9;
+}
+
+.basc-svcd-hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.basc-svcd-hero-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #2D0908 0%, #8C0501 100%);
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.basc-svcd-hero-placeholder i {
+    font-size: 3.4rem;
+    color: #FBBF24;
+}
+
+.basc-svcd-rating-float {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 10px 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.basc-svcd-rating-float strong {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #8C0501;
+    line-height: 1;
+}
+
+.basc-svcd-rating-float small {
+    display: block;
+    font-size: 0.74rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+/* 2. Dấu hiệu cần làm + Gói dịch vụ bao gồm */
+.basc-svcd-signs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.basc-svcd-sign-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.basc-svcd-sign-visual {
+    padding: 24px 20px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 130px;
+    justify-content: flex-end;
+}
+
+.basc-sign-bg-1 { background: linear-gradient(135deg, #334155 0%, #0F172A 100%); }
+.basc-sign-bg-2 { background: linear-gradient(135deg, #7C2D12 0%, #1C1917 100%); }
+.basc-sign-bg-3 { background: linear-gradient(135deg, #8C0501 0%, #180909 100%); }
+
+.basc-svcd-sign-visual i {
+    font-size: 1.65rem;
+    color: #FBBF24;
+}
+
+.basc-svcd-sign-visual h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.basc-svcd-sign-card p {
+    margin: 0;
+    padding: 14px 18px 16px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #475569;
+}
+
+.basc-svcd-included-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px 24px;
+}
+
+.basc-svcd-included-title {
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: #0F172A;
+    margin-bottom: 14px;
+}
+
+.basc-svcd-included-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-svcd-included-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.basc-svcd-inc-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-svcd-included-item p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #334155;
+    font-weight: 600;
+}
+
+/* 4. Quy trình 6 bước */
+.basc-svcd-process6-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.basc-p6-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.basc-p6-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.basc-p6-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-p6-top i {
+    font-size: 1.25rem;
+    color: #94A3B8;
+}
+
+.basc-p6-card h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.3;
+}
+
+.basc-p6-card p {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.45;
+    color: #64748B;
+}
+
+/* 7. Vật tư khuyên dùng */
+.basc-svcd-products-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-svcd-prod-mini {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.basc-svcd-prod-thumb {
+    flex: 0 0 82px;
+    height: 82px;
+    border-radius: 12px;
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #8C0501;
+    font-size: 1.8rem;
+}
+
+.basc-svcd-prod-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+}
+
+.basc-svcd-prod-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.basc-svcd-prod-brand {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #8C0501;
+}
+
+.basc-svcd-prod-info h4 {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.basc-svcd-prod-info h4 a {
+    color: #0F172A;
+}
+
+.basc-svcd-prod-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.basc-svcd-prod-bottom strong {
+    font-size: 0.94rem;
+    font-weight: 900;
+    color: #8C0501;
+}
+
+.basc-svcd-prod-add {
+    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.basc-svcd-prod-add:hover {
+    background: #1E293B;
+    color: #FFFFFF;
+}
+
+/* 9. Bài viết SEO + TOC */
+.basc-svcd-seo-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 22px;
+    padding: 28px 32px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.basc-svcd-toc {
+    flex: 0 0 230px;
+    position: sticky;
+    top: 96px;
+    border-right: 1px solid #E2E8F0;
+    padding-right: 20px;
+}
+
+.basc-svcd-toc-title {
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: #8C0501;
+    margin-bottom: 10px;
+}
+
+.basc-svcd-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.basc-svcd-toc li a {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #475569;
+    line-height: 1.4;
+    display: block;
+}
+
+.basc-svcd-toc li a:hover {
+    color: #8C0501;
+}
+
+.basc-svcd-toc li.is-sub a {
+    padding-left: 12px;
+    font-size: 0.8rem;
+    color: #64748B;
+}
+
+.basc-svcd-seo-content-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.basc-svcd-seo-body.is-collapsed {
+    max-height: 440px;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+.basc-svcd-seo-toggle-wrap {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.basc-svcd-seo-toggle {
+    border: 1.5px solid #8C0501;
+    background: #FFFFFF;
+    color: #8C0501;
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.basc-svcd-seo-toggle:hover {
+    background: #8C0501;
+    color: #FFFFFF;
+}
+
+/* 10. Dịch vụ khác (5 cột) */
+.basc-svcd-others-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.basc-svcd-other-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: #0F172A;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.basc-svcd-other-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    color: #8C0501;
+}
+
+.basc-svcd-other-thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.basc-svcd-other-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.basc-svcd-other-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #FFF2F1, #FDE2E0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #8C0501;
+}
+
+.basc-svcd-other-num {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-svcd-other-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.basc-svcd-other-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #8C0501;
+}
+
+.basc-svcd-other-body h4 {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.basc-svcd-other-more {
+    margin-top: auto;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #8C0501;
+}
+
+/* Responsive Trang Dịch Vụ */
+@media (max-width: 1024px) {
+    .basc-svc-cards-grid,
+    .basc-cost-grid,
+    .basc-svcd-products-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-svcd-process6-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .basc-svcd-others-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .basc-svcd-hero-card {
+        grid-template-columns: 1fr;
+    }
+    .basc-svcd-included-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-svcd-seo-card {
+        flex-direction: column;
+    }
+    .basc-svcd-toc {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #E2E8F0;
+        padding-right: 0;
+        padding-bottom: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .basc-svc-filter-bar {
+        position: static;
+    }
+    .basc-svc-cards-grid,
+    .basc-cost-grid,
+    .basc-svcd-signs-grid,
+    .basc-svcd-products-row {
+        grid-template-columns: 1fr;
+    }
+    .basc-phase-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .basc-phase-step-badge {
+        margin-top: 0;
+    }
+    .basc-phase-card {
+        flex-direction: column;
+        width: 100%;
+    }
+    .basc-phase-media {
+        width: 100%;
+        flex: none;
+    }
+    .basc-phase-subboxes {
+        grid-template-columns: 1fr;
+    }
+    .basc-svcd-process6-grid,
+    .basc-svcd-others-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-cost-card,
+    .basc-svcd-hero-card,
+    .basc-svcd-seo-card {
+        padding: 20px 16px;
+    }
+}
+
+
+/* ==========================================================================
+   TRANG DANH SÁCH SẢN PHẨM (PLP v2 - HERO GRADIENT, FILTER, USP, SEO, CTA)
+   ========================================================================== */
+.basc-plp-page {
+    background: #FAF8F7;
+    padding-bottom: 64px;
+}
+
+.basc-plp-hero {
+    background: linear-gradient(120deg, #180909 0%, #680300 60%, #8C0501 100%);
+    color: #ffffff;
+    padding: 34px 0 54px;
+}
+
+.basc-plp-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 10px;
+}
+
+.basc-plp-breadcrumb a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+}
+
+.basc-plp-breadcrumb a:hover {
+    color: #ffffff;
+}
+
+.basc-plp-breadcrumb .is-current {
+    color: #FBBF24;
+    font-weight: 700;
+}
+
+.basc-plp-hero-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.basc-plp-hero-desc {
+    margin: 0;
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 780px;
+    line-height: 1.6;
+}
+
+/* Search + Sort + Horizontal Brand Filter */
+.basc-plp-search-wrap {
+    margin-top: -28px;
+    position: relative;
+    z-index: 4;
+}
+
+.basc-plp-search-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 12px 30px rgba(140, 5, 1, 0.08);
+    border: 1px solid #F1E8E7;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.basc-plp-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.basc-plp-search-box {
+    flex: 1 1 320px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background: #FAF8F7;
+}
+
+.basc-plp-search-box i {
+    color: #64748B;
+    font-size: 0.95rem;
+}
+
+.basc-plp-search-box input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    font-size: 0.95rem;
+    color: #1E293B;
+    outline: none;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.basc-plp-search-clear {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.basc-plp-sort-box {
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background: #ffffff;
+    font-size: 0.88rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+.basc-plp-sort-box select {
+    border: 0;
+    background: transparent;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #1E293B;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.basc-plp-search-btn {
+    height: 50px;
+    padding: 0 22px;
+    border-radius: 14px;
+    border: 0;
+    background: #8C0501;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.basc-plp-search-btn:hover {
+    background: #680300;
+}
+
+.basc-plp-brand-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.basc-plp-brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: #ffffff;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+    transition: all 0.2s ease;
+}
+
+.basc-plp-brand-chip:hover {
+    border-color: #8C0501;
+    color: #8C0501;
+}
+
+.basc-plp-brand-chip.is-all.is-active {
+    background: #1E293B;
+    color: #ffffff;
+    border-color: #1E293B;
+}
+
+.basc-plp-brand-chip:not(.is-all).is-active {
+    background: #FFF2F1;
+    color: #8C0501;
+    border: 1.5px solid #8C0501;
+}
+
+/* Body 2 Cột */
+.basc-plp-body {
+    padding: 28px 0 40px;
+}
+
+.basc-plp-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+}
+
+.basc-plp-sidebar {
+    width: 260px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 90px;
+}
+
+.basc-plp-filter-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.basc-plp-filter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.basc-plp-filter-head strong {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #1E293B;
+}
+
+.basc-plp-clear-all {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #8C0501;
+    text-decoration: none;
+}
+
+.basc-plp-filter-group h3 {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #1E293B;
+}
+
+.basc-plp-filter-divider {
+    height: 1px;
+    background: #F1F5F9;
+}
+
+.basc-plp-check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.basc-plp-check-item {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    text-decoration: none;
+    color: #334155;
+    font-size: 0.88rem;
+    transition: color 0.18s ease;
+}
+
+.basc-plp-check-item:hover {
+    color: #8C0501;
+}
+
+.basc-plp-chkbox {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    border-radius: 6px;
+    border: 2px solid #CBD5E1;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    font-size: 0.68rem;
+    transition: all 0.18s ease;
+}
+
+.basc-plp-check-item.is-checked .basc-plp-chkbox {
+    background: #8C0501;
+    border-color: #8C0501;
+    color: #ffffff;
+}
+
+.basc-plp-check-item.is-checked .basc-plp-chklabel {
+    color: #8C0501;
+    font-weight: 700;
+}
+
+.basc-plp-chklabel {
+    flex: 1;
+    line-height: 1.35;
+}
+
+.basc-plp-chkcnt {
+    font-size: 0.76rem;
+    color: #94A3B8;
+    font-weight: 600;
+}
+
+.basc-plp-support-card {
+    background: #FFF2F1;
+    border: 1px dashed #F8D3D1;
+    border-radius: 20px;
+    padding: 20px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.basc-plp-support-card strong {
+    font-size: 0.96rem;
+    color: #1E293B;
+}
+
+.basc-plp-support-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #64748B;
+    line-height: 1.5;
+}
+
+.basc-plp-support-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: #ffffff !important;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+}
+
+/* Main Grid Sản Phẩm */
+.basc-plp-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.basc-plp-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.basc-plp-count-text {
+    font-size: 0.92rem;
+    color: #64748B;
+}
+
+.basc-plp-count-text strong {
+    color: #8C0501;
+}
+
+.basc-plp-active-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.basc-plp-active-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid #F8D3D1;
+    background: #FFF2F1;
+    color: #8C0501;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.basc-plp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.basc-plp-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #E2E8F0;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.basc-plp-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(140, 5, 1, 0.28);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+}
+
+.basc-plp-card-thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-plp-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.basc-plp-card-thumb > i {
+    font-size: 3rem;
+    color: #CBD5E1;
+}
+
+.basc-plp-card-meta {
+    font-size: 0.78rem;
+    color: #64748B;
+}
+
+.basc-plp-card-meta strong {
+    color: #8C0501;
+    font-weight: 800;
+}
+
+.basc-plp-card-name {
+    margin: -3px 0 0;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.32;
+}
+
+.basc-plp-card-name a {
+    color: #1E293B;
+    text-decoration: none;
+}
+
+.basc-plp-card-name a:hover {
+    color: #8C0501;
+}
+
+.basc-plp-card-desc {
+    margin: -3px 0 0;
+    font-size: 0.84rem;
+    color: #64748B;
+    line-height: 1.45;
+}
+
+.basc-plp-card-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.basc-plp-card-chips span {
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 7px;
+}
+
+.basc-plp-card-price {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.basc-plp-card-price strong {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #8C0501;
+}
+
+.basc-plp-card-price del {
+    font-size: 0.82rem;
+    color: #94A3B8;
+}
+
+.basc-plp-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.basc-plp-btn-cart,
+.basc-plp-btn-quote {
+    min-height: 42px;
+    border-radius: 11px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    padding: 4px 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.basc-plp-btn-cart {
+    border: 1.5px solid #1E293B;
+    background: #ffffff;
+    color: #1E293B;
+}
+
+.basc-plp-btn-cart:hover {
+    background: #1E293B;
+    color: #ffffff;
+}
+
+.basc-plp-btn-quote {
+    border: 1.5px solid #8C0501;
+    background: #FFF2F1;
+    color: #8C0501;
+}
+
+.basc-plp-btn-quote:hover {
+    background: #8C0501;
+    color: #ffffff;
+}
+
+.basc-plp-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.basc-plp-pagination a,
+.basc-plp-pagination span {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    background: #ffffff;
+    color: #1E293B;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-plp-pagination .is-current {
+    background: #8C0501;
+    border-color: #8C0501;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.basc-plp-empty {
+    background: #ffffff;
+    border: 1px dashed #CBD5E1;
+    border-radius: 20px;
+    padding: 48px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.basc-plp-empty i {
+    font-size: 2.6rem;
+    color: #CBD5E1;
+}
+
+.basc-plp-empty h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #1E293B;
+}
+
+.basc-plp-empty p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #64748B;
+}
+
+/* 1.5.1 USP 4 box ngang */
+.basc-plp-usp-section {
+    padding: 8px 0 36px;
+}
+
+.basc-plp-usp-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    padding: 24px 26px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.basc-plp-usp-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.basc-plp-usp-icon {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: 16px;
+    background: #FFF2F1;
+    color: #8C0501;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    line-height: 1;
+}
+
+.basc-plp-usp-icon i {
+    color: #8C0501;
+    line-height: 1;
+}
+
+.basc-plp-usp-item > div strong {
+    display: block;
+    font-size: 0.94rem;
+    color: #1E293B;
+    margin-bottom: 2px;
+}
+
+.basc-plp-usp-item > div span {
+    display: block;
+    font-size: 0.8rem;
+    color: #64748B;
+    line-height: 1.45;
+}
+
+/* 1.5.2 SEO Intro + Bài viết hướng dẫn */
+.basc-plp-seo-section {
+    padding-bottom: 40px;
+}
+
+.basc-plp-seo-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 34px 36px;
+    box-shadow: 0 2px 14px rgba(140, 5, 1, 0.05);
+    border: 1px solid #F1E8E7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+}
+
+.basc-plp-seo-text {
+    flex: 999 1 540px;
+    min-width: 0;
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: #334155;
+}
+
+.basc-plp-seo-text h2 {
+    margin: 0 0 12px;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #1E293B;
+    line-height: 1.3;
+}
+
+.basc-plp-seo-text h3 {
+    margin: 14px 0 6px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #8C0501;
+}
+
+.basc-plp-seo-text p {
+    margin: 0 0 10px;
+}
+
+.basc-plp-guides-col {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.basc-plp-guides-col > strong {
+    font-size: 0.96rem;
+    color: #1E293B;
+}
+
+.basc-plp-guides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.basc-plp-guide-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    color: #1E293B;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.basc-plp-guide-item:hover {
+    border-color: #8C0501;
+    color: #8C0501;
+    transform: translateY(-2px);
+}
+
+.basc-plp-guide-thumb {
+    width: 60px;
+    height: 60px;
+    flex: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FFF2F1;
+    color: #8C0501;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.basc-plp-guide-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.basc-plp-guide-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* 1.5.3 Service CTA Banner */
+.basc-plp-cta-banner {
+    border-radius: 24px;
+    background: linear-gradient(120deg, #180909 0%, #680300 60%, #8C0501 100%);
+    padding: 36px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: #ffffff;
+}
+
+.basc-plp-cta-copy {
+    flex: 1 1 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.basc-plp-cta-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #FBBF24;
+    text-transform: uppercase;
+}
+
+.basc-plp-cta-copy h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 900;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.basc-plp-cta-copy p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.basc-plp-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   TRANG CHI TIẾT SẢN PHẨM (PDP v2 - FULL FUNNEL & SEO)
+   ========================================================================== */
+.basc-pdp-page {
+    background: #FAF8F7;
+    padding: 18px 0 64px;
+}
+
+.basc-pdp-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: #64748B;
+    margin-bottom: 16px;
+}
+
+.basc-pdp-breadcrumb a {
+    color: #64748B;
+    text-decoration: none;
+}
+
+.basc-pdp-breadcrumb a:hover {
+    color: #8C0501;
+}
+
+.basc-pdp-breadcrumb .is-current {
+    color: #1E293B;
+    font-weight: 700;
+}
+
+/* Hero Card 2 Cột */
+.basc-pdp-hero-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 2px 14px rgba(140, 5, 1, 0.06);
+    border: 1px solid #F1E8E7;
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 38px;
+}
+
+.basc-pdp-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.basc-pdp-main-img {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFF2F1;
+    border: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+}
+
+.basc-pdp-main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #ffffff;
+}
+
+.basc-pdp-main-img > i {
+    font-size: 4.5rem;
+    color: #CBD5E1;
+}
+
+.basc-pdp-discount-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #8C0501;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.basc-pdp-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.basc-pdp-thumb {
+    padding: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1.5px solid #E2E8F0;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.basc-pdp-thumb.is-active,
+.basc-pdp-thumb:hover {
+    border: 2.5px solid #8C0501;
+}
+
+.basc-pdp-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.basc-pdp-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.basc-pdp-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.basc-pdp-badge-hot {
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.basc-pdp-badge-stock {
+    background: #E4F5EA;
+    color: #146B37;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.basc-pdp-title {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: #1E293B;
+}
+
+.basc-pdp-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.86rem;
+    color: #64748B;
+}
+
+.basc-pdp-meta-row strong {
+    color: #1E293B;
+}
+
+.basc-pdp-meta-row a {
+    color: #8C0501;
+    text-decoration: none;
+}
+
+.basc-pdp-price-box {
+    background: #FFF2F1;
+    border-radius: 14px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.basc-pdp-price-now {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #8C0501;
+}
+
+.basc-pdp-price-old {
+    font-size: 1.05rem;
+    color: #94A3B8;
+    text-decoration: line-through;
+}
+
+.basc-pdp-price-save {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.basc-pdp-short-desc {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #475569;
+}
+
+.basc-pdp-short-desc p {
+    margin: 0 0 6px;
+}
+
+/* 2.1 Phân loại Màu sắc & Nơi sử dụng */
+.basc-pdp-variant-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.basc-pdp-variant-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.basc-pdp-variant-label strong {
+    color: #8C0501;
+}
+
+.basc-pdp-color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.basc-pdp-swatch {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: #ffffff;
+    padding: 3px;
+    border: 1.5px solid #E2E8F0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.basc-pdp-swatch.is-active {
+    border: 2.5px solid #8C0501;
+    box-shadow: 0 0 0 2px rgba(140, 5, 1, 0.12);
+}
+
+.basc-pdp-swatch-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    display: block;
+}
+
+.basc-pdp-area-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.basc-pdp-area-pill {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #E2E8F0;
+    color: #1E293B;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.basc-pdp-area-pill.is-active {
+    background: #FFF2F1;
+    border: 2px solid #8C0501;
+    color: #8C0501;
+}
+
+/* Số lượng & Nút CTA */
+.basc-pdp-qty-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.basc-pdp-qty-box {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.basc-pdp-qty-box button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1E293B;
+    cursor: pointer;
+}
+
+.basc-pdp-qty-box button:hover {
+    background: #FAF8F7;
+}
+
+.basc-pdp-qty-box input {
+    width: 46px;
+    height: 42px;
+    border: 0;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: #1E293B;
+    outline: none;
+}
+
+.basc-pdp-wholesale-note {
+    font-size: 0.82rem;
+    color: #64748B;
+}
+
+.basc-pdp-cta-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.basc-pdp-btn-cart,
+.basc-pdp-btn-buy {
+    height: 52px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.basc-pdp-btn-cart {
+    border: 1.5px solid #1E293B;
+    background: #ffffff;
+    color: #1E293B;
+}
+
+.basc-pdp-btn-cart:hover {
+    background: #1E293B;
+    color: #ffffff;
+}
+
+.basc-pdp-btn-buy {
+    border: 0;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+}
+
+.basc-pdp-btn-buy:hover {
+    filter: brightness(1.05);
+}
+
+.basc-pdp-hotline-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #FAF8F7;
+    border: 1px solid #E2E8F0;
+    color: #1E293B;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.basc-pdp-hotline-bar:hover {
+    border-color: #16A34A;
+}
+
+.basc-pdp-hotline-ic {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 999px;
+    background: #16A34A;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.basc-pdp-hotline-copy {
+    display: flex;
+    flex-direction: column;
+}
+
+.basc-pdp-hotline-copy small {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.basc-pdp-hotline-copy strong {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1E293B;
+}
+
+.basc-pdp-hotline-go {
+    margin-left: auto;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #15803D;
+}
+
+/* 2.2 USP dàn ngang 4 cột toàn chiều rộng */
+.basc-pdp-usp-sec {
+    margin-top: 22px;
+}
+
+.basc-pdp-usp-strip {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-pdp-usp-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+}
+
+.basc-pdp-usp-item i {
+    font-size: 1.75rem;
+    color: #8C0501;
+    flex: none;
+}
+
+.basc-pdp-usp-item strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #1E293B;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.basc-pdp-usp-item span {
+    display: block;
+    font-size: 0.76rem;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+/* 2.3 Thông số kỹ thuật */
+.basc-pdp-specs-sec {
+    margin-top: 22px;
+}
+
+.basc-pdp-specs-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 12px rgba(140, 5, 1, 0.05);
+    border: 1px solid #F1E8E7;
+}
+
+.basc-pdp-sec-title {
+    margin: 0 0 18px;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #1E293B;
+}
+
+.basc-pdp-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+    border-top: 1px solid #F1F5F9;
+}
+
+.basc-pdp-spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 12px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 0.92rem;
+}
+
+.basc-pdp-spec-row span {
+    color: #64748B;
+}
+
+.basc-pdp-spec-row strong {
+    color: #1E293B;
+    text-align: right;
+}
+
+.basc-pdp-suitable-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.basc-pdp-suitable-lbl {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #64748B;
+}
+
+.basc-pdp-suitable-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFF2F1;
+    color: #8C0501;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+/* 2.4 Vì sao nên chọn {tên sản phẩm}? */
+.basc-pdp-why-sec {
+    margin-top: 52px;
+}
+
+.basc-pdp-why-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+    font-weight: 900;
+    color: #1E293B;
+}
+
+.basc-pdp-why-title span {
+    color: #8C0501;
+}
+
+.basc-pdp-why-sub {
+    margin: 0 0 24px;
+    color: #64748B;
+    font-size: 0.94rem;
+}
+
+.basc-pdp-why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.basc-pdp-why-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.basc-pdp-why-ic {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #FFF2F1;
+    color: #8C0501;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.basc-pdp-why-card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #1E293B;
+}
+
+.basc-pdp-why-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #64748B;
+    line-height: 1.6;
+}
+
+/* 2.5 Rich Text Mô tả + TOC + Video YouTube/TikTok + Xem thêm/Thu gọn */
+.basc-pdp-desc-sec {
+    margin-top: 52px;
+}
+
+.basc-pdp-desc-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 2px 12px rgba(140, 5, 1, 0.05);
+    border: 1px solid #F1E8E7;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.basc-pdp-toc {
+    width: 240px;
+    flex: none;
+    position: sticky;
+    top: 96px;
+}
+
+.basc-pdp-toc-title {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #8C0501;
+    margin-bottom: 10px;
+}
+
+.basc-pdp-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.basc-pdp-toc li a {
+    display: block;
+    padding: 7px 12px;
+    border-left: 2px solid #E2E8F0;
+    font-size: 0.86rem;
+    color: #475569;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.basc-pdp-toc li.is-sub a {
+    padding-left: 22px;
+    font-size: 0.82rem;
+    color: #64748B;
+}
+
+.basc-pdp-toc li a:hover {
+    border-left-color: #8C0501;
+    color: #8C0501;
+    background: #FFF8F7;
+}
+
+.basc-pdp-desc-main {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.basc-pdp-rt {
+    font-size: 0.96rem;
+    line-height: 1.85;
+    color: #334155;
+    transition: max-height 0.3s ease;
+}
+
+.basc-pdp-rt.is-collapsed {
+    max-height: 640px;
+    overflow: hidden;
+}
+
+.basc-pdp-rt h2 {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #1E293B;
+    margin: 28px 0 12px;
+    line-height: 1.3;
+    scroll-margin-top: 96px;
+}
+
+.basc-pdp-rt h2:first-child {
+    margin-top: 0;
+}
+
+.basc-pdp-rt h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #8C0501;
+    margin: 20px 0 8px;
+    scroll-margin-top: 96px;
+}
+
+.basc-pdp-rt img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    margin: 14px auto;
+    display: block;
+}
+
+.basc-pdp-rt table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+}
+
+.basc-pdp-rt th {
+    background: #8C0501;
+    color: #ffffff;
+    text-align: left;
+    padding: 11px 14px;
+}
+
+.basc-pdp-rt td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.basc-pdp-rt blockquote {
+    margin: 16px 0;
+    padding: 14px 18px;
+    background: #FFF2F1;
+    border-left: 4px solid #8C0501;
+    border-radius: 0 12px 12px 0;
+    color: #680300;
+    font-weight: 600;
+}
+
+/* Video YouTube / Shorts / TikTok nhúng trong Rich Text */
+.basc-rt-video-wrap {
+    margin: 18px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0F172A;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.basc-rt-video-wrap.is-landscape {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.basc-rt-video-wrap.is-vertical {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 9 / 16;
+    position: relative;
+}
+
+.basc-rt-video-wrap.is-tiktok {
+    aspect-ratio: auto;
+    background: #0F172A;
+}
+
+.basc-rt-video-wrap.is-tiktok iframe {
+    width: 100%;
+    height: 580px;
+    border: 0;
+    display: block;
+}
+
+.basc-rt-video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.basc-rt-tiktok-origin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #180909;
+    color: #ffffff !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.basc-pdp-videos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.basc-pdp-rt-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 62px;
+    height: 140px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 90%);
+    pointer-events: none;
+}
+
+.basc-pdp-rt-toggle-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.basc-pdp-rt-toggle-btn {
+    height: 46px;
+    padding: 0 26px;
+    border-radius: 999px;
+    border: 2px solid #8C0501;
+    background: #ffffff;
+    color: #8C0501;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.basc-pdp-rt-toggle-btn:hover {
+    background: #8C0501;
+    color: #ffffff;
+}
+
+/* 2.6.1 Service CTA Short */
+.basc-pdp-srv-cta-sec {
+    margin-top: 48px;
+}
+
+.basc-pdp-srv-cta-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-left: 6px solid #8C0501;
+    border-radius: 20px;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.basc-pdp-srv-cta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.basc-pdp-srv-cta-copy {
+    flex: 1 1 420px;
+}
+
+.basc-pdp-srv-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #8C0501;
+}
+
+.basc-pdp-srv-cta-copy h2 {
+    margin: 4px 0 6px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #1E293B;
+}
+
+.basc-pdp-srv-cta-copy p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #475569;
+}
+
+.basc-pdp-srv-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.basc-pdp-btn-outline-dark {
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid #1E293B;
+    color: #1E293B;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-pdp-btn-outline-dark:hover {
+    background: #1E293B;
+    color: #ffffff;
+}
+
+.basc-pdp-srv-cta-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.basc-pdp-srv-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.basc-pdp-srv-step > span {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 10px;
+    background: #FFF2F1;
+    color: #8C0501;
+    font-weight: 900;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basc-pdp-srv-step strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #1E293B;
+    margin-bottom: 3px;
+}
+
+.basc-pdp-srv-step p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #64748B;
+    line-height: 1.5;
+}
+
+/* 2.6.2 Dụng cụ đi kèm */
+.basc-pdp-tools-sec {
+    margin-top: 52px;
+}
+
+.basc-pdp-tools-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.basc-pdp-tools-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #1E293B;
+}
+
+.basc-pdp-tools-head h2 span {
+    color: #8C0501;
+}
+
+.basc-pdp-tools-head p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #64748B;
+}
+
+.basc-pdp-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.basc-pdp-tool-card {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.basc-pdp-tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.basc-pdp-tool-thumb {
+    aspect-ratio: 4 / 3;
+    background: #FFF8F7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-decoration: none;
+    color: #CBD5E1;
+    font-size: 2.4rem;
+}
+
+.basc-pdp-tool-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+    display: block;
+}
+
+.basc-pdp-tool-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.basc-pdp-tool-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.basc-pdp-tool-name:hover {
+    color: #8C0501;
+}
+
+.basc-pdp-tool-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.basc-pdp-tool-foot strong {
+    font-size: 1.06rem;
+    font-weight: 900;
+    color: #8C0501;
+}
+
+.basc-pdp-tool-add {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 0;
+    background: #8C0501;
+    color: #ffffff;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.basc-pdp-tool-add:hover {
+    background: #680300;
+    transform: scale(1.06);
+}
+
+/* 2.6.3 FAQ */
+.basc-pdp-faq-sec {
+    margin-top: 52px;
+}
+
+.basc-pdp-faq-title {
+    margin: 0 0 20px;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #1E293B;
+}
+
+/* 2.6.4 Final CTA Banner */
+.basc-pdp-final-cta-sec {
+    margin-top: 52px;
+}
+
+.basc-pdp-final-cta-card {
+    border-radius: 24px;
+    background: linear-gradient(120deg, #180909 0%, #3A0605 55%, #680300 100%);
+    color: #ffffff;
+    padding: 26px 30px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.basc-pdp-final-thumb {
+    width: 112px;
+    height: 112px;
+    flex: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8C0501;
+    font-size: 2.4rem;
+}
+
+.basc-pdp-final-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.basc-pdp-final-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.basc-pdp-final-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #FBBF24;
+}
+
+.basc-pdp-final-info h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.basc-pdp-final-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.basc-pdp-final-price-row strong {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #FBBF24;
+}
+
+.basc-pdp-final-price-row del {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.basc-pdp-final-price-row span {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.basc-pdp-final-actions {
+    flex: none;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.basc-pdp-final-btns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.basc-pdp-final-btn-cart,
+.basc-pdp-final-btn-buy {
+    height: 48px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.basc-pdp-final-btn-cart {
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    background: transparent;
+    color: #ffffff;
+}
+
+.basc-pdp-final-btn-buy {
+    border: 0;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+
+.basc-pdp-final-wholesale {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+}
+
+.basc-pdp-final-wholesale a {
+    color: #FBBF24;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* Responsive Trang Sản Phẩm (PLP + PDP) */
+@media (max-width: 1024px) {
+    .basc-plp-layout {
+        flex-direction: column;
+    }
+    .basc-plp-sidebar {
+        width: 100%;
+        position: static;
+    }
+    .basc-plp-usp-card,
+    .basc-pdp-usp-strip,
+    .basc-pdp-why-grid,
+    .basc-pdp-tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-pdp-hero-card {
+        grid-template-columns: 1fr;
+    }
+    .basc-pdp-desc-card {
+        flex-direction: column;
+    }
+    .basc-pdp-toc {
+        width: 100%;
+        position: static;
+        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 14px;
+    }
+    .basc-pdp-final-cta-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .basc-pdp-final-price-row {
+        justify-content: center;
+    }
+    .basc-pdp-final-actions {
+        width: 100%;
+        max-width: 380px;
+    }
+}
+
+@media (max-width: 768px) {
+    .basc-plp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .basc-plp-card-actions {
+        grid-template-columns: 1fr;
+    }
+    .basc-plp-usp-card,
+    .basc-pdp-usp-strip,
+    .basc-pdp-specs-grid,
+    .basc-pdp-srv-cta-steps {
+        grid-template-columns: 1fr;
+    }
+    .basc-plp-seo-card,
+    .basc-plp-cta-banner,
+    .basc-pdp-hero-card,
+    .basc-pdp-specs-card,
+    .basc-pdp-desc-card,
+    .basc-pdp-srv-cta-card {
+        padding: 20px 16px;
+    }
+    .basc-pdp-usp-item {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    .basc-plp-grid,
+    .basc-pdp-why-grid,
+    .basc-pdp-tools-grid,
+    .basc-pdp-cta-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   TRANG LIÊN HỆ v2 (BỐ CỤC 2 CỘT GỌN GÀNG + FORM BÁO GIÁ ĐƯA LÊN TRÊN)
+   ========================================================================== */
+.basc-contact-v2-page {
+    background: #FAF8F7;
+    padding-bottom: 64px;
+}
+
+.basc-contact-v2-topband {
+    background: linear-gradient(180deg, #FDF6F5 0%, #FAF8F7 100%);
+    padding: 24px 0 32px;
+    border-bottom: 1px solid #F3E6E5;
+}
+
+.basc-contact-v2-bc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: #64748B;
+    margin-bottom: 12px;
+}
+
+.basc-contact-v2-bc a {
+    color: #64748B;
+    text-decoration: none;
+}
+
+.basc-contact-v2-bc a:hover {
+    color: #8C0501;
+}
+
+.basc-contact-v2-bc .is-current {
+    color: #1E293B;
+    font-weight: 700;
+}
+
+.basc-contact-v2-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.85rem, 3vw, 2.35rem);
+    font-weight: 900;
+    color: #1E293B;
+    line-height: 1.2;
+}
+
+.basc-contact-v2-sub {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.basc-contact-v2-sub a {
+    color: #1E293B;
+    text-decoration: none;
+}
+
+.basc-contact-v2-sub a:hover {
+    color: #8C0501;
+}
+
+/* Main 2-column card */
+.basc-contact-v2-main {
+    margin-top: -12px;
+    position: relative;
+    z-index: 2;
+}
+
+.basc-contact-v2-card {
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid #EFE5E4;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    overflow: hidden;
+}
+
+.basc-contact-v2-info {
+    background: #FCF9F9;
+    border-right: 1px solid #F1E8E7;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.basc-contact-v2-col-title {
+    margin: 0 0 22px;
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: #1E293B;
+    line-height: 1.3;
+}
+
+.basc-contact-v2-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.basc-contact-v2-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.basc-contact-v2-ic {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    background: #FFF2F1;
+    border: 1px solid #FADAD8;
+    color: #8C0501;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.96rem;
+}
+
+.basc-contact-v2-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.basc-contact-v2-item-text small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.basc-contact-v2-item-text a,
+.basc-contact-v2-item-text strong {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #1E293B;
+    line-height: 1.45;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.basc-contact-v2-item-text a:hover {
+    color: #8C0501;
+}
+
+.basc-contact-v2-social {
+    padding-top: 18px;
+    border-top: 1px solid #EFE5E4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.basc-contact-v2-social-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    background: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.basc-contact-v2-social-btn.is-fb {
+    width: 32px;
+    padding: 0;
+    color: #1877F2;
+}
+
+.basc-contact-v2-social-btn.is-zalo {
+    color: #0068FF;
+}
+
+.basc-contact-v2-social-btn:hover {
+    border-color: #8C0501;
+    transform: translateY(-1px);
+}
+
+/* Cột Phải: Form */
+.basc-contact-v2-form-col {
+    padding: 32px 34px;
+    background: #ffffff;
+}
+
+.basc-contact-v2-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.basc-contact-v2-alert.is-success {
+    background: #E4F5EA;
+    color: #146B37;
+    border: 1px solid #BBF7D0;
+}
+
+.basc-contact-v2-alert.is-error {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+
+.basc-contact-v2-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.basc-contact-v2-row2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.basc-contact-v2-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.basc-contact-v2-field label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.basc-contact-v2-field label .req {
+    color: #8C0501;
+}
+
+.basc-contact-v2-field label small {
+    font-weight: 500;
+    color: #94A3B8;
+}
+
+.basc-contact-v2-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid #CBD5E1;
+    background: #ffffff;
+    font-size: 0.92rem;
+    color: #1E293B;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.basc-contact-v2-input:focus {
+    border-color: #8C0501;
+    box-shadow: 0 0 0 3px rgba(140, 5, 1, 0.08);
+}
+
+.basc-contact-v2-textarea {
+    height: auto;
+    min-height: 92px;
+    padding: 12px 14px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+.basc-contact-v2-submit-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.basc-contact-v2-submit-btn {
+    height: 48px;
+    padding: 0 28px;
+    border-radius: 999px;
+    border: 0;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: #ffffff;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.basc-contact-v2-submit-btn:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+.basc-contact-v2-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.basc-contact-v2-privacy {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #94A3B8;
+    line-height: 1.45;
+    max-width: 300px;
+}
+
+/* Dải 4 Cam kết phía dưới */
+.basc-contact-v2-usp {
+    margin-top: 24px;
+}
+
+.basc-contact-v2-usp-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #EFE5E4;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.basc-contact-v2-usp-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.basc-contact-v2-usp-ic {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 11px;
+    background: #FFF2F1;
+    color: #8C0501;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.basc-contact-v2-usp-item > div strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #1E293B;
+    margin-bottom: 3px;
+}
+
+.basc-contact-v2-usp-item > div span {
+    display: block;
+    font-size: 0.78rem;
+    color: #64748B;
+    line-height: 1.45;
+}
+
+/* Responsive Trang Liên Hệ v2 */
+@media (max-width: 992px) {
+    .basc-contact-v2-card {
+        grid-template-columns: 1fr;
+    }
+    .basc-contact-v2-info {
+        border-right: 0;
+        border-bottom: 1px solid #F1E8E7;
+        order: 2;
+    }
+    .basc-contact-v2-form-col {
+        order: 1;
+    }
+    .basc-contact-v2-usp-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .basc-contact-v2-row2,
+    .basc-contact-v2-usp-card {
+        grid-template-columns: 1fr;
+    }
+    .basc-contact-v2-info,
+    .basc-contact-v2-form-col {
+        padding: 22px 18px;
+    }
+    .basc-contact-v2-submit-btn {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================================
+   TRANG TIN TỨC LISTING V2 (HERO GRADIENT + 1-LINE CATEGORY FILTER + CTA)
+   ========================================================================== */
+.basc-news-listing-page {
+    background: #FAF8F7;
+}
+
+.basc-news-hero {
+    padding: 34px 0 38px;
+}
+
+.basc-news-hero-grid {
+    align-items: flex-end;
+}
+
+.basc-news-hero-stat {
+    flex-shrink: 0;
+}
+
+.basc-news-hero-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 500;
+    backdrop-filter: blur(6px);
+}
+
+.basc-news-hero-count-pill strong {
+    font-weight: 800;
+    color: #FFE4B5;
+}
+
+.basc-news-filter-bar .basc-svc-filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+}
+
+.basc-news-filter-bar .basc-svc-filter-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.basc-news-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.basc-news-pill-cnt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: #F1ECEB;
+    color: #64748B;
+    transition: all 0.2s ease;
+}
+
+.basc-news-cat-pill.is-active .basc-news-pill-cnt,
+.basc-news-cat-pill:hover .basc-news-pill-cnt {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+}
+
+.basc-news-list-section {
+    padding-top: 36px;
+    padding-bottom: 18px;
+}
+
+.basc-news-v2-card .news-thumb {
+    height: 215px;
+}
+
+.basc-news-v2-cat-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(140, 5, 1, 0.9);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.basc-news-empty-card {
+    background: #FFFFFF;
+    border: 1px solid #EFE5E4;
+    border-radius: 18px;
+    padding: 48px 24px;
+    text-align: center;
+    max-width: 620px;
+    margin: 10px auto 30px;
+}
+
+.basc-news-empty-card > i {
+    font-size: 2.8rem;
+    color: #C7A6A4;
+    margin-bottom: 14px;
+}
+
+.basc-news-empty-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #1E293B;
+    margin-bottom: 8px;
+}
+
+.basc-news-empty-card p {
+    font-size: 0.92rem;
+    color: #64748B;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.basc-news-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.basc-news-bottom-cta {
+    padding-top: 16px;
+    padding-bottom: 56px;
+}
+
+@media (max-width: 768px) {
+    .basc-news-hero {
+        padding: 26px 0 28px;
+    }
+    .basc-news-hero-grid {
+        align-items: flex-start;
+    }
+    .basc-news-list-section {
+        padding-top: 24px;
+    }
+}
+
+
+/* ==========================================================================
+   BLOG EDITORIAL V3: LISTING (/tin-tuc), CATEGORY, TAG & ARTICLE DETAIL
+   ========================================================================== */
+.basc-blog-page,
+.basc-art-page {
+    background: #FAF8F7;
+    padding-bottom: 56px;
+}
+
+.basc-blog-header {
+    padding: 28px 0 18px;
+}
+
+.basc-blog-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #94A3B8;
+    margin-bottom: 12px;
+}
+
+.basc-blog-breadcrumb a {
+    color: #64748B;
+    text-decoration: none;
+}
+
+.basc-blog-breadcrumb a:hover {
+    color: #8C0501;
+}
+
+.basc-blog-breadcrumb .is-current {
+    color: #1E293B;
+    font-weight: 600;
+}
+
+.basc-blog-tag-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #8C0501;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.basc-blog-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.basc-blog-head-row h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #18181B;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.basc-blog-head-sub {
+    margin: 0;
+    color: #64748B;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    max-width: 560px;
+}
+
+.basc-blog-search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 280px;
+    max-width: 100%;
+}
+
+.basc-blog-search-form i {
+    position: absolute;
+    left: 14px;
+    color: #94A3B8;
+    font-size: 0.88rem;
+    pointer-events: none;
+}
+
+.basc-blog-search-form input {
+    width: 100%;
+    height: 40px;
+    padding: 0 34px 0 38px;
+    border-radius: 999px;
+    border: 1px solid #E7DDD9;
+    background: #FFFFFF;
+    font-size: 0.88rem;
+    color: #1E293B;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.basc-blog-search-form input:focus {
+    border-color: #8C0501;
+    box-shadow: 0 0 0 3px rgba(140, 5, 1, 0.08);
+}
+
+.basc-blog-search-clear {
+    position: absolute;
+    right: 12px;
+    color: #94A3B8;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+/* Filter Line 1 dòng (Category & Related Tags) */
+.basc-blog-filter-sec {
+    padding: 8px 0 22px;
+    border-top: 1px solid #EFE5E4;
+}
+
+.basc-blog-filter-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 14px;
+}
+
+.basc-blog-filter-lbl {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+.basc-blog-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+}
+
+.basc-blog-filter-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.basc-blog-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid #E7DDD9;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.basc-blog-pill:hover {
+    border-color: #8C0501;
+    color: #8C0501;
+}
+
+.basc-blog-pill.is-active {
+    background: #8C0501;
+    border-color: #8C0501;
+    color: #FFFFFF;
+}
+
+/* Featured Post Card */
+.basc-blog-featured-card {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    background: #FFFFFF;
+    border: 1px solid #EFE5E4;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 26px;
+    box-shadow: 0 6px 20px rgba(24, 24, 27, 0.04);
+}
+
+.basc-blog-featured-media {
+    display: block;
+    min-height: 300px;
+    background: #F4ECEA;
+    overflow: hidden;
+}
+
+.basc-blog-featured-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.basc-blog-featured-card:hover .basc-blog-featured-media img {
+    transform: scale(1.03);
+}
+
+.basc-blog-featured-content {
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.basc-blog-featured-tags {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.basc-blog-badge-hot {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.basc-blog-cat-text {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #8C0501;
+    margin-bottom: 6px;
+}
+
+.basc-blog-featured-tags .basc-blog-cat-text {
+    margin-bottom: 0;
+}
+
+.basc-blog-featured-content h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.basc-blog-featured-content h2 a {
+    color: #18181B;
+    text-decoration: none;
+}
+
+.basc-blog-featured-content h2 a:hover {
+    color: #8C0501;
+}
+
+.basc-blog-featured-content p {
+    font-size: 0.92rem;
+    color: #52525B;
+    line-height: 1.6;
+    margin: 0 0 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.basc-blog-read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #8C0501;
+    text-decoration: none;
+}
+
+.basc-blog-read-link:hover {
+    gap: 9px;
+}
+
+/* Editorial 3-Column Grid */
+.basc-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.basc-blog-card {
+    background: #FFFFFF;
+    border: 1px solid #EFE5E4;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.basc-blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(24, 24, 27, 0.06);
+    border-color: #DECBC7;
+}
+
+.basc-blog-card-thumb {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: #F4ECEA;
+    overflow: hidden;
+}
+
+.basc-blog-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.basc-blog-card:hover .basc-blog-card-thumb img {
+    transform: scale(1.04);
+}
+
+.basc-blog-thumb-fallback {
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #C7A6A4;
+    font-size: 2.4rem;
+}
+
+.basc-blog-card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.basc-blog-card-body h3 {
+    font-size: 1.03rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.basc-blog-card-body h3 a {
+    color: #18181B;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.basc-blog-card:hover .basc-blog-card-body h3 a {
+    color: #8C0501;
+}
+
+.basc-blog-card-body p {
+    font-size: 0.86rem;
+    color: #64748B;
+    line-height: 1.55;
+    margin: 0 0 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.basc-blog-card-meta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #94A3B8;
+}
+
+.basc-blog-pagination {
+    margin-top: 32px;
+}
+
+/* Bottom Horizontal CTA Bar */
+.basc-blog-cta-bar {
+    margin-top: 40px;
+    background: #FFFFFF;
+    border: 1px solid #EFE5E4;
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.basc-blog-cta-copy h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #18181B;
+    margin: 0 0 4px;
+}
+
+.basc-blog-cta-copy p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #64748B;
+}
+
+.basc-blog-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.basc-blog-cta-btn-green {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: #1B7F37;
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.basc-blog-cta-btn-green:hover {
+    background: #14632A;
+    color: #FFFFFF;
+}
+
+.basc-blog-cta-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.basc-blog-cta-btn-outline:hover {
+    border-color: #8C0501;
+    color: #8C0501;
+}
+
+/* ==========================================================================
+   TRANG CHI TIẾT BÀI VIẾT (/tin-tuc/{slug})
+   ========================================================================== */
+.basc-art-header {
+    padding: 28px 0 24px;
+}
+
+.basc-art-cat-eyebrow {
+    margin-bottom: 8px;
+}
+
+.basc-art-cat-eyebrow a,
+.basc-art-cat-eyebrow span {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8C0501;
+    text-decoration: none;
+}
+
+.basc-art-title {
+    font-size: 2.15rem;
+    font-weight: 900;
+    color: #18181B;
+    line-height: 1.24;
+    margin: 0 0 18px;
+    max-width: 820px;
+}
+
+.basc-art-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+}
+
+.basc-art-author-mini {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.basc-art-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #8C0501;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.basc-art-avatar.is-lg {
+    width: 50px;
+    height: 50px;
+    font-size: 1rem;
+}
+
+.basc-art-author-mini-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #18181B;
+    line-height: 1.25;
+}
+
+.basc-art-author-mini-text span {
+    display: block;
+    font-size: 0.78rem;
+    color: #64748B;
+}
+
+.basc-art-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.basc-art-date-read {
+    font-size: 0.84rem;
+    color: #64748B;
+}
+
+.basc-art-share-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.basc-art-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    min-width: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.basc-art-share-btn.is-zalo {
+    color: #0068FF;
+    border-color: #BFDBFE;
+    background: #EFF6FF;
+}
+
+.basc-art-share-btn:hover {
+    border-color: #8C0501;
+    color: #8C0501;
+}
+
+.basc-art-hero-img {
+    border-radius: 18px;
+    overflow: hidden;
+    max-height: 460px;
+    background: #F4ECEA;
+    box-shadow: 0 10px 28px rgba(24, 24, 27, 0.08);
+}
+
+.basc-art-hero-img img {
+    width: 100%;
+    height: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    display: block;
+}
+
+/* 2-Column Article Body + Sticky Sidebar */
+.basc-art-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 34px;
+    align-items: start;
+    margin-top: 8px;
+}
+
+.basc-art-lead {
+    font-size: 1.05rem;
+    line-height: 1.72;
+    color: #334155;
+    font-weight: 500;
+    margin: 0 0 22px;
+}
+
+.basc-art-prose {
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: #27272A;
+}
+
+.basc-art-prose h2 {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: #18181B;
+    margin: 28px 0 12px;
+    line-height: 1.32;
+    scroll-margin-top: 96px;
+}
+
+.basc-art-prose h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #18181B;
+    margin: 22px 0 10px;
+    scroll-margin-top: 96px;
+}
+
+.basc-art-prose p {
+    margin: 0 0 14px;
+}
+
+.basc-art-prose ul,
+.basc-art-prose ol {
+    margin: 0 0 16px;
+    padding-left: 22px;
+}
+
+.basc-art-prose li {
+    margin-bottom: 6px;
+}
+
+.basc-art-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    margin: 16px 0;
+}
+
+/* Reusable Inline Blocks inside Article */
+.basc-inline-tip-box {
+    margin: 20px 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #FFF4F3;
+    border-left: 4px solid #8C0501;
+}
+
+.basc-inline-tip-head {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #8C0501;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.basc-inline-tip-body {
+    font-size: 0.9rem;
+    color: #3F3F46;
+    line-height: 1.6;
+}
+
+.basc-inline-prod-card {
+    margin: 22px 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #EFE5E4;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.04);
+}
+
+.basc-inline-prod-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    background: #FAF5F4;
+    overflow: hidden;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8C0501;
+    font-size: 1.4rem;
+}
+
+.basc-inline-prod-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 0;
+}
+
+.basc-inline-prod-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.basc-inline-prod-eyebrow {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #8C0501;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.basc-inline-prod-info strong {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #18181B;
+    margin-bottom: 3px;
+}
+
+.basc-inline-prod-info p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #64748B;
+    line-height: 1.45;
+}
+
+.basc-inline-prod-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #1B7F37;
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.basc-inline-prod-btn:hover {
+    background: #14632A;
+    color: #FFFFFF;
+}
+
+.basc-inline-svc-cta {
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #5C0503 0%, #8C0501 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.basc-inline-svc-copy {
+    flex: 1;
+    min-width: 220px;
+}
+
+.basc-inline-svc-copy strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.basc-inline-svc-copy p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.5;
+}
+
+.basc-inline-svc-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #8C0501;
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.basc-inline-svc-btn:hover {
+    background: #FFF1F0;
+    color: #680300;
+}
+
+/* Tags Bar & Author Box */
+.basc-art-tags-bar {
+    margin-top: 28px;
+    padding: 18px 0;
+    border-top: 1px solid #EFE5E4;
+    border-bottom: 1px solid #EFE5E4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.basc-art-tags-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.basc-art-tags-lbl {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #64748B;
+}
+
+.basc-art-tags-list {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.basc-art-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #E7DDD9;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.basc-art-tag-pill:hover {
+    background: #8C0501;
+    border-color: #8C0501;
+    color: #FFFFFF;
+}
+
+.basc-art-tags-share {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #64748B;
+}
+
+.basc-art-author-card {
+    margin-top: 22px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #EFE5E4;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.basc-art-author-eyebrow {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #94A3B8;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.basc-art-author-card-body strong {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #18181B;
+    margin-bottom: 4px;
+}
+
+.basc-art-author-card-body p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #52525B;
+    line-height: 1.55;
+}
+
+/* Sticky Sidebar TOC + Mini CTA */
+.basc-art-sticky-wrap {
+    position: sticky;
+    top: 92px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.basc-art-toc-card {
+    background: #FFFFFF;
+    border: 1px solid #EFE5E4;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.basc-art-toc-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #18181B;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #F3EAE8;
+}
+
+.basc-art-toc-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    color: #52525B;
+}
+
+.basc-art-toc-list li {
+    margin-bottom: 7px;
+    line-height: 1.45;
+}
+
+.basc-art-toc-list li.is-sub {
+    list-style: none;
+    margin-left: -4px;
+    font-size: 0.8rem;
+}
+
+.basc-art-toc-list a {
+    color: #52525B;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.basc-art-toc-list a:hover,
+.basc-art-toc-list a.is-active {
+    color: #8C0501;
+    font-weight: 700;
+}
+
+.basc-art-side-cta {
+    background: #FFF4F3;
+    border: 1px solid #F5DCD9;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.basc-art-side-cta h4 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #18181B;
+    margin: 0 0 6px;
+}
+
+.basc-art-side-cta p {
+    font-size: 0.82rem;
+    color: #52525B;
+    line-height: 1.5;
+    margin: 0 0 14px;
+}
+
+.basc-art-side-btn-green,
+.basc-art-side-btn-outline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.basc-art-side-btn-green {
+    background: #1B7F37;
+    color: #FFFFFF;
+}
+
+.basc-art-side-btn-green:hover {
+    background: #14632A;
+    color: #FFFFFF;
+}
+
+.basc-art-side-btn-outline {
+    background: #FFFFFF;
+    border: 1px solid #E2D4D2;
+    color: #18181B;
+    margin-bottom: 0;
+}
+
+.basc-art-side-btn-outline:hover {
+    border-color: #8C0501;
+    color: #8C0501;
+}
+
+/* Related Articles Section (Full-width bottom) */
+.basc-art-related-sec {
+    margin-top: 46px;
+    padding-top: 34px;
+    border-top: 1px solid #EFE5E4;
+}
+
+.basc-art-related-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #8C0501;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.basc-art-related-head h2 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #18181B;
+    margin: 0 0 20px;
+}
+
+/* Responsive Blog & Article V3 */
+@media (max-width: 992px) {
+    .basc-blog-featured-card {
+        grid-template-columns: 1fr;
+    }
+    .basc-blog-featured-media {
+        min-height: 220px;
+        max-height: 280px;
+    }
+    .basc-blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .basc-art-layout {
+        grid-template-columns: 1fr;
+    }
+    .basc-art-sticky-wrap {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .basc-blog-head-row h1,
+    .basc-art-title {
+        font-size: 1.55rem;
+    }
+    .basc-blog-search-form {
+        width: 100%;
+    }
+    .basc-blog-grid {
+        grid-template-columns: 1fr;
+    }
+    .basc-inline-prod-card {
+        flex-wrap: wrap;
+    }
+    .basc-inline-prod-btn,
+    .basc-inline-svc-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .basc-blog-cta-bar {
+        padding: 20px;
+    }
+}
+
+/* Fallback cho icon Pro fa-sparkles (không có trong FontAwesome Free) */
+.fa-sparkles::before {
+    content: "\f005";
+}
+
+
+/* ==========================================================================
+   HERO IMAGE BANNER: HIỂN THỊ FULL ẢNH (KHÔNG CẮT XÉN) + SẮC NÉT (KHÔNG MỜ)
+   ========================================================================== */
+.basc-hero-image-slider .basc-slider-container,
+.basc-hero-image-slider .basc-slider-track {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+/* Xếp chồng các slide trong cùng 1 ô lưới -> chiều cao tự theo tỉ lệ thật của ảnh */
+.basc-hero-image-slider .basc-slider-track {
+    display: grid !important;
+}
+
+.basc-hero-image-slider .basc-slide {
+    grid-area: 1 / 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+.basc-hero-image-slider .basc-slide.is-fallback-slide {
+    min-height: 480px !important;
+}
+
+.basc-hero-image-slider .basc-slide-picture {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    inset: auto !important;
+}
+
+/* Full ảnh 100% chiều ngang, giữ đúng tỉ lệ, tắt mọi hiệu ứng zoom/blur gây mờ */
+.basc-hero-image-slider .basc-slide-img,
+.basc-hero-image-slider .basc-slide.is-active .basc-slide-img {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Bỏ lớp phủ tối làm ảnh banner bị mờ/xỉn màu */
+.basc-hero-image-slider .basc-slide-img-scrim {
+    display: none !important;
+}
+
+/* 2 nút CTA nổi phía dưới ảnh banner */
+.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 48px !important;
+    height: auto !important;
+    z-index: 3;
+}
+
+.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-cta-row .btn-basc {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* Mobile: ảnh full ngang nên khá thấp -> đưa 2 nút CTA xuống dưới ảnh để không che nội dung banner */
+@media (max-width: 768px) {
+    .basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+        position: relative !important;
+        bottom: auto !important;
+        padding: 12px 16px 6px !important;
+        background: #FAF8F7;
+    }
+    .basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-cta-row {
+        justify-content: center;
+    }
+    .basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-cta-row .btn-basc {
+        box-shadow: none;
+    }
+}
+
+
+/* ==========================================================================
+   HERO BANNER V2: KHÓA ĐÚNG TỈ LỆ CHUẨN 1920x680 -> HIỂN THỊ TRỌN ẢNH 100%
+   (Ghi đè mọi chiều cao cố định cũ của slider)
+   ========================================================================== */
+section.basc-hero-slider.basc-hero-image-slider {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden;
+    padding: 0 !important;
+}
+
+section.basc-hero-image-slider .basc-slider-container {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 1920 / 680;
+}
+
+section.basc-hero-image-slider .basc-slider-track {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+section.basc-hero-image-slider .basc-slider-track .basc-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    grid-area: auto !important;
+}
+
+section.basc-hero-image-slider .basc-slider-track .basc-slide.is-fallback-slide {
+    min-height: 0 !important;
+}
+
+section.basc-hero-image-slider .basc-slide .basc-slide-picture {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+section.basc-hero-image-slider .basc-slide .basc-slide-img,
+section.basc-hero-image-slider .basc-slide.is-active .basc-slide-img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+}
+
+/* 2 nút CTA nổi sát đáy ảnh (vùng trống an toàn ~ 10% dưới cùng của banner) */
+section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 3% !important;
+    height: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    z-index: 3;
+}
+
+section.basc-hero-image-slider .basc-slider-dots {
+    bottom: 10px !important;
+}
+
+/* Thanh báo giá nhanh không còn đè lên đáy banner để không che nội dung ảnh */
+.basc-home-v2 .basc-quick-quote-wrap {
+    margin-top: 18px !important;
+}
+
+@media (max-width: 1280px) {
+    section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-cta-row .btn-basc {
+        padding: 8px 16px !important;
+        font-size: 0.82rem !important;
+    }
+}
+
+/* Mobile: banner thấp nên 2 nút CTA nằm ngay dưới ảnh */
+@media (max-width: 768px) {
+    section.basc-hero-image-slider .basc-slider-container {
+        aspect-ratio: auto;
+    }
+    section.basc-hero-image-slider .basc-slider-track {
+        position: relative !important;
+        display: grid !important;
+    }
+    section.basc-hero-image-slider .basc-slider-track .basc-slide {
+        position: relative !important;
+        grid-area: 1 / 1 !important;
+        height: auto !important;
+    }
+    section.basc-hero-image-slider .basc-slide .basc-slide-picture,
+    section.basc-hero-image-slider .basc-slide .basc-slide-img,
+    section.basc-hero-image-slider .basc-slide.is-active .basc-slide-img {
+        position: relative !important;
+        inset: auto !important;
+        height: auto !important;
+        aspect-ratio: 1920 / 680;
+    }
+    section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+        position: relative !important;
+        bottom: auto !important;
+        padding: 12px 16px 6px !important;
+        background: #FAF8F7;
+    }
+    section.basc-hero-image-slider .basc-slider-dots {
+        bottom: auto !important;
+        top: calc((100vw * 680 / 1920) - 22px) !important;
+    }
+}
+
+
+/* ==========================================================================
+   HERO BANNER V3: ÉP CỨNG TỈ LỆ 1920x680, HIỂN THỊ TRỌN ẢNH (KHÔNG CẮT)
+   Specificity cao hơn mọi rule cũ (height 490px + object-fit: cover)
+   ========================================================================== */
+html body main.basc-home-v2 section.basc-hero-image-slider {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #0a1830 !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-container {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 1920 / 680 !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-track {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-track .basc-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide .basc-slide-picture {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide .basc-slide-img,
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.is-active .basc-slide-img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-img-scrim {
+    display: none !important;
+}
+
+/* 2 nút CTA nằm ở vùng trống đáy-trái của ảnh */
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 2.5% !important;
+    height: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    z-index: 3;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-dots {
+    bottom: 8px !important;
+}
+
+/* Thanh báo giá không đè lên banner */
+html body main.basc-home-v2 .basc-quick-quote-wrap {
+    margin-top: 18px !important;
+}
+
+/* Mobile: ảnh full ngang, nút CTA xuống dưới ảnh */
+@media (max-width: 768px) {
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-container {
+        aspect-ratio: auto !important;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-track {
+        position: relative !important;
+        display: grid !important;
+        height: auto !important;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-track .basc-slide {
+        position: relative !important;
+        grid-area: 1 / 1 !important;
+        height: auto !important;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide .basc-slide-picture,
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide .basc-slide-img,
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.is-active .basc-slide-img {
+        position: relative !important;
+        inset: auto !important;
+        height: auto !important;
+        aspect-ratio: 1920 / 680;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+        position: relative !important;
+        bottom: auto !important;
+        padding: 12px 16px 6px !important;
+        background: #FAF8F7;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-dots {
+        bottom: auto !important;
+        top: calc((100vw * 680 / 1920) - 22px) !important;
+    }
+}

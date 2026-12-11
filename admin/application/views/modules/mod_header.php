@@ -29,6 +29,7 @@
                   <li><a href="<?php echo base_url(); ?>index.php/do_home"><i class="fa fa-home"></i> Trang Chủ </a></li>
 
 				  <li><a href="<?php echo base_url(); ?>index.php/do_config_listview"><i class="fa fa-cogs"></i> Quản Lý Cấu Hình </a></li>
+				  <li><a href="<?php echo base_url(); ?>index.php/do_seo"><i class="fa fa-search"></i> Quản Lý SEO </a></li>
 				  
 				  <li><a href="<?php echo base_url(); ?>index.php/do_employee_listview"><i class="fa fa-user"></i> Quản Lý Người Dùng </a></li>
 
@@ -51,10 +52,8 @@
 				  <li><a><i class="fa fa-sitemap"></i> Quản Lý Sản Phẩm <span class="fa fa-chevron-down"></span></a>
                     <ul class="nav child_menu">
 
+                      <li><a href="<?php echo base_url(); ?>index.php/do_brand_product_listview">Thương Hiệu</a></li>
                       <li><a href="<?php echo base_url(); ?>index.php/do_cat_product_listview">Nhóm Sản Phẩm</a></li>
-				
-					  
-					
                       <li><a href="<?php echo base_url(); ?>index.php/do_product_listview">Sản Phẩm</a></li>
 
                     </ul>

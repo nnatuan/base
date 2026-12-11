@@ -46,9 +46,9 @@
 											</div>
 										</div>
 										<div class="item form-group">
-											<label class="col-form-label col-md-2 col-sm-2 label-align">Image <br><span style="color:red;">(1920x1080)</span></label>
+											<label class="col-form-label col-md-2 col-sm-2 label-align">Image <br><span style="color:red;">(1920x680 &bull; JPG, PNG, WebP)</span></label>
 											<div class="col-md-8 col-sm-8 ">
-												<input name="txt_cthumb_img" type="file" id="txt_cimage" value ="" size="25" style="width:400px;"/>
+												<input name="txt_cthumb_img" type="file" id="txt_cimage" accept="image/*,.webp" value ="" size="25" style="width:400px;"/>
 												 <br>
 												 <?php if($txt_cthumb_img != ''): ?>
 												 <img style="margin-top:10px" width="200" src="<?php echo $fr_img.'upload/banner/'.$txt_cthumb_img; ?>"/>

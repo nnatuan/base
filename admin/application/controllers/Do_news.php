@@ -41,6 +41,8 @@ class do_news extends CI_Controller
 	var $cdate = '';
 	var $obj_check_type = [];
 	var $cproduct_str_id = '';
+	var $m_cservice_extra = '';
+	var $m_service_extra_arr = [];
     function __construct()
 	{ 
 		parent::__construct();
@@ -132,8 +134,8 @@ class do_news extends CI_Controller
         if (isset($_POST['txt_ctitle'])) {
             $this->m_txt_ccode   = $_POST['txt_ccode'];
             $this->m_txt_ctitle  = $_POST['txt_ctitle'];
-//            $this->m_txt_cauthor = $_POST['txt_cauthor'];
-            //$this->m_txt_ctag    = $_POST['txt_ctag'];
+            if (isset($_POST['txt_cauthor'])) $this->m_txt_cauthor = trim($_POST['txt_cauthor']);
+            if (isset($_POST['txt_ctag'])) $this->m_txt_ctag = trim($_POST['txt_ctag']);
             $this->m_txt_cindex  = $_POST['txt_cindex'];
 			$this->m_txt_cnote        = trim($_POST['txt_cnote']);
             if (!empty($_POST['chk_alwcmt']))
@@ -142,8 +144,17 @@ class do_news extends CI_Controller
                 $this->m_chk_alwcmt = 0;
             $this->m_txt_cshort_content = $_POST['txt_cshort_content'];
             $this->m_txt_ccontent       = $_POST['txt_ccontent'];
-			//$this->cdate       = $_POST['cdate'];
-			//$this->cproduct_str_id       = $_POST['cproduct_str_id'];
+			if (isset($_POST['cproduct_str_id'])) {
+                $this->cproduct_str_id = trim($_POST['cproduct_str_id']);
+            }
+            if (isset($_POST['svc_extra']) && is_array($_POST['svc_extra'])) {
+                $extra_clean = [];
+                foreach ($_POST['svc_extra'] as $ek => $ev) {
+                    $extra_clean[$ek] = trim((string)$ev);
+                }
+                $this->m_service_extra_arr = $extra_clean;
+                $this->m_cservice_extra    = json_encode($extra_clean, JSON_UNESCAPED_UNICODE);
+            }
         }
         if (isset($_POST['hidden_nid']))
             $this->m_nid = $_POST['hidden_nid'];
@@ -186,6 +197,11 @@ class do_news extends CI_Controller
                 $this->m_txt_ccontent          = $news['ccontent'];
 				$this->cdate          = $news['cdate'];
 				$this->cproduct_str_id          = $news['cproduct_str_id'];
+				$this->m_cservice_extra         = isset($news['cservice_extra']) ? $news['cservice_extra'] : '';
+				if (!empty($this->m_cservice_extra)) {
+					$dec_ex = json_decode($this->m_cservice_extra, true);
+					if (is_array($dec_ex)) $this->m_service_extra_arr = $dec_ex;
+				}
 				//$this->obj_check_type              = get_check_subsite($this->m_nid);
                 $this->m_event                 = 'update_edit';
                 break;
@@ -256,7 +272,10 @@ class do_news extends CI_Controller
         $data['txt_cindex']               = $this->m_txt_cindex;
 		$data['txt_cnote']                   = $this->m_txt_cnote;
 		$data['cdate']                   = $this->cdate;
-		$data['cproduct_str_id']                   = $this->cproduct_str_id;
+		$data['cproduct_str_id']         = $this->cproduct_str_id;
+		$data['nid_cat_news']            = $this->m_cbof_nid_cat_news;
+		$data['svc_extra']               = $this->m_service_extra_arr;
+		$data['seo_meta']                = !empty($this->m_nid) ? admin_get_seo_meta('news', (string)$this->m_nid) : admin_get_seo_meta('', '');
         $data['hidden_height_old']        = $this->m_hidden_height_old;
         $data['hidden_image_old']         = $this->m_hidden_image_old;
         $data['hidden_image_old_fb']      = $this->m_hidden_image_old_fb;
@@ -334,6 +353,7 @@ class do_news extends CI_Controller
 				'cnote' => $this->m_txt_cnote,
 				'cdate' => $this->cdate,
 				'cproduct_str_id' => $this->cproduct_str_id,
+				'cservice_extra' => $this->m_cservice_extra,
                 'nstatus' => 1,
 				'chome' => '0',
                 'nactive' => 0,
@@ -354,7 +374,15 @@ class do_news extends CI_Controller
             );
             $this->news_model->insert($data);
 			$nid_news = dbget_identity();
-			$this->insert_site($nid_news);
+			if (empty($nid_news)) {
+				$nid_news = $this->db->insert_id();
+			}
+			if (!empty($nid_news)) {
+				admin_save_seo_meta('news', (string)$nid_news, $_POST);
+			}
+			if (!empty($_POST['chk_type']) && is_array($_POST['chk_type'])) {
+				$this->insert_site($nid_news);
+			}
             return TRUE;
         } else {
             return FALSE;
@@ -384,6 +412,7 @@ class do_news extends CI_Controller
 				'cnote' => $this->m_txt_cnote,
 				'cdate' => $this->cdate,
 				'cproduct_str_id' => $this->cproduct_str_id,
+				'cservice_extra' => $this->m_cservice_extra,
                 'ctag' => $this->m_txt_ctag,
                 'cindex' => $this->m_txt_cindex,
                 'cshort_content' => $this->m_txt_cshort_content,
@@ -419,6 +448,7 @@ class do_news extends CI_Controller
             }
 			*/
             $this->news_model->update_bynid($this->m_nid, $data);
+            admin_save_seo_meta('news', (string)$this->m_nid, $_POST);
 			//$this->update_site();
             return TRUE;
         } else {

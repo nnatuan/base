@@ -403,6 +403,7 @@ function Vconfig()
 {
 	$str=' (SELECT ';
 	$str.=' a.nid					as nid ,';
+	$str.=' a.ccode					as ccode,';
 	$str.=' a.cname					as cname,';
 	$str.=' a.cvalue				as cvalue,';
 	$str.=' a.cnote					as cnote,';

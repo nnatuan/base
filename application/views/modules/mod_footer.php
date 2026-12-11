@@ -1,6 +1,5 @@
 <?php
 $cfg_email   = trim((string) get_value_by_config(1));
-$cfg_fb      = trim((string) get_value_by_config(9));
 $cfg_map     = trim((string) get_value_by_config(11));
 $cfg_hotline = trim((string) get_value_by_config(12));
 $cfg_shopee  = trim((string) get_value_by_config(14));
@@ -22,27 +21,28 @@ if ($cfg_logo !== '') {
 }
 
 $hotline_tel = preg_replace('/[^0-9+]/', '', $cfg_hotline);
+
+// Lấy dữ liệu động cho 2 cột Sản phẩm & Dịch vụ ở Footer
+$CI_ft =& get_instance();
+$ft_cats_q = $CI_ft->db->where('nstatus', 1)->order_by('cindex', 'ASC')->limit(4)->get(Fget_ap_table('tcat_products'));
+$ft_cats   = ($ft_cats_q && $ft_cats_q->num_rows() > 0) ? $ft_cats_q->result_array() : [];
+
+$ft_srvs_q = $CI_ft->db->where('nid_cat_news', 2)->where('nstatus', 1)->order_by('cindex', 'ASC')->limit(3)->get(Fget_ap_table('tnews'));
+$ft_srvs   = ($ft_srvs_q && $ft_srvs_q->num_rows() > 0) ? $ft_srvs_q->result_array() : [];
 ?>
 
-<footer class="basc-footer">
+<footer class="basc-footer basc-footer-v2">
     <div class="basc-container">
-        <div class="basc-footer-grid">
-            <div>
-                <div class="basc-footer-logo-wrap">
-                    <img src="<?php echo $logo_url; ?>" alt="BASC Logo">
-                </div>
-                <?php if ($cfg_slogan !== ''): ?>
-                    <p class="basc-footer-slogan"><?php echo htmlspecialchars($cfg_slogan); ?></p>
-                <?php endif; ?>
-                <p class="basc-footer-desc">
-                    Đơn vị chuyên cung cấp keo chà ron Epoxy, dụng cụ ốp lát và dịch vụ thi công ron gạch chuyên nghiệp, thẩm mỹ bền lâu cho mọi công trình.
+        <div class="basc-footer-grid basc-footer-grid-4">
+            <!-- Cột 1: Thương hiệu BASE -->
+            <div class="basc-footer-col-brand">
+                <a href="<?php echo base_url(); ?>" class="basc-footer-logo-wrap" aria-label="BASE - Trang chủ">
+                    <img src="<?php echo $logo_url; ?>" alt="BASE Logo">
+                </a>
+                <p class="basc-footer-desc-v2">
+                    <?php echo htmlspecialchars($cfg_slogan !== '' ? $cfg_slogan : 'Chuyên vật tư & thi công ron gạch epoxy tại TP.HCM.'); ?>
                 </p>
                 <div class="basc-footer-social-row">
-                    <?php if ($cfg_fb !== '' && $cfg_fb !== '#'): ?>
-                        <a href="<?php echo htmlspecialchars($cfg_fb); ?>" target="_blank" rel="noopener" class="basc-icon-btn basc-icon-btn-footer" aria-label="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                    <?php endif; ?>
                     <?php if ($cfg_zalo !== '' && $cfg_zalo !== '#'): ?>
                         <a href="<?php echo htmlspecialchars($cfg_zalo); ?>" target="_blank" rel="noopener" class="basc-icon-btn basc-icon-btn-footer basc-icon-btn-zalo" aria-label="Zalo">
                             Zalo
@@ -61,28 +61,58 @@ $hotline_tel = preg_replace('/[^0-9+]/', '', $cfg_hotline);
                 </div>
             </div>
 
+            <!-- Cột 2: Sản phẩm -->
             <div>
-                <h4>Liên Kết Nhanh</h4>
+                <h4>Sản phẩm</h4>
                 <ul class="basc-footer-links">
-                    <li><a href="<?php echo base_url(); ?>">Trang chủ</a></li>
-                    <li><a href="<?php echo base_url('gioi-thieu'); ?>">Giới thiệu công ty</a></li>
-                    <li><a href="<?php echo base_url('san-pham'); ?>">Sản phẩm vật tư ron gạch</a></li>
-                    <li><a href="<?php echo base_url('dich-vu'); ?>">Dịch vụ thi công trọn gói</a></li>
-                    <li><a href="<?php echo base_url('tin-tuc'); ?>">Tin tức &amp; Kinh nghiệm</a></li>
-                    <li><a href="<?php echo base_url('lien-he'); ?>">Liên hệ tư vấn</a></li>
+                    <?php if (!empty($ft_cats)): ?>
+                        <?php foreach ($ft_cats as $fc): ?>
+                            <li>
+                                <a href="<?php echo base_url('san-pham/danh-muc/' . $fc['ccode']); ?>">
+                                    <?php echo htmlspecialchars($fc['ccat_products']); ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <li><a href="<?php echo base_url('san-pham'); ?>">Keo ron epoxy 2 thành phần</a></li>
+                        <li><a href="<?php echo base_url('san-pham'); ?>">Keo ron ánh kim tuyến</a></li>
+                        <li><a href="<?php echo base_url('san-pham'); ?>">Dụng cụ thi công</a></li>
+                        <li><a href="<?php echo base_url('san-pham'); ?>">Combo tự thi công</a></li>
+                    <?php endif; ?>
+                    <li><a href="<?php echo base_url('san-pham'); ?>">Xem tất cả sản phẩm</a></li>
                 </ul>
             </div>
 
+            <!-- Cột 3: Dịch vụ & Cẩm nang -->
             <div>
-                <h4>Thông Tin Liên Hệ</h4>
-                <ul class="basc-footer-contact">
+                <h4>Dịch vụ &amp; Cẩm nang</h4>
+                <ul class="basc-footer-links">
+                    <?php if (!empty($ft_srvs)): ?>
+                        <?php foreach ($ft_srvs as $fs): ?>
+                            <li>
+                                <a href="<?php echo base_url('dich-vu/' . $fs['ccode']); ?>">
+                                    <?php echo htmlspecialchars($fs['ctitle']); ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <li><a href="<?php echo base_url('dich-vu'); ?>">Thi công chà ron trọn gói</a></li>
+                        <li><a href="<?php echo base_url('dich-vu'); ?>">Cạo ron cũ, phục hồi ron</a></li>
+                        <li><a href="<?php echo base_url('dich-vu'); ?>">Chống thấm nhà tắm</a></li>
+                    <?php endif; ?>
+                    <li><a href="<?php echo base_url('tin-tuc'); ?>">Cẩm nang ron gạch</a></li>
+                    <li><a href="<?php echo base_url('gioi-thieu'); ?>">Về BASE</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 4: Liên hệ -->
+            <div>
+                <h4>Liên hệ</h4>
+                <ul class="basc-footer-contact basc-footer-contact-v2">
                     <?php if ($cfg_hotline !== ''): ?>
                         <li>
                             <i class="fa-solid fa-phone"></i>
-                            <div>
-                                <span class="basc-footer-label-sub">Hotline tư vấn &amp; đặt hàng:</span>
-                                <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="basc-footer-phone-link"><?php echo htmlspecialchars($cfg_hotline); ?></a>
-                            </div>
+                            <span>Hotline: <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="basc-footer-phone-inline"><?php echo htmlspecialchars($cfg_hotline); ?></a></span>
                         </li>
                     <?php endif; ?>
                     <?php if ($cfg_email !== ''): ?>
@@ -94,52 +124,53 @@ $hotline_tel = preg_replace('/[^0-9+]/', '', $cfg_hotline);
                     <?php if ($cfg_address !== ''): ?>
                         <li>
                             <i class="fa-solid fa-location-dot"></i>
-                            <span><strong>Trụ sở:</strong> <?php echo htmlspecialchars($cfg_address); ?></span>
+                            <span><?php echo htmlspecialchars($cfg_address); ?></span>
                         </li>
                     <?php endif; ?>
-                    <?php if ($cfg_vp !== ''): ?>
+                    <?php if ($cfg_vp !== '' && $cfg_vp !== $cfg_address): ?>
                         <li>
                             <i class="fa-solid fa-building"></i>
-                            <span><strong>Văn phòng:</strong> <?php echo htmlspecialchars($cfg_vp); ?></span>
-                        </li>
-                    <?php endif; ?>
-                    <?php if ($cfg_kho !== ''): ?>
-                        <li>
-                            <i class="fa-solid fa-warehouse"></i>
-                            <span><strong>Tổng kho:</strong> <?php echo htmlspecialchars($cfg_kho); ?></span>
+                            <span><?php echo htmlspecialchars($cfg_vp); ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if ($cfg_map !== '' && $cfg_map !== '#'): ?>
                         <li>
                             <i class="fa-solid fa-map-location-dot"></i>
-                            <a href="<?php echo htmlspecialchars($cfg_map); ?>" target="_blank" rel="noopener" class="basc-footer-map-link">Xem chỉ đường trên Google Maps</a>
+                            <a href="<?php echo htmlspecialchars($cfg_map); ?>" target="_blank" rel="noopener" class="basc-footer-map-link">Xem chỉ đường Google Maps</a>
                         </li>
                     <?php endif; ?>
                 </ul>
             </div>
         </div>
 
-        <div class="basc-footer-bottom">
-            <span>&copy; <?php echo date('Y'); ?> BASC – Chuyên Vật Tư &amp; Thi Công Ron Gạch.</span>
-            <span>Thiết kế hiện đại &amp; tối ưu chuyển đổi</span>
+        <div class="basc-footer-bottom basc-footer-bottom-v2">
+            <span>&copy; <?php echo date('Y'); ?> BASE</span>
         </div>
     </div>
 </footer>
 
-<!-- Floating Contact Buttons -->
-<div class="basc-floating">
+<!-- Sticky Call + Zalo Buttons (Cố định góc phải dưới ở tất cả các trang) -->
+<?php
+    $sticky_hotline_display = ($cfg_hotline !== '') ? $cfg_hotline : '0909 688 810';
+    $sticky_hotline_tel     = ($hotline_tel !== '') ? $hotline_tel : '0909688810';
+    $sticky_zalo_url        = ($cfg_zalo !== '' && $cfg_zalo !== '#') ? $cfg_zalo : ('https://zalo.me/' . $sticky_hotline_tel);
+?>
+<div class="basc-floating basc-floating-v2" aria-label="Liên hệ tư vấn nhanh">
     <button type="button" class="basc-float-btn basc-float-top" id="basc-scroll-top" title="Lên đầu trang" aria-label="Cuộn lên đầu trang">
         <i class="fa-solid fa-chevron-up"></i>
     </button>
-    <?php if ($cfg_zalo !== '' && $cfg_zalo !== '#'): ?>
-        <a href="<?php echo htmlspecialchars($cfg_zalo); ?>" target="_blank" rel="noopener" class="basc-float-btn basc-float-zalo" title="Chat Zalo">Zalo</a>
-    <?php endif; ?>
-    <?php if ($cfg_fb !== '' && $cfg_fb !== '#'): ?>
-        <a href="<?php echo htmlspecialchars($cfg_fb); ?>" target="_blank" rel="noopener" class="basc-float-btn basc-float-fb" title="Facebook BASC"><i class="fa-brands fa-facebook-f"></i></a>
-    <?php endif; ?>
-    <?php if ($cfg_hotline !== ''): ?>
-        <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="basc-float-btn basc-float-call" title="Gọi Hotline"><i class="fa-solid fa-phone"></i></a>
-    <?php endif; ?>
+
+    <a href="tel:<?php echo htmlspecialchars($sticky_hotline_tel); ?>" class="basc-sticky-item basc-sticky-call" aria-label="Gọi tư vấn <?php echo htmlspecialchars($sticky_hotline_display); ?>">
+        <span class="basc-sticky-label">Gọi tư vấn <?php echo htmlspecialchars($sticky_hotline_display); ?></span>
+        <span class="basc-sticky-circle basc-sticky-circle-call">
+            <i class="fa-solid fa-phone"></i>
+        </span>
+    </a>
+
+    <a href="<?php echo htmlspecialchars($sticky_zalo_url); ?>" target="_blank" rel="noopener" class="basc-sticky-item basc-sticky-zalo" aria-label="Tư vấn qua Zalo">
+        <span class="basc-sticky-label">Tư vấn qua Zalo</span>
+        <span class="basc-sticky-circle basc-sticky-circle-zalo">Zalo</span>
+    </a>
 </div>
 
 <!-- Modal Popup Giỏ Hàng & Đặt Hàng Nhanh -->
@@ -237,25 +268,141 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 5. Lọc nhóm sản phẩm
-    document.querySelectorAll('.basc-tab-btn').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            var filter = tab.getAttribute('data-filter');
-            document.querySelectorAll('.basc-tab-btn').forEach(function (t) {
-                t.classList.remove('is-active');
-            });
-            tab.classList.add('is-active');
+    // 5. Lọc sản phẩm theo Hãng keo (Trang chủ v2)
+    var brandTabs = document.querySelectorAll('.basc-brand-tab');
+    var productCardsV2 = document.querySelectorAll('.basc-pcard-v2');
+    var seeAllProductsLink = document.getElementById('basc-products-see-all');
+    var emptyProductsBox = document.getElementById('basc-products-empty');
 
-            document.querySelectorAll('.basc-product-card').forEach(function (card) {
-                var group = card.getAttribute('data-group');
-                if (filter === 'all' || group === filter) {
-                    card.classList.remove('is-hidden');
-                } else {
-                    card.classList.add('is-hidden');
+    if (brandTabs.length > 0 && productCardsV2.length > 0) {
+        brandTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var targetBrand = (tab.getAttribute('data-brand') || 'all').toLowerCase();
+                var targetBrandId = tab.getAttribute('data-brand-id') || '';
+                var targetBrandName = tab.getAttribute('data-brand-name') || '';
+                var targetHref = tab.getAttribute('data-brand-href') || '<?php echo base_url('san-pham'); ?>';
+
+                brandTabs.forEach(function (t) {
+                    t.classList.remove('is-active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('is-active');
+                tab.setAttribute('aria-selected', 'true');
+
+                if (seeAllProductsLink) {
+                    seeAllProductsLink.setAttribute('href', targetHref);
+                    seeAllProductsLink.innerHTML = (targetBrand === 'all' || !targetBrandName)
+                        ? 'Xem tất cả sản phẩm &rarr;'
+                        : 'Xem tất cả sản phẩm ' + targetBrandName + ' &rarr;';
+                }
+
+                var shownCount = 0;
+                productCardsV2.forEach(function (card) {
+                    var cBrand = (card.getAttribute('data-brand') || '').toLowerCase();
+                    var cBrandId = card.getAttribute('data-brand-id') || '';
+                    var matched = (targetBrand === 'all') ||
+                                  (cBrand !== '' && cBrand === targetBrand) ||
+                                  (targetBrandId !== '' && targetBrandId !== '0' && cBrandId === targetBrandId);
+
+                    if (matched && shownCount < 8) {
+                        card.classList.remove('is-hidden');
+                        shownCount++;
+                    } else {
+                        card.classList.add('is-hidden');
+                    }
+                });
+
+                if (emptyProductsBox) {
+                    emptyProductsBox.style.display = (shownCount === 0) ? 'block' : 'none';
                 }
             });
         });
+    }
+
+    // 5b. Thanh Báo Giá Nhanh (Quick Quote CTA Bar - AJAX)
+    var qqForm = document.getElementById('basc-quick-quote-form');
+    var qqSuccess = document.getElementById('basc-qq-success');
+    var qqResetBtn = document.getElementById('basc-qq-reset-btn');
+    var qqServiceInput = document.getElementById('basc-qq-service-input');
+    var qqNoteInput = document.getElementById('basc-qq-note-input');
+    var qqRadios = document.querySelectorAll('.basc-qq-radio');
+
+    qqRadios.forEach(function (radio) {
+        radio.addEventListener('click', function () {
+            qqRadios.forEach(function (r) {
+                r.classList.remove('is-selected');
+                r.setAttribute('aria-checked', 'false');
+            });
+            radio.classList.add('is-selected');
+            radio.setAttribute('aria-checked', 'true');
+            if (qqServiceInput) {
+                qqServiceInput.value = radio.getAttribute('data-need') || 'Báo giá thi công chà ron';
+            }
+        });
     });
+
+    // Click "Báo giá thi công" trên card sản phẩm -> tự điền ghi chú & cuộn lên thanh báo giá
+    document.querySelectorAll('.js-quick-quote-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var prodName = btn.getAttribute('data-product') || '';
+            if (qqNoteInput && prodName) {
+                qqNoteInput.value = 'Quan tâm sản phẩm: ' + prodName;
+            }
+            if (qqRadios.length > 1) {
+                qqRadios[1].click();
+            }
+            var nameInput = document.getElementById('qq-cname');
+            if (nameInput) {
+                setTimeout(function () { nameInput.focus(); }, 450);
+            }
+        });
+    });
+
+    if (qqForm) {
+        qqForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var submitBtn = document.getElementById('basc-qq-submit-btn');
+            var originalHtml = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
+            }
+
+            var formData = new FormData(qqForm);
+            fetch(qqForm.getAttribute('action'), {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                body: formData
+            })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                if (data && data.status === 'success') {
+                    qqForm.style.display = 'none';
+                    if (qqSuccess) qqSuccess.style.display = 'flex';
+                    qqForm.reset();
+                    showToast(data.message || 'Đã nhận yêu cầu báo giá thành công!');
+                } else {
+                    showToast((data && data.message) ? data.message : 'Vui lòng kiểm tra lại họ tên và số điện thoại.');
+                }
+            })
+            .catch(function () {
+                showToast('Lỗi kết nối máy chủ, vui lòng thử lại hoặc gọi hotline.');
+            })
+            .finally(function () {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalHtml;
+                }
+            });
+        });
+    }
+
+    if (qqResetBtn && qqForm && qqSuccess) {
+        qqResetBtn.addEventListener('click', function () {
+            qqSuccess.style.display = 'none';
+            qqForm.style.display = 'flex';
+        });
+    }
 
     // 6. Toast Notification
     var toast = document.getElementById('basc-toast');
@@ -728,12 +875,378 @@ document.addEventListener('DOMContentLoaded', function () {
         startAutoPlay();
     }
 
-    document.querySelectorAll('.js-ugc-item').forEach(function (card) {
+    // 8. Carousel Đánh Giá Khách Hàng (1 dòng không xuống hàng)
+    var reviewsTrack = document.getElementById('basc-reviews-track');
+    var reviewsContainer = document.getElementById('basc-reviews-track-container');
+    var reviewPrevBtn = document.getElementById('basc-review-prev');
+    var reviewNextBtn = document.getElementById('basc-review-next');
+    var reviewDotsContainer = document.getElementById('basc-reviews-dots');
+
+    if (reviewsTrack && reviewsContainer) {
+        var reviewCards = reviewsTrack.querySelectorAll('.basc-review-card');
+        var totalReviewCards = reviewCards.length;
+
+        if (totalReviewCards > 0) {
+            var currentReviewIdx = 0;
+            var reviewTimer = null;
+            var reviewInterval = 5000;
+
+            function getReviewVisibleCount() {
+                var w = window.innerWidth;
+                if (w <= 640) return 1;
+                if (w <= 1024) return 2;
+                return 3;
+            }
+
+            function getReviewMaxIndex() {
+                var visible = getReviewVisibleCount();
+                return Math.max(0, totalReviewCards - visible);
+            }
+
+            function renderReviewDots() {
+                if (!reviewDotsContainer) return;
+                reviewDotsContainer.innerHTML = '';
+                var maxIdx = getReviewMaxIndex();
+                if (maxIdx <= 0) return;
+
+                var totalSteps = maxIdx + 1;
+                for (var i = 0; i < totalSteps; i++) {
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'basc-review-dot' + (i === currentReviewIdx ? ' is-active' : '');
+                    dot.setAttribute('aria-label', 'Đến đánh giá ' + (i + 1));
+                    dot.setAttribute('data-index', i);
+                    dot.addEventListener('click', function () {
+                        var idx = parseInt(this.getAttribute('data-index'), 10);
+                        if (!isNaN(idx)) {
+                            goToReview(idx);
+                            startReviewAuto();
+                        }
+                    });
+                    reviewDotsContainer.appendChild(dot);
+                }
+            }
+
+            function updateReviewDots() {
+                if (!reviewDotsContainer) return;
+                var dots = reviewDotsContainer.querySelectorAll('.basc-review-dot');
+                dots.forEach(function (d, i) {
+                    if (i === currentReviewIdx) d.classList.add('is-active');
+                    else d.classList.remove('is-active');
+                });
+            }
+
+            function updateReviewButtons() {
+                var maxIdx = getReviewMaxIndex();
+                if (reviewPrevBtn) reviewPrevBtn.disabled = (currentReviewIdx <= 0);
+                if (reviewNextBtn) reviewNextBtn.disabled = (currentReviewIdx >= maxIdx);
+                if (maxIdx <= 0) {
+                    if (reviewPrevBtn) reviewPrevBtn.style.display = 'none';
+                    if (reviewNextBtn) reviewNextBtn.style.display = 'none';
+                } else {
+                    if (reviewPrevBtn) reviewPrevBtn.style.display = 'inline-flex';
+                    if (reviewNextBtn) reviewNextBtn.style.display = 'inline-flex';
+                }
+            }
+
+            function goToReview(index) {
+                var maxIdx = getReviewMaxIndex();
+                if (index < 0) index = 0;
+                if (index > maxIdx) index = maxIdx;
+                currentReviewIdx = index;
+
+                var firstCard = reviewCards[0];
+                if (firstCard) {
+                    var cardWidth = firstCard.getBoundingClientRect().width;
+                    var gap = (window.innerWidth <= 1024) ? 20 : 24;
+                    var offset = currentReviewIdx * (cardWidth + gap);
+                    reviewsTrack.style.transform = 'translateX(-' + offset + 'px)';
+                }
+
+                updateReviewDots();
+                updateReviewButtons();
+            }
+
+            function startReviewAuto() {
+                stopReviewAuto();
+                var maxIdx = getReviewMaxIndex();
+                if (maxIdx <= 0) return;
+                reviewTimer = setInterval(function () {
+                    var next = currentReviewIdx + 1;
+                    if (next > maxIdx) next = 0;
+                    goToReview(next);
+                }, reviewInterval);
+            }
+
+            function stopReviewAuto() {
+                if (reviewTimer) {
+                    clearInterval(reviewTimer);
+                    reviewTimer = null;
+                }
+            }
+
+            if (reviewPrevBtn) {
+                reviewPrevBtn.addEventListener('click', function () {
+                    goToReview(currentReviewIdx - 1);
+                    startReviewAuto();
+                });
+            }
+
+            if (reviewNextBtn) {
+                reviewNextBtn.addEventListener('click', function () {
+                    var maxIdx = getReviewMaxIndex();
+                    var next = currentReviewIdx + 1;
+                    if (next > maxIdx) next = 0;
+                    goToReview(next);
+                    startReviewAuto();
+                });
+            }
+
+            reviewsContainer.addEventListener('mouseenter', stopReviewAuto);
+            reviewsContainer.addEventListener('mouseleave', startReviewAuto);
+
+            var rTouchStartX = 0;
+            var rTouchEndX = 0;
+            reviewsContainer.addEventListener('touchstart', function (e) {
+                rTouchStartX = e.changedTouches[0].screenX;
+                stopReviewAuto();
+            }, { passive: true });
+
+            reviewsContainer.addEventListener('touchend', function (e) {
+                rTouchEndX = e.changedTouches[0].screenX;
+                var diff = rTouchStartX - rTouchEndX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) goToReview(currentReviewIdx + 1);
+                    else goToReview(currentReviewIdx - 1);
+                }
+                startReviewAuto();
+            }, { passive: true });
+
+            window.addEventListener('resize', function () {
+                renderReviewDots();
+                goToReview(currentReviewIdx);
+            });
+
+            renderReviewDots();
+            goToReview(0);
+            startReviewAuto();
+        }
+    }
+
+    // 9. TikTok Showcase Modal (Nhúng video dọc 9:16 + mở link TikTok gốc)
+    var tkModal = document.getElementById('basc-tiktok-modal');
+    var tkBackdrop = document.getElementById('basc-tiktok-modal-backdrop');
+    var tkClose = document.getElementById('basc-tiktok-modal-close');
+    var tkTitle = document.getElementById('basc-tiktok-modal-title');
+    var tkBody = document.getElementById('basc-tiktok-modal-body');
+    var tkOrigin = document.getElementById('basc-tiktok-modal-origin');
+
+    function closeTiktokModal() {
+        if (!tkModal) return;
+        tkModal.classList.remove('is-open');
+        tkModal.setAttribute('aria-hidden', 'true');
+        if (tkBody) tkBody.innerHTML = '';
+        document.body.style.overflow = '';
+    }
+
+    if (tkBackdrop) tkBackdrop.addEventListener('click', closeTiktokModal);
+    if (tkClose) tkClose.addEventListener('click', closeTiktokModal);
+
+    document.querySelectorAll('.js-tiktok-card').forEach(function (card) {
         card.addEventListener('click', function () {
-            var title = card.getAttribute('data-title') || 'Công trình BASC';
-            showToast('Đang mở xem: ' + title);
+            var title = card.getAttribute('data-title') || 'Video công trình BASE';
+            var tkUrl = card.getAttribute('data-tiktok-url') || '';
+            var tkId = card.getAttribute('data-tiktok-id') || '';
+
+            if (tkId && tkModal && tkBody) {
+                if (tkTitle) tkTitle.innerHTML = '<i class="fa-brands fa-tiktok"></i> ' + title;
+                tkBody.innerHTML =
+                    '<iframe src="https://www.tiktok.com/embed/v2/' + encodeURIComponent(tkId) + '" ' +
+                    'allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>';
+                if (tkOrigin) {
+                    tkOrigin.setAttribute('href', tkUrl || ('https://www.tiktok.com/video/' + tkId));
+                }
+                tkModal.classList.add('is-open');
+                tkModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            } else if (tkUrl && tkUrl !== '#') {
+                window.open(tkUrl, '_blank', 'noopener');
+            } else {
+                showToast('Video TikTok công trình đang được cập nhật!');
+            }
         });
     });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && tkModal && tkModal.classList.contains('is-open')) {
+            closeTiktokModal();
+        }
+    });
+
+    // 10. Trang Dịch vụ Listing: Lọc theo vị trí thi công
+    var svcFilterPills = document.querySelectorAll('.basc-svc-filter-pill');
+    var svcCards = document.querySelectorAll('.basc-svc-full-card');
+    var svcEmpty = document.getElementById('basc-svc-empty');
+    var svcResetBtn = document.getElementById('basc-svc-reset-filter');
+
+    function applyServiceFilter(locKey) {
+        var visible = 0;
+        svcFilterPills.forEach(function (p) {
+            var active = (p.getAttribute('data-loc') === locKey);
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        svcCards.forEach(function (card) {
+            var locs = (card.getAttribute('data-locs') || '').split(/\s+/);
+            var matched = (locKey === 'all') || (locs.indexOf(locKey) !== -1);
+            card.classList.toggle('is-hidden', !matched);
+            if (matched) visible++;
+        });
+        if (svcEmpty) svcEmpty.style.display = (visible === 0) ? 'block' : 'none';
+    }
+
+    if (svcFilterPills.length > 0 && svcCards.length > 0) {
+        svcFilterPills.forEach(function (pill) {
+            pill.addEventListener('click', function () {
+                applyServiceFilter(pill.getAttribute('data-loc') || 'all');
+            });
+        });
+        if (svcResetBtn) {
+            svcResetBtn.addEventListener('click', function () {
+                applyServiceFilter('all');
+            });
+        }
+    }
+
+    // 11. Trang Dịch vụ Chi tiết: Tự tạo Mục lục (TOC) + Xem thêm/Thu gọn bài SEO
+    var seoBody = document.getElementById('basc-svcd-seo-body');
+    var tocList = document.getElementById('basc-svcd-toc-list');
+    var tocWrap = document.getElementById('basc-svcd-toc-wrap');
+    var seoToggleWrap = document.getElementById('basc-svcd-seo-toggle-wrap');
+    var seoToggleBtn = document.getElementById('basc-svcd-seo-toggle');
+
+    if (seoBody && tocList) {
+        var headings = seoBody.querySelectorAll('h2, h3');
+        if (headings.length > 0) {
+            headings.forEach(function (h, idx) {
+                if (!h.id) h.id = 'svc-sec-' + (idx + 1);
+                var li = document.createElement('li');
+                if (h.tagName.toLowerCase() === 'h3') li.className = 'is-sub';
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = h.textContent.trim();
+                a.addEventListener('click', function (ev) {
+                    ev.preventDefault();
+                    if (seoBody.classList.contains('is-collapsed')) {
+                        seoBody.classList.remove('is-collapsed');
+                        if (seoToggleBtn) seoToggleBtn.innerHTML = 'Thu gọn nội dung <i class="fa-solid fa-chevron-up"></i>';
+                    }
+                    h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        } else if (tocWrap) {
+            tocWrap.style.display = 'none';
+        }
+
+        if (seoBody.scrollHeight > 520 && seoToggleWrap && seoToggleBtn) {
+            seoBody.classList.add('is-collapsed');
+            seoToggleWrap.style.display = 'block';
+            seoToggleBtn.addEventListener('click', function () {
+                var collapsed = seoBody.classList.toggle('is-collapsed');
+                seoToggleBtn.innerHTML = collapsed
+                    ? 'Xem thêm nội dung <i class="fa-solid fa-chevron-down"></i>'
+                    : 'Thu gọn nội dung <i class="fa-solid fa-chevron-up"></i>';
+            });
+        }
+    }
+
+    // 12. Submit AJAX cho Form đặt lịch / báo giá ở trang Dịch vụ
+    document.querySelectorAll('.js-ajax-schedule-form').forEach(function (frm) {
+        frm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = frm.querySelector('button[type="submit"]');
+            var oldHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
+            }
+            fetch(frm.getAttribute('action'), {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                body: new FormData(frm)
+            })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (data && data.status === 'success') {
+                    frm.reset();
+                    showToast(data.message || 'Đã nhận yêu cầu! BASE sẽ liên hệ sớm nhất.');
+                } else {
+                    showToast((data && data.message) ? data.message : 'Vui lòng nhập đầy đủ họ tên và số điện thoại.');
+                }
+            })
+            .catch(function () {
+                showToast('Lỗi kết nối, vui lòng thử lại hoặc gọi hotline.');
+            })
+            .finally(function () {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = oldHtml;
+                }
+            });
+        });
+    });
+
+    // 13. Trang Sản Phẩm Chi Tiết: Tự tạo Mục lục (TOC) + Mở rộng / Thu gọn phần mô tả rich text
+    var pdpRtBody = document.getElementById('basc-pdp-rt-body');
+    var pdpTocList = document.getElementById('basc-pdp-toc-list');
+    var pdpTocWrap = document.getElementById('basc-pdp-toc-wrap');
+    var pdpFade = document.getElementById('basc-pdp-rt-fade');
+    var pdpToggleWrap = document.getElementById('basc-pdp-rt-toggle-wrap');
+    var pdpToggleBtn = document.getElementById('basc-pdp-rt-toggle-btn');
+
+    if (pdpRtBody) {
+        if (pdpTocList) {
+            var pdpHeadings = pdpRtBody.querySelectorAll('h2, h3');
+            if (pdpHeadings.length > 0) {
+                pdpHeadings.forEach(function (h, idx) {
+                    if (!h.id) h.id = 'pdp-sec-' + (idx + 1);
+                    var li = document.createElement('li');
+                    if (h.tagName.toLowerCase() === 'h3') li.className = 'is-sub';
+                    var a = document.createElement('a');
+                    a.href = '#' + h.id;
+                    a.textContent = h.textContent.trim();
+                    a.addEventListener('click', function (ev) {
+                        ev.preventDefault();
+                        if (pdpRtBody.classList.contains('is-collapsed')) {
+                            pdpRtBody.classList.remove('is-collapsed');
+                            if (pdpFade) pdpFade.style.display = 'none';
+                            if (pdpToggleBtn) pdpToggleBtn.innerHTML = 'Thu gọn <i class="fa-solid fa-chevron-up"></i>';
+                        }
+                        h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                    li.appendChild(a);
+                    pdpTocList.appendChild(li);
+                });
+            } else if (pdpTocWrap) {
+                pdpTocWrap.style.display = 'none';
+            }
+        }
+
+        if (pdpRtBody.scrollHeight > 660 && pdpToggleWrap && pdpToggleBtn) {
+            pdpRtBody.classList.add('is-collapsed');
+            if (pdpFade) pdpFade.style.display = 'block';
+            pdpToggleWrap.style.display = 'flex';
+            pdpToggleBtn.addEventListener('click', function () {
+                var collapsed = pdpRtBody.classList.toggle('is-collapsed');
+                if (pdpFade) pdpFade.style.display = collapsed ? 'block' : 'none';
+                pdpToggleBtn.innerHTML = collapsed
+                    ? 'Xem thêm nội dung <i class="fa-solid fa-chevron-down"></i>'
+                    : 'Thu gọn <i class="fa-solid fa-chevron-up"></i>';
+            });
+        }
+    }
 });
 </script>
 

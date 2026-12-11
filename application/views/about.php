@@ -10,6 +10,11 @@
    if (empty($hotline_main)) {
        $hotline_main = '0333872153';
    }
+
+   $site_configs = !empty($site_configs) ? $site_configs : [];
+   $about_cta_title = !empty($site_configs['about_cta_title']) ? $site_configs['about_cta_title'] : 'Đồng Hành Cùng BASE Kiến Tạo Không Gian Sang Trọng';
+   $about_cta_desc  = !empty($site_configs['about_cta_desc']) ? $site_configs['about_cta_desc'] : 'Liên hệ ngay hôm nay để nhận tư vấn bảng màu keo ron Epoxy cao cấp và đặt lịch khảo sát công trình hoàn toàn miễn phí!';
+   $about_cta_btn   = !empty($site_configs['about_cta_btn']) ? $site_configs['about_cta_btn'] : 'Xem Vật Tư Keo Ron';
 ?>
 
 <div class="container about-page-wrapper reveal">
@@ -44,16 +49,16 @@
             ?>
         </div>
 
-        <!-- Khối Liên Hệ & Khảo Sát -->
+        <!-- Khối Liên Hệ & Khảo Sát (Cấu hình động tại Quản Lý Cấu Hình: about_cta_title, about_cta_desc, about_cta_btn) -->
         <div class="about-cta-card">
-            <h3>Đồng Hành Cùng BASE Kiến Tạo Không Gian Sang Trọng</h3>
-            <p>Liên hệ ngay hôm nay để nhận tư vấn bảng màu keo ron Epoxy cao cấp và đặt lịch khảo sát công trình hoàn toàn miễn phí!</p>
+            <h3><?php echo htmlspecialchars($about_cta_title); ?></h3>
+            <p><?php echo htmlspecialchars($about_cta_desc); ?></p>
             <div class="cta-btns">
                 <a href="tel:<?php echo $hotline_main; ?>" class="btn-cta-white">
                     <i class="fas fa-phone-alt"></i> Hotline: <?php echo $hotline_main; ?>
                 </a>
                 <a href="<?php echo base_url(); ?>san-pham" class="btn-cta-outline">
-                    <i class="fas fa-cubes"></i> Xem Vật Tư Keo Ron
+                    <i class="fas fa-cubes"></i> <?php echo htmlspecialchars($about_cta_btn); ?>
                 </a>
             </div>
         </div>

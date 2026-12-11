@@ -236,8 +236,81 @@ function get_value_by_config($nid)
 		$str_query .= ' WHERE a.nid is not null ';
 		$str_query .= ' AND a.nid = '.$nid;
 		$obj_result = $obj_helper->db->query($str_query);  
-		return $obj_result->row_array()['cvalue'];
+		$row = $obj_result ? $obj_result->row_array() : null;
+		return !empty($row['cvalue']) ? $row['cvalue'] : '';
 	}	
+function get_value_by_code($code, $default = '')
+	{
+		$obj_helper =& get_instance(); 
+		$obj_helper->load->database();	
+		$str_query = ' SELECT a.cvalue';
+		$str_query .= ' FROM '.Fget_ap_table('tconfig').' as a ';
+		$str_query .= ' WHERE a.nid is not null ';
+		$str_query .= ' AND a.ccode = ' . $obj_helper->db->escape($code);
+		$str_query .= ' AND (a.nstatus = 1 OR a.nstatus IS NULL) LIMIT 1';
+		$obj_result = $obj_helper->db->query($str_query);  
+		if ($obj_result && $obj_result->num_rows() > 0) {
+			$row = $obj_result->row_array();
+			return (isset($row['cvalue']) && trim((string)$row['cvalue']) !== '') ? $row['cvalue'] : $default;
+		}
+		return $default;
+	}
+function get_config_by_code($code)
+	{
+		$obj_helper =& get_instance(); 
+		$obj_helper->load->database();	
+		$str_query = ' SELECT *';
+		$str_query .= ' FROM '.Fget_ap_table('tconfig').' as a ';
+		$str_query .= ' WHERE a.nid is not null ';
+		$str_query .= ' AND a.ccode = ' . $obj_helper->db->escape($code);
+		$str_query .= ' LIMIT 1';
+		$obj_result = $obj_helper->db->query($str_query);  
+		return ($obj_result && $obj_result->num_rows() > 0) ? $obj_result->row_array() : null;
+	}
+if (!function_exists('get_page_seo_meta')) {
+function get_page_seo_meta($entity_type, $entity_key)
+	{
+		$entity_type = trim((string)$entity_type);
+		$entity_key  = trim((string)$entity_key);
+		if ($entity_type === '' || $entity_key === '') {
+			return array();
+		}
+		$obj_helper =& get_instance();
+		$obj_helper->load->database();
+		$table = Fget_ap_table('tseo_meta');
+		$str_query = ' SELECT cseo_title, cseo_desc, cseo_robots, cseo_canonical, cseo_schema'
+			. ' FROM ' . $table
+			. ' WHERE centity_type = ' . $obj_helper->db->escape($entity_type)
+			. ' AND centity_key = ' . $obj_helper->db->escape($entity_key)
+			. ' LIMIT 1';
+		$obj_result = $obj_helper->db->query($str_query);
+		return ($obj_result && $obj_result->num_rows() > 0) ? $obj_result->row_array() : array();
+	}
+}
+if (!function_exists('apply_page_seo_meta')) {
+function apply_page_seo_meta(&$data, $entity_type, $entity_key, $fallback_type = '', $fallback_key = '')
+	{
+		$meta = get_page_seo_meta($entity_type, $entity_key);
+		if ($fallback_type !== '' && $fallback_key !== '') {
+			$fb = get_page_seo_meta($fallback_type, $fallback_key);
+			if (!empty($fb)) {
+				foreach (array('cseo_title', 'cseo_desc', 'cseo_robots', 'cseo_canonical', 'cseo_schema') as $k) {
+					if ((!isset($meta[$k]) || trim((string)$meta[$k]) === '') && !empty($fb[$k])) {
+						$meta[$k] = $fb[$k];
+					}
+				}
+			}
+		}
+		$data['seo_meta'] = $meta;
+		if (!empty($meta['cseo_title']) && trim((string)$meta['cseo_title']) !== '') {
+			$data['title'] = trim((string)$meta['cseo_title']);
+		}
+		if (!empty($meta['cseo_desc']) && trim((string)$meta['cseo_desc']) !== '') {
+			$data['description'] = trim((string)$meta['cseo_desc']);
+		}
+		return $meta;
+	}
+}	
 function get_config_byid2($nid)
 	{
 		$obj_helper =& get_instance(); 

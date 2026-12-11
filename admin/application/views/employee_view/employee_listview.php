@@ -53,7 +53,6 @@
 								  </th>
 								 <th>ID tài khoản</th>
 								 <th><?php echo $lbl_cemail; ?></th>
-								 <th><?php echo $lbl_cisadmin; ?></th>
 								 <th><?php echo $lbl_cnote; ?></th>
 								 <th><?php echo $lbl_ddate01; ?></th>
 								 <th><?php echo $lbl_ddate02; ?></th>
@@ -77,7 +76,6 @@
 									 </td>
 								 <td><a href="<?php echo base_url() . 'index.php/do_employee/f_edit/' . $data['nid']; ?>"><?php echo $data['cuserid']; ?></a></td>
 								 <td><?php echo $data['cemail']; ?></td>
-								 <td><?php echo $data['cisadmin_name']; ?></td>
 								 <td><?php echo $data['cnote']; ?></td>
 								 <td><?php echo Fview_date($data['ddate01']); ?></td>
 								 <td><?php echo Fview_date($data['ddate02']); ?></td>

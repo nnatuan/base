@@ -33,6 +33,15 @@
 												<textarea class="form-control" id="editor1" name="txt_ccontent"><?php echo $txt_ccontent; ?></textarea>
 											</div>
 										</div>
+
+										<div class="mt-4">
+											<?php $this->load->view('modules/mod_seo_box', array(
+												'seo_meta'          => isset($seo_meta) ? $seo_meta : array(),
+												'seo_schema_preset' => 'about',
+												'seo_box_id'        => 'article_' . (int)$nid,
+												'seo_box_note'      => 'Áp dụng cho trang bài viết giới thiệu (VD: bài ID=1 hiển thị tại <code>/gioi-thieu</code>).',
+											)); ?>
+										</div>
 										
 										
 										<div class="ln_solid"></div>

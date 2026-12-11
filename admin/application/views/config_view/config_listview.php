@@ -1,5 +1,5 @@
 <!-- page content -->
-<form name="frm_main" method="post" action="<?php echo $link_page; ?>"> 
+<form name="frm_main" method="post" action="<?php echo $link_page; ?>" onsubmit="if(!this.hidden_button.value){this.hidden_button.value='btn_filter';}"> 
         <div class="right_col" role="main">
           <div class="">
             <div class="page-title cb">
@@ -20,6 +20,9 @@
                   <div class="x_title">
                     <h2>QUẢN LÝ CẤU HÌNH</h2>
                     <ul class="nav navbar-right panel_toolbox">
+                      <li>
+                        <input name="btn_header_add" type="button" class="btn btn-primary btn-sm" value="Thêm mới" onclick="location.href='<?php echo base_url(); ?>index.php/do_config/f_add';"/>
+                      </li>
                       <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
                       </li>
                      
@@ -33,27 +36,57 @@
 							<table id="datatable" class="table table-striped table-bordered" style="width:100%">
 							  <thead>
 								<tr>
-								 <th class="text-center">#</th>
-								 <th><?php echo $lbl_cname;?></th>
+								 <th class="text-center" style="width:70px;">#</th>
+								 <th style="width:250px;"><?php echo $lbl_cname;?></th>
 								 <th><?php echo $lbl_cvalue;?></th>
-								 <th><?php echo $lbl_cnote;?></th>
-								 <th><?php echo $lbl_date01 ?></th>
-								 <th>Ngày sửa</th>
+								 <th style="width:140px;"><?php echo $lbl_cnote;?></th>
+								 <th style="width:110px;"><?php echo $lbl_date01 ?></th>
+								 <th style="width:110px;">Ngày sửa</th>
 							  </tr>
 							  </thead>
 								<tbody>
-								<?php $i=1; 
+								<tr class="filter">
+									<td class="text-center">
+										<input name="btn_filter" type="button" class="btn btn-info btn-sm" value="<?php echo !empty($btn_filter) ? $btn_filter : 'Lọc'; ?>" onclick="js_SetSubmitButtonClick(this.form,this.name);"/>
+									</td>
+									<td>
+										<input name="txtf_cname" type="text" class="form-control form-control-sm" value="<?php echo htmlspecialchars($txtf_cname); ?>" id="txtf_cname" placeholder="Tìm tên/mã..."/>
+									</td>
+									<td>
+										<input name="txtf_cvalue" type="text" class="form-control form-control-sm" value="<?php echo htmlspecialchars($txtf_cvalue); ?>" id="txtf_cvalue" placeholder="Tìm giá trị..."/>
+									</td>
+									<td>
+										<input name="txtf_cnote" type="text" class="form-control form-control-sm" value="<?php echo htmlspecialchars($txtf_cnote); ?>" id="txtf_cnote" placeholder="Tìm ghi chú..."/>
+									</td>
+									<td>
+										<input name="txtf_ddate01" type="text" class="form-control form-control-sm" value="<?php echo htmlspecialchars($txtf_ddate01); ?>" id="txtf_ddate01" placeholder="YYYY-MM-DD"/>
+									</td>
+									<td>&nbsp;</td>
+								</tr>
+								<?php 
+								if(!empty($data_view)) {
+									$i = ($txt_current_page - 1) * $txt_row_per_page + 1; 
 									foreach($data_view as $data) {
 								?>
 							  <tr>
-								 <td><?php echo $i; ?></td>
-								 <td class="text-left"><a href="<?php echo base_url() . 'index.php/do_config/f_edit/' . $data['nid']; ?>"><?php echo Fview_text($data['cname']); ?></a></td>   
+								 <td class="text-center"><?php echo $i; ?></td>
+								 <td class="text-left">
+									<a href="<?php echo base_url() . 'index.php/do_config/f_edit/' . $data['nid']; ?>" style="font-weight:600;color:#0056b3;"><?php echo Fview_text($data['cname']); ?></a>
+									<?php if(!empty($data['ccode'])): ?>
+										<div style="font-size:11px;color:#888;font-family:monospace;margin-top:2px;">[<?php echo htmlspecialchars($data['ccode']); ?>]</div>
+									<?php endif; ?>
+								 </td>   
 								 <td><?php echo Fview_text($data['cvalue']); ?></td>					 
 								 <td><?php if(strlen($data['cnote'])>35) echo Fview_text(substr($data['cnote'],0,35)).'...';else  echo Fview_text($data['cnote']); ?></td>
 								 <td><?php echo Fview_date($data['ddate01']); ?></td>
 								 <td><?php echo Fview_date($data['ddate02']); ?></td>
 							  </tr>
-								<?php $i++;} ?>
+								<?php $i++;} 
+								} else { ?>
+							  <tr>
+								 <td colspan="6" class="text-center text-muted" style="padding: 20px;">Không tìm thấy bản ghi cấu hình nào phù hợp với bộ lọc.</td>
+							  </tr>
+								<?php } ?>
 							  </tbody>
 							</table>
 							

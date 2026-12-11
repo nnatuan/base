@@ -437,6 +437,7 @@ private function do_business()
 		$data['get_message_notnull']   	= Fget_icon_notnull() . $this->lang->line('msg.0000.NotNullValue');;
 		
 		$data['nid'] 				= $this->m_nid;
+		$data['seo_meta']			= !empty($this->m_nid) ? admin_get_seo_meta('area_product', (string)$this->m_nid) : admin_get_seo_meta('', '');
 		
 		// tieu de form
 		$data['lbl_form_title'] 	= $this->m_form_module;
@@ -594,7 +595,13 @@ private function insert_data()
 				);
 
 			// Goi phuong thuc cap nhat thong tin vao database.	
-			$this->module_model->insert($data);		
+			$this->module_model->insert($data);
+			if (trim((string)$this->m_txt_ccode) === 'product_area') {
+				$new_nid = $this->db->insert_id();
+				if (!empty($new_nid)) {
+					admin_save_seo_meta('area_product', (string)$new_nid, $_POST);
+				}
+			}
 		return TRUE;
 		}
 		else
@@ -673,7 +680,10 @@ private function update_data()
 				$data['cimage'] = $this->m_txt_cthumb_img;
             }
 			
-			$this->module_model->update_bynid($this->m_nid, $data);		
+			$this->module_model->update_bynid($this->m_nid, $data);
+			if (trim((string)$this->m_txt_ccode) === 'product_area') {
+				admin_save_seo_meta('area_product', (string)$this->m_nid, $_POST);
+			}
 			return TRUE; 
 		}
 		else

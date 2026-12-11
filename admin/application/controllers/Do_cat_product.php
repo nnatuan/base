@@ -539,6 +539,7 @@ private function do_business()
 		
 //Truyen bien nid cho view
 		$data['nid']						=$this->m_nid;
+		$data['seo_meta']					= !empty($this->m_nid) ? admin_get_seo_meta('cat_product', (string)$this->m_nid) : admin_get_seo_meta('', '');
 	
 		
 		
@@ -680,6 +681,10 @@ private function insert_data()
 		
 		// Goi phuong thuc cap nhat thong tin vao database.	
 		$this->cat_product_model->insert($data);
+		$new_nid = $this->db->insert_id();
+		if (!empty($new_nid)) {
+			admin_save_seo_meta('cat_product', (string)$new_nid, $_POST);
+		}
 	
 		return TRUE;
 		}
@@ -793,6 +798,7 @@ private function update_data()
             }
 			*/
 		$this->cat_product_model->update_bynid($this->m_nid, $data);
+		admin_save_seo_meta('cat_product', (string)$this->m_nid, $_POST);
 	
 			return TRUE; 
 		}

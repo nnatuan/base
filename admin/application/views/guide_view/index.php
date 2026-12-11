@@ -67,6 +67,7 @@
 					<li><a href="#sec-product" class="guide-toc-btn"><i class="fa fa-sitemap"></i> 7. Quản Lý Sản Phẩm</a></li>
 					<li><a href="#sec-order" class="guide-toc-btn"><i class="fa fa-shopping-cart"></i> 8. Quản Lý Đơn Hàng</a></li>
 					<li><a href="#sec-schedule" class="guide-toc-btn"><i class="fa fa-calendar-check-o"></i> 9. Đặt Lịch Thi Công</a></li>
+					<li><a href="#seo-schema" class="guide-toc-btn"><i class="fa fa-search"></i> 10. Cấu Hình SEO &amp; Schema Từng Trang</a></li>
 				</ul>
 			</div>
 
@@ -534,6 +535,121 @@
 
 						<div>
 							<?php render_guide_image('menu_9_1.png', 'Nút Đặt Lịch Khảo Sát trên menu và Form đăng ký khảo sát cuối trang', 'Chụp ảnh nút Đặt Lịch Khảo Sát và Form đăng ký tư vấn cuối trang'); ?>
+						</div>
+					</div>
+					<a href="#" class="guide-back-to-top"><i class="fa fa-arrow-up"></i> Về đầu trang</a>
+				</div>
+			</div>
+
+			<!-- 10. CẤU HÌNH SEO META TAGS & SCHEMA TỪNG TRANG -->
+			<div class="guide-card" id="seo-schema">
+				<div class="guide-card-header">
+					<h3 class="guide-card-title"><i class="fa fa-search"></i> 10. Cấu Hình SEO Meta Tags &amp; Schema JSON-LD Từng Trang</h3>
+					<span class="guide-badge-fe"><i class="fa fa-google"></i> Áp dụng cho TẤT CẢ các trang trên Website</span>
+				</div>
+				<div class="guide-card-body">
+					<div class="guide-feature-box">
+						<div class="guide-feature-title"><i class="fa fa-sitemap"></i> A. Chỉnh SEO cho từng loại trang ở đâu trong CMS?</div>
+						<p class="guide-step-text">Mọi trang trên website đều cho phép tùy biến riêng <strong>5 thành phần SEO</strong>: <code>&lt;title&gt;</code>, <code>meta description</code>, <code>meta robots</code>, <code>canonical URL</code> và <code>Schema JSON-LD riêng</code>:</p>
+						<div class="table-responsive" style="margin-top:10px;">
+							<table class="table table-bordered table-sm" style="background:#fff;font-size:13.5px;">
+								<thead class="thead-light">
+									<tr>
+										<th style="width:26%;">Loại trang trên Website</th>
+										<th style="width:26%;">Đường dẫn (URL)</th>
+										<th>Vị trí chỉnh sửa trong CMS Admin</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td><strong>Các trang cố định &amp; danh sách tổng</strong><br>(Trang chủ, Tất cả SP, Dịch vụ, Tin tức, Giới thiệu, Liên hệ)</td>
+										<td><code>/</code>, <code>/san-pham</code>, <code>/dich-vu</code>, <code>/tin-tuc</code>, <code>/gioi-thieu</code>, <code>/lien-he</code></td>
+										<td>Menu bên trái &rarr; <a href="<?php echo base_url('index.php/do_seo'); ?>"><strong>Quản Lý SEO</strong></a> &rarr; chọn từng trang ở cột trái &rarr; chỉnh sửa &rarr; bấm <strong>Lưu cấu hình SEO</strong>.</td>
+									</tr>
+									<tr>
+										<td><strong>Chi tiết từng Sản phẩm</strong></td>
+										<td><code>/san-pham/{slug}</code></td>
+										<td><strong>Quản Lý Sản Phẩm &rarr; Sản Phẩm</strong> &rarr; bấm Sửa SP &rarr; chọn Tab <strong>SEO &amp; Schema</strong> &rarr; bấm <strong>Xác nhận</strong>.</td>
+									</tr>
+									<tr>
+										<td><strong>Trang lọc theo Thương Hiệu (Brand)</strong></td>
+										<td><code>/san-pham/thuong-hieu/{slug}</code></td>
+										<td><strong>Quản Lý Sản Phẩm &rarr; Thương Hiệu</strong> &rarr; bấm Sửa hãng &rarr; cuộn xuống khung <strong>Cấu hình SEO Meta Tags &amp; Schema</strong> &rarr; bấm <strong>Xác nhận</strong>.</td>
+									</tr>
+									<tr>
+										<td><strong>Trang lọc theo Danh Mục Sản Phẩm</strong></td>
+										<td><code>/san-pham/danh-muc/{slug}</code></td>
+										<td><strong>Quản Lý Sản Phẩm &rarr; Nhóm Sản Phẩm</strong> &rarr; bấm Sửa danh mục &rarr; khung <strong>Cấu hình SEO Meta Tags &amp; Schema</strong> &rarr; bấm <strong>Xác nhận</strong>.</td>
+									</tr>
+									<tr>
+										<td><strong>Trang lọc theo Khu Vực Sử Dụng</strong></td>
+										<td><code>/san-pham/khu-vuc/{slug}</code></td>
+										<td><strong>Quản Lý Module</strong> &rarr; tìm các dòng có mã <code>product_area</code> (VD: Trong nhà, Ngoài trời) &rarr; bấm Sửa &rarr; khung <strong>Cấu hình SEO</strong> sẽ tự hiện ra &rarr; bấm <strong>Xác nhận</strong>.</td>
+									</tr>
+									<tr>
+										<td><strong>Chi tiết từng Dịch vụ &amp; Bài viết Tin tức</strong></td>
+										<td><code>/dich-vu/{slug}</code><br><code>/tin-tuc/{slug}</code></td>
+										<td><strong>Quản Lý Tin Tức</strong> &rarr; bấm Sửa dịch vụ/bài viết &rarr; cuộn xuống khung <strong>Cấu hình SEO Meta Tags &amp; Schema</strong> &rarr; bấm <strong>Xác nhận</strong>.</td>
+									</tr>
+									<tr>
+										<td><strong>Cấu hình SEO &amp; Schema Toàn Site (Global)</strong></td>
+										<td>Áp dụng mặc định toàn website</td>
+										<td><strong>Quản Lý Cấu Hình</strong> &rarr; sửa các dòng <code>seo_schema_json</code> (Organization/WebSite), <code>seo_meta_robots</code>.</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+					<div class="guide-grid-2" style="margin-top:16px;">
+						<div>
+							<div class="guide-feature-box">
+								<div class="guide-feature-title"><i class="fa fa-tags"></i> B. Cách cấu hình Meta Title, Description, Robots &amp; Canonical</div>
+								<div class="guide-step-row">
+									<div class="guide-step-num">1</div>
+									<div class="guide-step-text"><strong>SEO Title (<code>&lt;title&gt;</code>):</strong> Khuyến nghị <strong>50–65 ký tự</strong>, chứa từ khóa chính. Bộ đếm ký tự tự đổi màu xanh khi đạt độ dài chuẩn. Nếu để trống, hệ thống tự lấy tiêu đề mặc định của trang.</div>
+								</div>
+								<div class="guide-step-row">
+									<div class="guide-step-num">2</div>
+									<div class="guide-step-text"><strong>Meta Description:</strong> Khuyến nghị <strong>120–160 ký tự</strong>, mô tả hấp dẫn để tăng tỷ lệ click (CTR) trên Google. Nếu để trống, hệ thống tự lấy mô tả ngắn của sản phẩm/bài viết.</div>
+								</div>
+								<div class="guide-step-row">
+									<div class="guide-step-num">3</div>
+									<div class="guide-step-text"><strong>Meta Robots:</strong> Mặc định là <code>INDEX, FOLLOW</code> (cho phép Google lập chỉ mục).<br>
+									<em>Ví dụ thực tế:</em> Khi ngừng kinh doanh 1 dòng keo hoặc muốn gỡ 1 bài viết khỏi kết quả tìm kiếm Google, chỉ cần mở trang đó trong CMS &rarr; đổi Meta Robots thành <strong><code>NOINDEX, FOLLOW</code></strong> (hoặc <code>NOINDEX, NOFOLLOW</code>) &rarr; Lưu lại.</div>
+								</div>
+								<div class="guide-step-row">
+									<div class="guide-step-num">4</div>
+									<div class="guide-step-text"><strong>Canonical URL:</strong><br>
+									&bull; <strong>Để trống</strong> = hệ thống tự xuất <strong>Self-canonical</strong> (trỏ về chính URL hiện tại của trang đó).<br>
+									&bull; <strong>Nhập URL đích</strong> (VD: <code>https://tenmien.vn/san-pham/keo-chinh</code>) = dùng khi audit SEO thấy trang này yếu/trùng lặp nội dung và muốn gộp tín hiệu xếp hạng về trang khác.</div>
+								</div>
+							</div>
+						</div>
+
+						<div>
+							<div class="guide-feature-box">
+								<div class="guide-feature-title"><i class="fa fa-code"></i> C. Cơ chế Schema JSON-LD (Toàn site vs Từng trang)</div>
+								<div class="guide-step-row">
+									<div class="guide-step-num">1</div>
+									<div class="guide-step-text"><strong>Tầng 1 – Schema Toàn Site (Global):</strong> Cấu hình 1 lần tại <strong>Quản Lý Cấu Hình &rarr; <code>seo_schema_json</code></strong>. Dùng cho thông tin doanh nghiệp (<code>Organization</code> / <code>WebSite</code>), tự động xuất hiện trên mọi trang.</div>
+								</div>
+								<div class="guide-step-row">
+									<div class="guide-step-num">2</div>
+									<div class="guide-step-text"><strong>Tầng 2 – Schema Riêng Từng Trang:</strong> Dán JSON-LD vào ô <strong>Schema JSON-LD riêng</strong> của đúng trang cần cấu hình (có thể dán JSON thuần bắt đầu bằng <code>{ ... }</code> hoặc dán cả thẻ <code>&lt;script type="application/ld+json"&gt;...&lt;/script&gt;</code>). Bạn có thể bấm nút <strong>Chèn mẫu Schema gợi ý</strong> hoặc <strong>Mẫu FAQPage</strong> rồi sửa thông tin cho nhanh.</div>
+								</div>
+								<div class="guide-step-row">
+									<div class="guide-step-num">3</div>
+									<div class="guide-step-text"><strong>Lưu ý riêng cho trang Chi tiết Sản phẩm:</strong> Nếu để trống ô Schema riêng, website <strong>tự động sinh Schema <code>Product</code> + <code>BreadcrumbList</code> + <code>FAQPage</code></strong> lấy đúng tên, SKU, thương hiệu, giá bán, ảnh và FAQ của sản phẩm đó. Nếu bạn nhập Schema riêng vào Tab <strong>SEO &amp; Schema</strong> của sản phẩm, hệ thống sẽ ưu tiên dùng Schema nhập tay để tránh bị trùng lặp 2 khối Product.</div>
+								</div>
+							</div>
+
+							<div class="guide-tip-box">
+								<strong><i class="fa fa-check-circle"></i> D. Cách kiểm tra (Test) SEO &amp; Schema sau khi lưu (3 bước):</strong><br>
+								<strong>Bước 1:</strong> Ngay trong CMS, bấm nút <strong>Kiểm tra cú pháp JSON</strong> để chắc chắn đoạn Schema không thiếu dấu phẩy/ngoặc.<br>
+								<strong>Bước 2:</strong> Mở URL trang vừa chỉnh trên trình duyệt &rarr; nhấn <code>Ctrl + U</code> (Xem mã nguồn) &rarr; nhấn <code>Ctrl + F</code> tìm các cụm: <code>&lt;title&gt;</code>, <code>name="description"</code>, <code>name="robots"</code>, <code>rel="canonical"</code>, <code>application/ld+json</code> để kiểm tra thẻ đã xuất đúng chưa.<br>
+								<strong>Bước 3:</strong> Truy cập <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener"><strong>Google Rich Results Test</strong></a> &rarr; dán URL trang (khi đã lên domain thật) hoặc chọn tab <em>Code</em> dán mã nguồn HTML trang &rarr; bấm <strong>Test</strong> để xem danh sách Schema hợp lệ Google nhận diện.
+							</div>
 						</div>
 					</div>
 					<a href="#" class="guide-back-to-top"><i class="fa fa-arrow-up"></i> Về đầu trang</a>

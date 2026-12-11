@@ -278,13 +278,13 @@ private function get_data()
 				{
 					//Phan vung nhan bien loc	
 					if(isset($_POST['txtf_cname']))	
-						$this->m_txtf_cname 			=   $_POST['txtf_cname'];
+						$this->m_txtf_cname 			=   trim($_POST['txtf_cname']);
 					if(isset($_POST['txtf_cvalue']))	
-						$this->m_txtf_cvalue 			=   $_POST['txtf_cvalue'];
+						$this->m_txtf_cvalue 			=   trim($_POST['txtf_cvalue']);
 					if(isset($_POST['txtf_ddate01']))	
-						$this->m_txtf_ddate01 			=   $_POST['txtf_ddate01'];	
+						$this->m_txtf_ddate01 			=   trim($_POST['txtf_ddate01']);	
 					if(isset($_POST['txtf_cnote']))	
-						$this->m_txtf_cnote 			=   $_POST['txtf_cnote'];	
+						$this->m_txtf_cnote 			=   trim($_POST['txtf_cnote']);	
 					
 					//Vung gan bien loc vao cookie
 					$this->f_set_cookie('txtf_cname',$this->m_txtf_cname);
@@ -292,8 +292,23 @@ private function get_data()
 					$this->f_set_cookie('txtf_ddate01',$this->m_txtf_ddate01);
 					$this->f_set_cookie('txtf_cnote',$this->m_txtf_cnote);
 					
+					$this->m_current_page = 1;
+					dbset_cookie('cookie_config_listview_txt_current_page', 1);
 					break;			
-	
+				}
+				case "btn_filter_reset": //su kien xoa loc
+				{
+					$this->m_txtf_cname 			= '';
+					$this->m_txtf_cvalue 			= '';
+					$this->m_txtf_ddate01 			= '';
+					$this->m_txtf_cnote 			= '';
+					$this->f_set_cookie('txtf_cname', '');
+					$this->f_set_cookie('txtf_cvalue', '');
+					$this->f_set_cookie('txtf_ddate01', '');
+					$this->f_set_cookie('txtf_cnote', '');
+					$this->m_current_page = 1;
+					dbset_cookie('cookie_config_listview_txt_current_page', 1);
+					break;
 				}
 				case "btn_row_per_page": // su kien chon so dong tren trang
 				{
@@ -602,11 +617,17 @@ private function get_where_string()
    {
 		$str_result = ' WHERE nid is not null ';
 		if ($this->m_txtf_cname != '')
-			$str_result = $str_result . ' AND cname like "%' . trim($this->m_txtf_cname) . '%" ';
+		{
+			$search_name = trim($this->m_txtf_cname);
+			$str_result = $str_result . ' AND (cname like "%' . $search_name . '%" OR ccode like "%' . $search_name . '%") ';
+		}
 		if ($this->m_txtf_cvalue != '')
 			$str_result = $str_result . ' AND cvalue like "%' . trim($this->m_txtf_cvalue) . '%" ';
 		if ($this->m_txtf_ddate01 != '')
-			$str_result = $str_result . ' AND ddate01 = "' . Fget_strdate($this->m_txtf_ddate01) . '" ';
+		{
+			$search_date = trim($this->m_txtf_ddate01);
+			$str_result = $str_result . ' AND ddate01 like "%' . $search_date . '%" ';
+		}
 		if ($this->m_txtf_cnote != '')
 			$str_result = $str_result . ' AND cnote like "%' . trim($this->m_txtf_cnote) . '%" ';
 

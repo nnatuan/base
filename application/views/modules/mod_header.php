@@ -2,7 +2,6 @@
 $cfg_email   = trim((string) get_value_by_config(1));
 $cfg_hotline = trim((string) get_value_by_config(12));
 $cfg_address = trim((string) get_value_by_config(20));
-$cfg_fb      = trim((string) get_value_by_config(9));
 $cfg_zalo    = trim((string) get_value_by_config(17));
 $cfg_map     = trim((string) get_value_by_config(11));
 $cfg_logo    = trim((string) get_value_by_config(8));
@@ -44,9 +43,6 @@ $is_home_page = ($current_menu === 'home');
             <?php endif; ?>
         </div>
         <div class="basc-topbar-social">
-            <?php if ($cfg_fb !== '' && $cfg_fb !== '#'): ?>
-                <a href="<?php echo htmlspecialchars($cfg_fb); ?>" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <?php endif; ?>
             <?php if ($cfg_zalo !== '' && $cfg_zalo !== '#'): ?>
                 <a href="<?php echo htmlspecialchars($cfg_zalo); ?>" target="_blank" rel="noopener" aria-label="Zalo">Zalo</a>
             <?php endif; ?>
@@ -60,8 +56,8 @@ $is_home_page = ($current_menu === 'home');
 <!-- Navbar chính theo layout -->
 <header class="basc-navbar" id="basc-navbar">
     <div class="basc-container basc-navbar-inner">
-        <a href="<?php echo base_url(); ?>" class="basc-logo" aria-label="BASC - Chuyên Vật Tư & Thi Công Ron Gạch">
-            <img src="<?php echo $logo_url; ?>" alt="BASC - Chuyên Vật Tư & Thi Công Ron Gạch">
+        <a href="<?php echo base_url(); ?>" class="basc-logo" aria-label="BASE - Chuyên Vật Tư & Thi Công Ron Gạch">
+            <img src="<?php echo $logo_url; ?>" alt="BASE - Chuyên Vật Tư & Thi Công Ron Gạch">
         </a>
 
         <nav class="basc-nav-links" aria-label="Điều hướng chính">

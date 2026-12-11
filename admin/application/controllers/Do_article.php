@@ -492,6 +492,7 @@ private function do_business()
 		$data['lbl_choose_cat_news']	= $this->m_language_key('choose_cat_news');
 
 		$data['nid'] 					= $this->m_nid;
+		$data['seo_meta']				= !empty($this->m_nid) ? admin_get_seo_meta('article', (string)$this->m_nid) : admin_get_seo_meta('', '');
 		$data['menu_active']		= 'article';
 		
 //		echo $data['cbo_nid_cat_news_view'];
@@ -680,6 +681,10 @@ private function insert_data()
 				
 		// Goi phuong thuc cap nhat thong tin vao database.	
 			$this->article_model->insert($data);
+			$new_nid = $this->db->insert_id();
+			if (!empty($new_nid)) {
+				admin_save_seo_meta('article', (string)$new_nid, $_POST);
+			}
 					
 		return TRUE;
 		}
@@ -767,6 +772,7 @@ private function update_data()
 				$data	['cimage_thumb']	=  $this->m_txt_cthumb_img ;
 			}
 			$this->article_model->update_bynid($this->m_nid,$data);
+			admin_save_seo_meta('article', (string)$this->m_nid, $_POST);
 //			$lang = array(
 //				'nid_language'		=> $this->m_cbof_nid_lang
 //						);

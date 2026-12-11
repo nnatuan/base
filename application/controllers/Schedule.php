@@ -34,21 +34,22 @@ class Schedule extends CI_Controller
         // Nếu thiếu số điện thoại hoặc họ tên
         if ($cname === '' || $cphone === '') {
             if ($this->input->is_ajax_request()) {
+                header('Content-Type: application/json; charset=utf-8');
                 echo json_encode([
                     'status'  => 'error',
                     'message' => 'Vui lòng cung cấp họ tên và số điện thoại liên hệ.'
                 ]);
                 return;
             }
-            redirect(base_url('#final-cta'));
+            redirect(base_url('#bao-gia'));
             return;
         }
 
         $insert_data = [
             'cfullname'     => $cname,
             'cphone'        => $cphone,
-            'caddress'      => $caddress !== '' ? $caddress : 'Khách yêu cầu tư vấn',
-            'cservice'      => $cservice !== '' ? $cservice : 'Thi công ron gạch trọn gói',
+            'caddress'      => $caddress !== '' ? $caddress : 'Khách yêu cầu báo giá nhanh',
+            'cservice'      => $cservice !== '' ? $cservice : 'Báo giá thi công chà ron',
             'careas'        => $careas !== '' ? $careas : '',
             'ddate_booking' => (!empty($ddate) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $ddate)) ? $ddate : date('Y-m-d'),
             'ctime_booking' => date('H:i:s'),
@@ -61,15 +62,16 @@ class Schedule extends CI_Controller
         $this->db->insert($table, $insert_data);
 
         if ($this->input->is_ajax_request()) {
+            header('Content-Type: application/json; charset=utf-8');
             echo json_encode([
                 'status'  => 'success',
-                'message' => 'Cảm ơn quý khách! BASC đã tiếp nhận thông tin và sẽ liên hệ khảo sát trong thời gian sớm nhất.'
+                'message' => 'Đã nhận yêu cầu! BASE sẽ gọi lại tư vấn và báo giá cho bạn trong giờ làm việc.'
             ]);
             return;
         }
 
         // Lưu thông báo phiên và điều hướng về trang chủ
-        $_SESSION['booking_success'] = 'Cảm ơn bạn! BASC đã tiếp nhận thông tin đặt lịch và sẽ liên hệ lại ngay.';
+        $_SESSION['booking_success'] = 'Cảm ơn bạn! BASE đã tiếp nhận thông tin và sẽ liên hệ lại ngay.';
         redirect(base_url('#final-cta'));
     }
 }

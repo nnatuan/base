@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>BASE – Trang chủ</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F7}
+*{box-sizing:border-box}
+a{color:#8C0501;text-decoration:none}a:hover{color:#680300}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.mq-track{animation:mq 30s linear infinite}.mq:hover .mq-track{animation-play-state:paused}@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
+</style>
+</helmet>
+<div style="font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1E293B;width:100%;background:#FAF8F7">
+
+<!-- Top bar + header -->
+<div style="background:#8C0501;color:rgba(255,255,255,.92);font-size:13px">
+<div style="max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:24px"><span>Hotline: <b style="color:#fff">0909 688 810</b></span><span>lienhe@base.vn</span><span>TP. Hồ Chí Minh</span><span style="margin-left:auto">Miễn phí khảo sát TP.HCM &amp; các tỉnh lân cận</span></div></div>
+<header style="background:#fff;border-bottom:1px solid #E2E8F0">
+<div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:32px">
+<a href="#" aria-label="BASE – Trang chủ" style="display:flex;align-items:center"><img src="./assets/a522089092c5199a510f06c7cfab387a.png" alt="BASE – Chuyên vật tư &amp; thi công ron gạch" style="height:46px;width:auto;display:block"></a>
+<nav style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:600"><a href="#" style="color:#8C0501">Trang chủ</a><a href="#" style="color:#1E293B">Sản phẩm</a><a href="#" style="color:#1E293B">Dịch vụ thi công</a><a href="#" style="color:#1E293B">Công trình</a><a href="#" style="color:#1E293B">Cẩm nang</a><a href="#" style="color:#1E293B">Liên hệ</a></nav>
+<div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+<a href="tel:0909688810" style="display:flex;align-items:center;gap:8px;font-weight:800;color:#8C0501;font-size:15px"><span style="width:38px;height:38px;border-radius:999px;background:#FFF2F1;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C0501" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span>0909 688 810</a>
+<a href="#bao-gia" style="background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px">Nhận Báo Giá</a>
+</div></div></header>
+
+<!-- 1. HERO: image banner slider (3 slides = 3 funnel entries) -->
+<section aria-label="Banner" aria-roledescription="carousel" style="position:relative;height:640px;overflow:hidden;background:#180909">
+<div style="position:absolute;left:50%;top:0;width:1920px;height:640px;margin-left:-960px">
+<sc-if value="{{slide0}}" hint-placeholder-val="{{ true }}"><dc-import name="H-Epoxy" hint-size="1920px,640px"></dc-import></sc-if>
+<sc-if value="{{slide1}}" hint-placeholder-val="{{ false }}"><dc-import name="H-Tools" hint-size="1920px,640px"></dc-import></sc-if>
+<sc-if value="{{slide2}}" hint-placeholder-val="{{ false }}"><dc-import name="H-Service" hint-size="1920px,640px"></dc-import></sc-if>
+</div>
+<button onClick="{{prev}}" aria-label="Banner trước" style="position:absolute;top:50%;left:24px;margin-top:-26px;width:52px;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(24,9,9,.45);display:flex;align-items:center;justify-content:center;z-index:2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button onClick="{{next}}" aria-label="Banner sau" style="position:absolute;top:50%;right:24px;margin-top:-26px;width:52px;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(24,9,9,.45);display:flex;align-items:center;justify-content:center;z-index:2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</section>
+
+<!-- Banner nav + quick quote form -->
+<section style="max-width:1200px;margin:-44px auto 0;padding:0 24px;position:relative;z-index:3">
+<div style="background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(140,5,1,.14);overflow:hidden">
+<form id="bao-gia" data-cta="home_quote" onSubmit="{{submit}}" style="padding:20px 24px;display:flex;flex-wrap:nowrap;align-items:flex-end;gap:14px">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;align-items:center;gap:14px;min-height:52px"><span style="width:44px;height:44px;border-radius:999px;background:#E4F5EA;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span><b style="font-size:17px">Đã nhận yêu cầu!</b> <span style="font-size:14px;color:#64748B">BASE sẽ gọi lại cho bạn trong giờ làm việc.</span></span></div></sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="flex:0 0 150px;display:flex;flex-direction:column;gap:2px;align-self:center"><b style="font-size:17px;line-height:1.3;font-weight:900">Nhận báo giá miễn phí</b><span style="font-size:12px;color:#64748B">Gọi lại trong giờ làm việc</span></div>
+<div role="radiogroup" aria-label="Bạn cần báo giá" style="flex:0 0 280px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700">Bạn cần báo giá</span><sc-for list="{{needs}}" as="n" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{n.on}}" onClick="{{n.pick}}" style="{{n.style}}"><span style="{{n.dot}}"></span><span style="display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left"><b style="font-size:14px;font-weight:800">{{n.label}}</b><span style="font-size:11px;font-weight:500;color:#64748B">{{n.sub}}</span></span></button></sc-for></div>
+<label style="flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700">Họ tên<input placeholder="Nguyễn Văn A" style="height:48px;border:1px solid #E2E8F0;border-radius:12px;padding:0 14px;font-size:15px;color:#1E293B"></label>
+<label style="flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700">Số điện thoại / Zalo<input type="tel" placeholder="09xx xxx xxx" style="height:48px;border:1px solid #E2E8F0;border-radius:12px;padding:0 14px;font-size:15px;color:#1E293B"></label>
+<button type="submit" style="flex:none;height:48px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 30px rgba(22,163,74,.3)">Gửi yêu cầu</button>
+</sc-if>
+</form>
+</div>
+</section>
+
+<!-- 2. TRUST BAR: authorised brands (slim) -->
+<section style="max-width:1200px;margin:0 auto;padding:40px 24px 0">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;display:flex;align-items:center;gap:0;overflow:hidden">
+<div style="flex:none;padding:14px 24px;border-right:1px solid #E2E8F0;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:800;letter-spacing:2px;color:#8C0501">PHÂN PHỐI CHÍNH HÃNG</span><span style="font-size:12px;font-weight:700;color:#475569">✓ CO, CQ đầy đủ · ✓ Giao toàn quốc · ✓ Đổi 1-1</span></div>
+<div class="mq" style="flex:1;min-width:0;position:relative;overflow:hidden;padding:12px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)">
+<div class="mq-track" style="display:flex;gap:12px;width:max-content">
+<sc-for list="{{brandLoop}}" as="bt" hint-placeholder-count="10"><a href="{{bt.href}}" tabIndex="{{bt.tab}}" aria-hidden="{{bt.hidden}}" aria-label="Xem sản phẩm {{bt.name}}" title="{{bt.name}} · {{bt.count}} sản phẩm" style="flex:none;width:160px;height:60px;border-radius:12px;background:#FAF8F7;display:flex;align-items:center;justify-content:center"><sc-if value="{{bt.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{bt.logo}}" alt="{{bt.name}}" style="height:34px;width:auto;display:block"></sc-if><sc-if value="{{bt.noLogo}}" hint-placeholder-val="{{ true }}"><span style="{{bt.wm}}">{{bt.name}}</span></sc-if></a></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. PRODUCTS (buy path) -->
+<section style="max-width:1200px;margin:0 auto;padding:64px 24px 0" id="san-pham" data-cta="home_products">
+<div style="margin-bottom:20px"><span style="font-size:13px;font-weight:800;letter-spacing:2px;color:#8C0501">SẢN PHẨM NỔI BẬT</span><h2 style="margin:10px 0 0;font-size:36px;font-weight:900">Keo chà ron epoxy chính hãng</h2></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #E2E8F0;margin-bottom:24px">
+<div role="tablist" aria-label="Lọc theo hãng" style="display:flex;gap:4px;flex-wrap:wrap">
+<sc-for list="{{brandTabs}}" as="t" hint-placeholder-count="6"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.name}}</button></sc-for>
+</div>
+<a href="{{seeAllHref}}" style="font-weight:800;font-size:15px;padding-bottom:8px">{{seeAllText}}</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px">
+<sc-for list="{{tabProducts}}" as="it" hint-placeholder-count="8">
+<div style="background:#fff;border-radius:18px;border:1px solid #E2E8F0;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #F1F5F9;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{it.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{it.img}}" alt="{{it.brand}} {{it.name}}" style="width:100%;height:100%;object-fit:contain;display:block"></sc-if>
+<sc-if value="{{it.noImg}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#94A3B8">Ảnh sản phẩm</span></sc-if>
+<sc-if value="{{it.hasBrand}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:8px;left:8px;background:#E4F5EA;color:#146B37;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px">✓ Chính hãng</span></sc-if>
+<sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:8px;right:8px;background:#8C0501;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px">{{it.badge}}</span></sc-if>
+</div>
+<span style="font-size:12px;color:#64748B"><b style="color:#8C0501;font-weight:800">{{it.brandLine}}</b>{{it.originTxt}}</span>
+<a href="#" style="font-size:16px;font-weight:800;color:#1E293B;line-height:1.3;margin-top:-4px">{{it.name}}</a>
+<span style="font-size:13px;color:#64748B;line-height:1.4;margin-top:-4px">{{it.desc}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{it.chips}}" as="c" hint-placeholder-count="2"><span style="background:#F1F5F9;color:#475569;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px">{{c}}</span></sc-for></div>
+<b style="font-size:18px;font-weight:900;color:{{it.priceColor}};margin-top:auto">{{it.priceTxt}}</b>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<button style="min-height:44px;border-radius:10px;border:1.5px solid #1E293B;background:#fff;color:#1E293B;font-size:13px;font-weight:700">Thêm vào giỏ</button>
+<a href="#bao-gia" style="min-height:44px;border-radius:10px;border:1.5px solid #8C0501;background:#FFF2F1;color:#8C0501;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2">Báo giá thi công</a>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 4. SERVICES (hire path) -->
+<section id="dich-vu" data-cta="home_services" style="max-width:1200px;margin:0 auto;padding:80px 24px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px"><div><span style="font-size:13px;font-weight:800;letter-spacing:2px;color:#8C0501">DỊCH VỤ THI CÔNG</span><h2 style="margin:10px 0 0;font-size:36px;font-weight:900">Thuê thợ BASE – chọn theo khu vực cần làm</h2></div><a href="Svc-List.dc.html" style="font-weight:800;font-size:15px">Xem tất cả dịch vụ →</a></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<sc-for list="{{services}}" as="sv" hint-placeholder-count="6"><a href="Svc-Detail.dc.html" style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;display:flex;color:#1E293B">
+<span style="position:relative;flex:none;width:150px"><img src="{{sv.img}}" alt="{{sv.name}}" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:10px;background:#8C0501;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">{{sv.num}}</span></span>
+<span style="padding:16px 18px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0"><span style="align-self:flex-start;background:#FFF2F1;color:#8C0501;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px">{{sv.short}}</span><b style="font-size:16px;font-weight:900;line-height:1.35">{{sv.name}}</b><span style="font-size:13px;font-weight:800;color:#15803D;margin-top:auto">✓ Khảo sát &amp; báo giá miễn phí</span><span style="font-size:13px;font-weight:800;color:#8C0501">Xem chi tiết →</span></span>
+</a></sc-for>
+</div>
+<div id="thue-tho" style="margin-top:18px;border-radius:20px;background:linear-gradient(120deg,#180909,#680300 60%,#8C0501);color:#fff;padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+<span style="flex:1 1 420px;display:flex;flex-direction:column;gap:4px"><b style="font-size: 20px; font-weight: 900">Thi công trọn gói, báo giá rõ ràng từ đầu</b><span style="font-size: 14px; color: rgba(255, 255, 255, 0.82)">Vật tư chính hãng, đội thợ nhà BASE, không phát sinh sau khi chốt giá. Miễn phí khảo sát tại TP.HCM &amp; các tỉnh lân cận.</span></span>
+<a href="#bao-gia" style="height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;font-weight:800;display:flex;align-items:center">Đặt lịch khảo sát miễn phí</a>
+<a href="tel:0909688810" data-cta="home_services_call" style="height:52px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,255,255,.7);color:#fff;font-weight:700;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Gọi tư vấn 0909 688 810</a>
+</div>
+</section>
+
+<!-- 5. PROOF: works + rating + reviews + partners -->
+<section id="cong-trinh" style="max-width:1200px;margin:0 auto;padding:80px 24px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px"><div><span style="font-size:13px;font-weight:800;letter-spacing:2px;color:#8C0501">CÔNG TRÌNH THỰC TẾ</span><h2 style="margin:10px 0 0;font-size:36px;font-weight:900">3.500+ công trình đã bàn giao</h2><p style="margin:8px 0 0;font-size:15px;color:#475569">Video thi công thật từ kênh TikTok của BASE.</p></div><a href="#" style="font-weight:800;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#000;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"></path></svg>Xem thêm trên TikTok</a></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<sc-for list="{{works}}" as="w" hint-placeholder-count="4"><figure data-tiktok-embed="[TikTok video URL/ID]" style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/16;background:#000;cursor:pointer"><img src="{{w.img}}" alt="{{w.t}}" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.92"><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%)"></span><span style="position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:800;padding:5px 10px 5px 8px;border-radius:999px"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"></path></svg>TikTok</span><span aria-label="Phát video" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:999px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#180909" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><figcaption style="position:absolute;left:14px;right:14px;bottom:16px;color:#fff;display:flex;flex-direction:column;gap:4px"><b style="font-size:15px;font-weight:800;line-height:1.35">{{w.t}}</b><span style="font-size:12px;color:rgba(255,255,255,.8)">@base.vn · [x] lượt xem</span></figcaption></figure></sc-for>
+</div>
+<div style="margin-top:16px;display:flex;gap:16px;align-items:stretch">
+<div style="flex:0 0 260px;background:linear-gradient(150deg,#180909,#8C0501);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px;justify-content:center"><span style="font-size:52px;font-weight:900;line-height:1">4.9<span style="font-size:24px">/5</span></span><span style="color:#FBBF24;font-size:18px;letter-spacing:2px">★★★★★</span><span style="font-size:14px;color:rgba(255,255,255,.85)">từ 3.500+ công trình thực tế</span></div>
+<div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3"><div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px"><span style="color:#F59E0B;letter-spacing:2px">★★★★★</span><p style="margin:0;font-size:14px;line-height:1.65;color:#475569;flex:1">[Đánh giá thật của khách hàng.]</p><span style="display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;border-radius:999px;background:#FFF2F1;color:#8C0501;font-weight:900;display:flex;align-items:center;justify-content:center">{{r.i}}</span><span style="display:flex;flex-direction:column"><b style="font-size:14px">[Tên khách hàng]</b><span style="font-size:12px;color:#64748B">{{r.t}}</span></span></span></div></sc-for>
+</div>
+</div>
+</section>
+
+<!-- 6. CONSTRUCTION PLAN (5 phases, compact) -->
+<section id="phuong-an" style="max-width:1200px;margin:0 auto;padding:80px 24px 0">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px"><div><span style="font-size:13px;font-weight:800;letter-spacing:2px;color:#8C0501">PHƯƠNG ÁN THI CÔNG</span><h2 style="margin:10px 0 0;font-size:36px;font-weight:900;line-height:1.25">5 giai đoạn – minh bạch từ khảo sát đến bàn giao</h2></div><a href="Svc-List.dc.html" style="flex:none;font-weight:800;font-size:15px">Xem chi tiết phương án →</a></div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;aspect-ratio:4/3"><img src="{{s.img}}" alt="{{s.t}}" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:999px;background:#8C0501;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #fff">{{s.n}}</span></div>
+<div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1"><b style="font-size:16px;font-weight:900;line-height:1.35">{{s.t}}</b><span style="font-size:13px;line-height:1.55;color:#64748B">{{s.d}}</span><span style="margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;color:#15803D">✓ {{s.ok}}</span></div>
+</div></sc-for>
+</div>
+</section>
+
+<!-- 7. WHY EPOXY (problem + comparison, SEO) -->
+<section id="vi-sao" style="max-width:1200px;margin:0 auto;padding:80px 24px 0">
+<div style="text-align:center;max-width:760px;margin:0 auto 28px"><span style="font-size:13px;font-weight:800;letter-spacing:2px;color:#8C0501">VÌ SAO NÊN DÙNG EPOXY</span><h2 style="margin:10px 0 0;font-size:36px;font-weight:900;line-height:1.25">Ron xi măng xuống cấp sau 1–2 năm. Keo epoxy thì không.</h2></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<sc-for list="{{pains}}" as="p" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;display:flex;flex-direction:column"><img src="{{p.img}}" alt="{{p.t}}" style="width:100%;height:120px;object-fit:cover;display:block;filter:saturate(.6)"><div style="padding:16px;display:flex;flex-direction:column;gap:6px"><b style="font-size:17px">{{p.t}}</b><span style="font-size:14px;color:#64748B;line-height:1.55">{{p.d}}</span></div></div></sc-for>
+</div>
+<div style="margin-top:20px;background:#fff;border-radius:24px;padding:32px;box-shadow:0 2px 12px rgba(140,5,1,.06);display:flex;flex-wrap:wrap;gap:36px;align-items:center">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px"><b style="font-size:24px;font-weight:900;line-height:1.3"><span style="color:#8C0501">Giải pháp:</span> keo epoxy 2 thành phần</b><p style="margin:0;font-size:15px;line-height:1.7;color:#475569">Kín nước, bóng như men sứ, không bám bẩn. [1–2 câu dẫn, chứa từ khóa “keo chà ron epoxy”.]</p><a href="#" style="font-weight:800">Đọc bài so sánh chi tiết →</a></div>
+<div style="flex:1.4 1 520px;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;font-size:15px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#8C0501;color:#fff;font-weight:800"><span style="padding:14px 18px">Tiêu chí</span><span style="padding:14px 18px">Xi măng trắng</span><span style="padding:14px 18px;background:#680300">Epoxy BASE</span></div>
+<sc-for list="{{compare}}" as="c" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #E2E8F0"><span style="padding:13px 18px;font-weight:600">{{c.k}}</span><span style="padding:13px 18px;color:#64748B">{{c.a}}</span><span style="padding:13px 18px;background:#FFF2F1;font-weight:700;color:#8C0501">{{c.b}}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<!-- 8. FAQ -->
+<section style="max-width:900px;margin:0 auto;padding:80px 24px 0">
+<h2 style="margin:0 0 24px;font-size:32px;font-weight:900;text-align:center">Câu hỏi thường gặp</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="5"><div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0"><button onClick="{{f.pick}}" style="width:100%;min-height:58px;padding:16px 20px;border:0;background:transparent;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px;font-weight:700;color:#1E293B;text-align:left">{{f.q}}<span style="color:#8C0501;font-size:22px">{{f.sign}}</span></button><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 20px 18px;font-size:15px;line-height:1.7;color:#64748B">{{f.a}}</p></sc-if></div></sc-for>
+</div>
+</section>
+
+<!-- 9. GUIDES (SEO hub) -->
+<section style="max-width:1200px;margin:0 auto;padding:80px 24px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px"><div><span style="font-size:13px;font-weight:800;letter-spacing:2px;color:#8C0501">CẨM NANG RON GẠCH</span><h2 style="margin:10px 0 0;font-size:36px;font-weight:900">Kiến thức trước khi chà ron</h2></div><a href="#" style="font-weight:800">Xem tất cả bài viết →</a></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<sc-for list="{{posts}}" as="b" hint-placeholder-count="3"><a href="#" style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;color:#1E293B;display:flex;flex-direction:column"><img src="{{b.img}}" alt="{{b.t}}" style="width:100%;height:200px;object-fit:cover;display:block"><span style="padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;color:#8C0501">{{b.c}}</span><b style="font-size:17px;line-height:1.4">{{b.t}}</b></span></a></sc-for>
+</div>
+</section>
+
+<!-- 10. FINAL CTA (form) -->
+<section id="lien-he" data-cta="home_final" style="max-width:1200px;margin:0 auto;padding:80px 24px 0">
+<div style="border-radius:28px;background:linear-gradient(120deg,#180909 0%,#680300 55%,#8C0501 100%);color:#fff;padding:44px 48px;display:flex;flex-wrap:wrap;align-items:center;gap:36px">
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:12px"><b style="font-size:34px;font-weight:900;line-height:1.25">Sẵn sàng làm mới đường ron?</b><span style="font-size:16px;color:rgba(255,255,255,.85);line-height:1.6">Để lại thông tin, BASE gọi lại tư vấn và báo giá miễn phí trong giờ làm việc.</span>
+<div style="display:flex;gap:10px;margin-top:6px"><a href="tel:0909688810" style="height:48px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.7);color:#fff;font-weight:800;display:flex;align-items:center">Gọi 0909 688 810</a><a href="#" style="height:48px;padding:0 20px;border-radius:999px;background:#0068FF;color:#fff;font-weight:800;display:flex;align-items:center">Chat Zalo</a></div></div>
+<form onSubmit="{{submit2}}" style="flex:1 1 460px;background:#fff;color:#1E293B;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{sent2}}" hint-placeholder-val="{{ false }}"><div style="min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center"><b style="font-size:20px;color:#16A34A">✓ Đã nhận yêu cầu!</b><span style="font-size:14px;color:#64748B">BASE sẽ gọi lại cho bạn trong giờ làm việc.</span></div></sc-if>
+<sc-if value="{{notSent2}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700">Họ tên<input placeholder="Nguyễn Văn A" style="height:48px;border:1px solid #E2E8F0;border-radius:12px;padding:0 14px;font-size:15px"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700">Số điện thoại / Zalo<input type="tel" placeholder="09xx xxx xxx" style="height:48px;border:1px solid #E2E8F0;border-radius:12px;padding:0 14px;font-size:15px"></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700">Bạn cần<select style="height:48px;border:1px solid #E2E8F0;border-radius:12px;padding:0 12px;font-size:15px;background:#fff"><option>Thuê thợ thi công</option><option>Mua vật tư / combo</option><sc-for list="{{services}}" as="sv" hint-placeholder-count="6"><option>{{sv.name}}</option></sc-for></select></label>
+<button type="submit" style="height:52px;border:0;border-radius:999px;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 30px rgba(22,163,74,.3)">Nhận tư vấn &amp; báo giá</button>
+</sc-if>
+</form>
+</div>
+</section>
+
+<footer style="background:#180909;color:rgba(255,255,255,.82);margin-top:80px">
+<div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;font-size:14px;line-height:1.9">
+<div><img src="./assets/825548e71922c0a8765276e206563c97.png" alt="BASE" style="height:48px;width:auto;display:block"><p style="margin:8px 0 0">Chuyên vật tư &amp; thi công ron gạch epoxy tại TP.HCM.</p></div>
+<div><b style="color:#fff">Sản phẩm</b><br>Keo ron epoxy 2 thành phần<br>Keo ron ánh kim tuyến<br>Dụng cụ thi công<br>Combo tự thi công</div>
+<div><b style="color:#fff">Dịch vụ &amp; Cẩm nang</b><br>Thi công chà ron trọn gói<br>Cạo ron cũ, phục hồi ron<br>Chống thấm nhà tắm<br>Cẩm nang ron gạch</div>
+<div><b style="color:#fff">Liên hệ</b><br>Hotline: 0909 688 810<br>lienhe@base.vn<br>497/24/9M Phan Văn Trị, P. An Nhơn, TP.HCM</div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:16px;font-size:13px">© 2026 BASE</div>
+</footer>
+<!-- Sticky Call + Zalo buttons (fixed, bottom-right, all pages) -->
+<style>@keyframes zaloPulse{0%{box-shadow:0 0 0 0 rgba(0,104,255,.45)}70%{box-shadow:0 0 0 16px rgba(0,104,255,0)}100%{box-shadow:0 0 0 0 rgba(0,104,255,0)}}</style><div style="position:fixed;right:28px;bottom:28px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px"><style>@keyframes callPulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 16px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}</style><a href="tel:0909688810" aria-label="Gọi tư vấn 0909 688 810" data-cta="call_float" style="display:flex;align-items:center;gap:10px"><span style="background:#fff;color:#1E293B;font-size:14px;font-weight:800;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(24,9,9,.15);white-space:nowrap">Gọi tư vấn 0909 688 810</span><span style="width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,#16A34A,#15803D);display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 8px 24px rgba(22,163,74,.35);animation:callPulse 2s infinite"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span></a><a href="https://zalo.me/0909688810" target="_blank" rel="noopener" aria-label="Chat Zalo với BASE" data-cta="zalo_float" style="display:flex;align-items:center;gap:10px"><span style="background:#fff;color:#1E293B;font-size:14px;font-weight:800;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(24,9,9,.15);white-space:nowrap">Tư vấn qua Zalo</span><span style="width:64px;height:64px;border-radius:999px;background:#0068FF;color:#fff;font-size:16px;font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,104,255,.35);animation:zaloPulse 2s infinite">Zalo</span></a></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6910}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { need: 1, sent: false, faq: 0, slide: 0, brandTab: 'Tất cả', sent2: false }; }
+  renderVals() {
+    const s = this.state, B = '/_blob/';
+    const needs = ['Thuê thợ thi công', 'Mua vật tư'];
+    const faqs = [
+      ['Chi phí chà ron epoxy bao nhiêu tiền 1 m²?', '[Câu trả lời: khoảng giá theo diện tích, loại keo, có cạo ron cũ hay không.]'],
+      ['Keo epoxy có độc hại không?', '[Câu trả lời.]'],
+      ['Có cần cạo hết ron cũ trước khi chà lại không?', '[Câu trả lời.]'],
+      ['Bao lâu sau khi chà ron thì sử dụng được?', '[Câu trả lời.]'],
+      ['BASE có nhận thi công ngoài TP.HCM không?', '[Câu trả lời.]']
+    ];
+    const PB = [{"id": 1, "brand": "KGT", "name": "Keo chà ron KGT 400g", "desc": "Chuyên dùng trong nhà", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà"], "chips": ["400g", "Trong nhà"], "price": 75000, "unit": "chai", "img": "./assets/a2deea9a595d042a719d5adca8652daf.jpg", "pop": 1}, {"id": 2, "brand": "KGT", "name": "Keo chà ron KGT 400g (trong nhà/ngoài trời)", "desc": "Dùng được cả trong nhà và ngoài trời", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà", "Ngoài trời"], "chips": ["400g", "Trong nhà/ngoài trời"], "price": 130000, "unit": "chai", "img": "./assets/ae9ca886ab2d86d699ea8fb8df0e3ceb.jpg", "pop": 2}, {"id": 3, "brand": "Grano", "name": "Keo chà ron Grano 400g", "desc": "Trong nhà, màu bóng (màu nhám +7.000đ)", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà"], "chips": ["400g", "Màu bóng"], "price": 73000, "unit": "chai", "img": "./assets/e297e308c7d247af4ab1861ce170a8d7.jpg", "pop": 3}, {"id": 4, "brand": "Grano", "name": "Keo chà ron Grano Resin 400g (trong nhà)", "desc": "Dòng cao cấp, bền màu hơn", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà"], "chips": ["400g", "Cao cấp"], "price": 130000, "unit": "chai", "img": "./assets/5dc4209255ba49e86c40798f5e252317.jpg", "pop": 4}, {"id": 5, "brand": "Grano", "name": "Keo chà ron Grano Resin 400g (ngoài trời)", "desc": "Dòng cao cấp ngoài trời, bền màu hơn", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà", "Ngoài trời"], "chips": ["400g", "Ngoài trời"], "price": 155000, "unit": "chai", "img": "./assets/5dc4209255ba49e86c40798f5e252317.jpg", "pop": 5}, {"id": 6, "brand": "Cetex", "name": "Keo chà ron Cetex 400g", "desc": "Chuyên dùng trong nhà", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà"], "chips": ["400g", "Trong nhà"], "price": 125000, "unit": "chai", "img": "./assets/15e19c66898a7d1c86e9c27002b30ac0.jpg", "pop": 6}, {"id": 7, "brand": "Cetex", "name": "Keo chà ron Cetex 400g (trong nhà/ngoài trời)", "desc": "Dùng được cả trong nhà và ngoài trời", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà", "Ngoài trời"], "chips": ["400g", "Trong nhà/ngoài trời"], "price": 190000, "unit": "chai", "img": "./assets/40ca0ff514ccf5a873e1a8fc50c0825b.jpg", "pop": 7}, {"id": 8, "brand": "Demex", "name": "Keo chà ron Demex E1003 400g", "desc": "Chuyên dùng trong nhà", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà"], "chips": ["400g", "Trong nhà"], "price": 145000, "unit": "chai", "img": "./assets/a024f3c0b68cea9447c417777dde0cd5.jpg", "pop": 8}, {"id": 9, "brand": "Demex", "name": "Keo chà ron Demex 400g", "desc": "Dùng được cả trong nhà và ngoài trời", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà", "Ngoài trời"], "chips": ["400g", "Trong nhà/ngoài trời"], "price": 165000, "unit": "chai", "img": "./assets/7a603f85549f95cb848bc2e810209d0f.jpg", "pop": 9}, {"id": 10, "brand": "Demex", "name": "Keo chà ron Demex nhám 480g", "desc": "Bề mặt nhám, trong nhà và ngoài trời", "cat": "Keo chà ron epoxy", "type": "Epoxy 2 thành phần", "areas": ["Trong nhà", "Ngoài trời"], "chips": ["480g", "Nhám"], "price": 215000, "unit": "chai", "img": "./assets/ab0eba26b186d63859a2a4f0a77c6fa1.jpg", "pop": 10}, {"id": 11, "brand": "Joinbond", "name": "Keo đa năng Joinbond A1 (320ml)", "desc": "Dán, cố định gỗ, nhôm, kính, bê tông", "cat": "Keo dán & silicone", "type": "Keo đa năng", "areas": [], "chips": ["320ml", "Vàng nhạt"], "price": 40000, "unit": "chai", "img": "./assets/d2ab3e7a44118aa6ec01933da894d736.jpg", "pop": 11}, {"id": 12, "brand": "Joinbond", "name": "Keo đa năng Joinbond A2 (320ml)", "desc": "Bám dính rất cao, cho biển quảng cáo, alu, mica", "cat": "Keo dán & silicone", "type": "Keo đa năng", "areas": [], "chips": ["320ml", "Trong suốt"], "price": 44000, "unit": "chai", "img": "./assets/84d3b5bce957135491d3b121b881306a.jpg", "pop": 12}, {"id": 13, "brand": "Joinbond", "name": "Keo silicone Joinbond MS J500 (300ml)", "desc": "Silicone trung tính, chống nấm mốc, không VOC", "cat": "Keo dán & silicone", "type": "Silicone", "areas": ["Trong nhà"], "chips": ["300ml", "4 màu"], "price": 55000, "unit": "chai", "img": "./assets/0a064e5665586f153d1637261689d4ef.jpg", "pop": 13}, {"id": 14, "brand": "", "name": "Súng bắn keo 2 thành phần màu đỏ", "desc": "Dùng cho chai keo đôi A+B", "cat": "Súng bắn keo", "type": "", "areas": [], "chips": ["Chai đôi"], "price": 52000, "unit": "cái", "img": "./assets/bba7f19e155730f9d900c213603cd215.jpg", "pop": 14}, {"id": 15, "brand": "", "name": "Súng bắn keo 2 thành phần có trợ lực", "desc": "Thân bằng sắt, bóp nhẹ tay", "cat": "Súng bắn keo", "type": "", "areas": [], "chips": ["Trợ lực", "Thân sắt"], "price": 85000, "unit": "cái", "img": "./assets/ff0e0cf6f170a6ec27944cf08e4c77e9.jpg", "pop": 15}, {"id": 16, "brand": "", "name": "Súng bắn keo silicone", "desc": "Dùng cho chai silicone", "cat": "Súng bắn keo", "type": "", "areas": [], "chips": ["Silicone"], "price": 15000, "unit": "cái", "img": "./assets/6ed0ad2e9d6ff444ccb4eba8e69a72ad.jpg", "pop": 16}, {"id": 17, "brand": "", "name": "Súng bắn keo silicone cao cấp có trợ lực", "desc": "Trợ lực, bơm đều tay", "cat": "Súng bắn keo", "type": "", "areas": [], "chips": ["Silicone", "Trợ lực"], "price": 48000, "unit": "cái", "img": "./assets/c9fbd585a1ba71f6cf11ff187f628a8d.jpg", "pop": 17}, {"id": 18, "brand": "", "name": "Sáp vàng bôi gạch 260g", "desc": "Bôi bảo vệ mặt gạch trước khi chà ron", "cat": "Sáp bôi gạch", "type": "", "areas": [], "chips": ["260g"], "price": 20000, "unit": "hủ", "img": "./assets/7a02be297c393667e5b2509baa4f0ac6.jpg", "pop": 18}, {"id": 19, "brand": "", "name": "Sáp vàng bôi gạch 330g", "desc": "Bôi bảo vệ mặt gạch trước khi chà ron", "cat": "Sáp bôi gạch", "type": "", "areas": [], "chips": ["330g"], "price": 24000, "unit": "hủ", "img": "./assets/8522a2c464eb32a0b5d4f58ee6cf8fe5.jpg", "pop": 19}, {"id": 20, "brand": "", "name": "Sáp xanh hương chanh 330g", "desc": "Chuyên dụng cho gạch nhám", "cat": "Sáp bôi gạch", "type": "", "areas": [], "chips": ["330g", "Gạch nhám"], "price": 30000, "unit": "hủ", "img": "./assets/71138d843565e5f736fb8ed4f9e27955.jpg", "pop": 20}, {"id": 21, "brand": "", "name": "Sủi 20cm", "desc": "Cạo keo thừa trên mặt gạch", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["20cm"], "price": 7000, "unit": "cái", "img": "./assets/da5830f69807de6e8bcb0a5e1e2c0d3d.jpg", "pop": 21}, {"id": 22, "brand": "", "name": "Sủi 30cm", "desc": "Cạo keo thừa trên mặt gạch", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["30cm"], "price": 12000, "unit": "cái", "img": "./assets/d1570f04ce10744102ad159668d10ee3.jpg", "pop": 22}, {"id": 23, "brand": "", "name": "Sủi cao cấp 30cm", "desc": "Loại vỉ ép nhiệt", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["30cm", "Cao cấp"], "price": 47000, "unit": "cái", "img": "./assets/508c2b1686a3b6e5328c1418b1bfb72e.jpg", "pop": 23}, {"id": 24, "brand": "", "name": "Bộ miết 4 món", "desc": "Bi miết tạo đường ron tròn đều", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["4 món"], "price": 13000, "unit": "bộ", "img": "./assets/039c825dba7a7b42882c261e1f594683.jpg", "pop": 24}, {"id": 25, "brand": "", "name": "Bộ dụng cụ 5 món", "desc": "Bộ dụng cụ thi công ron cơ bản", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["5 món"], "price": 27000, "unit": "bộ", "img": "./assets/756319790061a2a8bba27e6591ea3dcc.jpg", "pop": 25}, {"id": 26, "brand": "", "name": "Thanh miết thẳng nhựa vàng đầu vonfram", "desc": "Miết ron thẳng", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Đầu vonfram"], "price": 15000, "unit": "cái", "img": "./assets/b750ea06a640597048539dcfe4961969.jpg", "pop": 26}, {"id": 27, "brand": "", "name": "Thanh miết góc nhựa vàng đầu vonfram", "desc": "Miết ron góc", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Đầu vonfram"], "price": 15000, "unit": "cái", "img": "./assets/45b9bb9b040fbe5d4fec7d8ea081b0ad.jpg", "pop": 27}, {"id": 28, "brand": "", "name": "Thanh miết thẳng cao cấp", "desc": "Miết ron thẳng, dòng cao cấp", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Cao cấp"], "price": 350000, "unit": "cái", "img": "./assets/92414ee8c95214381d33c34ab367d469.jpg", "pop": 28}, {"id": 29, "brand": "", "name": "Thanh miết góc cao cấp", "desc": "Miết ron góc, dòng cao cấp", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Cao cấp"], "price": 300000, "unit": "cái", "img": "./assets/de77666c369d80dafa7ae0b04f10ca88.jpg", "pop": 29}, {"id": 30, "brand": "", "name": "Miếng chà nhám loại dày", "desc": "Làm sạch, xử lý bề mặt", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Loại dày"], "price": 7000, "unit": "cái", "img": "./assets/9d5fd73de49f51e1877bbdd2dfafa87f.jpg", "pop": 30}, {"id": 31, "brand": "", "name": "Móc ron", "desc": "Móc sạch ron cũ", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Cạo ron cũ"], "price": 7000, "unit": "cái", "img": "./assets/0147612e1d4ddd288297b1581f9d1233.jpg", "pop": 31}, {"id": 32, "brand": "", "name": "Móc lưỡi cưa", "desc": "Cạo ron cũ cứng", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Cạo ron cũ"], "price": 7000, "unit": "cái", "img": "./assets/67c8a89bbf3a8047ed136766ac1ff63f.jpg", "pop": 32}, {"id": 33, "brand": "", "name": "Sủi L đỏ, tay cầm cao su", "desc": "Cạo ron, cạo keo thừa", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["Tay cao su"], "price": 40000, "unit": "cái", "img": "./assets/4d21a3c7f2283099e6093f42d53c881c.jpg", "pop": 33}, {"id": 34, "brand": "", "name": "Lưỡi sủi L (5 lưỡi/bịch)", "desc": "Lưỡi thay cho sủi L", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["5 lưỡi"], "price": 25000, "unit": "bịch", "img": "./assets/936c09d2eca79dbbfe3ccc1056643e7b.jpg", "pop": 34}, {"id": 35, "brand": "", "name": "Hộp lưỡi dao rọc giấy 0.5mm (10 lưỡi)", "desc": "Lưỡi màu đen, dày 0.5mm", "cat": "Dụng cụ sủi, miết, cạo ron", "type": "", "areas": [], "chips": ["10 lưỡi"], "price": 7000, "unit": "hộp", "img": "./assets/5ef4149e07a916992bda790c595bc8f4.jpg", "pop": 35}, {"id": 36, "brand": "", "name": "Súng bơm keo bằng pin 21V màu đỏ", "desc": "Có 2 pin + tặng bộ dụng cụ thi công đầy đủ", "cat": "Súng bắn keo", "type": "", "areas": [], "chips": ["Pin 21V", "2 pin"], "price": 1300000, "unit": "hộp", "img": "./assets/0e6354dcf84fcf1dacb2f3acae9e9c74.jpg", "pop": 36}, {"id": 37, "brand": "", "name": "Súng bơm keo bằng pin 21V màu vàng – cao cấp", "desc": "Có 2 pin + tặng bộ dụng cụ thi công đầy đủ", "cat": "Súng bắn keo", "type": "", "areas": [], "chips": ["Pin 21V", "Cao cấp"], "price": 1750000, "unit": "hộp", "img": "./assets/10998ce6af0fa42fcb73e56d020b7d5e.jpg", "pop": 37}, {"id": 38, "brand": "", "name": "Máy cắt đường ron có hút bụi", "desc": "Loại 900W hoặc 1.200W, tặng kèm 1 lưỡi cắt", "cat": "Máy & lưỡi cắt ron", "type": "", "areas": [], "chips": ["900W / 1.200W", "Hút bụi"], "price": 1450000, "unit": "hộp", "img": "./assets/319b19283f701cd83d782451d650c600.jpg", "pop": 38, "priceMax": 1850000}, {"id": 39, "brand": "", "name": "Máy cắt mini cắt ron góc tường 400W", "desc": "Tặng kèm 2 lưỡi cắt", "cat": "Máy & lưỡi cắt ron", "type": "", "areas": [], "chips": ["400W"], "price": 1350000, "unit": "hộp", "img": "./assets/5c2171dadf3125f990789d1b8cfdf332.jpg", "pop": 39}, {"id": 40, "brand": "", "name": "Lưỡi cắt ron 100*10*1 (đen cao cấp)", "desc": "Hạn chế mẻ gạch", "cat": "Máy & lưỡi cắt ron", "type": "", "areas": [], "chips": ["100*10*1"], "price": 59000, "unit": "cái", "img": "./assets/5a30bb2139088eb583ebff6392a0a34f.jpg", "pop": 40}, {"id": 41, "brand": "", "name": "Lưỡi cắt ron 100*10*1.2 (xanh)", "desc": "Lưỡi cắt ron tiêu chuẩn", "cat": "Máy & lưỡi cắt ron", "type": "", "areas": [], "chips": ["100*10*1.2"], "price": 35000, "unit": "cái", "img": "./assets/8d2c87a4c9c7cde2d5e852b59a60ba93.jpg", "pop": 41}, {"id": 42, "brand": "", "name": "Lưỡi cắt ron 40*6*1 (xanh)", "desc": "Dùng cho máy cắt mini", "cat": "Máy & lưỡi cắt ron", "type": "", "areas": [], "chips": ["40*6*1"], "price": 26000, "unit": "cái", "img": "./assets/834eeeced8a5c020c642156ecc6823bb.jpg", "pop": 42}];
+    const BR = [['KGT','Keo chà ron epoxy'],['Grano','Keo chà ron epoxy'],['Cetex','Keo chà ron epoxy'],['Demex','Keo chà ron epoxy'],['Joinbond','Keo dán & silicone']];
+    const TOTAL = {}; PB.forEach(p => { if (p.brand) TOTAL[p.brand] = (TOTAL[p.brand] || 0) + 1; });
+    const FEATURED = [4, 2, 6, 9, 5, 8, 13, 15];
+    const tab = s.brandTab;
+    const shownP = (tab === 'Tất cả' ? FEATURED.map(id => PB.find(p => p.id === id)) : PB.filter(p => p.brand === tab)).slice(0, 8);
+    const fmtP = (n) => n.toLocaleString('vi-VN') + 'đ';
+    return {
+      brandLoop: [0,1,2,3].flatMap(k => BR.map(b => ({ name: b[0], count: TOTAL[b[0]], href: 'Listing.dc.html', tab: k ? -1 : 0, hidden: k ? 'true' : 'false',
+        logo: b[0] === 'Grano' ? './assets/dd4e6b6b735e4913e8ed20ab70882653.png' : '', hasLogo: b[0] === 'Grano', noLogo: b[0] !== 'Grano',
+        wm: 'font-size:28px;font-weight:900;letter-spacing:1px;font-style:' + (b[0] === 'Joinbond' ? 'normal' : 'italic') + ';color:' + ({ KGT: '#E11D1D', Cetex: '#1F3A68', Demex: '#7CB342', Joinbond: '#1E293B' })[b[0]] }))),
+      brandTiles: BR.map(b => ({ name: b[0], origin: b[1], logo: b[0] === 'Grano' ? './assets/dd4e6b6b735e4913e8ed20ab70882653.png' : '', hasLogo: b[0] === 'Grano', noLogo: b[0] !== 'Grano', count: TOTAL[b[0]], href: '#thuong-hieu-' + b[0].toLowerCase() })),
+      partners: ['[Logo hãng gạch]','[Logo hãng gạch]','[Logo hãng gạch]','[Logo chủ đầu tư]','[Logo chủ đầu tư]','[Logo nhà thầu]'],
+      brandTabs: ['Tất cả'].concat(BR.map(b => b[0])).map(n => { const on = tab === n; return { name: n, on, pick: () => this.setState({ brandTab: n }),
+        style: 'min-height:48px;padding:0 18px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:' + (on ? '800;color:#8C0501;border-bottom:3px solid #8C0501' : '600;color:#64748B;border-bottom:3px solid transparent') }; }),
+      tabProducts: shownP.map(p => ({ ...p, hasImg: !!p.img, noImg: !p.img, hasBadge: !!p.badge, originTxt: p.brand ? ' · ' + p.cat : '',
+        priceTxt: fmtP(p.price) + '/' + p.unit, priceColor: '#8C0501', hasBrand: !!p.brand, brandLine: p.brand || p.cat })),
+      seeAllText: tab === 'Tất cả' ? 'Xem tất cả sản phẩm →' : 'Xem tất cả sản phẩm ' + tab + ' →',
+      seeAllHref: tab === 'Tất cả' ? '#san-pham' : '#san-pham-' + tab.toLowerCase(),
+      slide0: s.slide === 0, slide1: s.slide === 1, slide2: s.slide === 2,
+      prev: () => this.setState({ slide: (s.slide + 2) % 3 }), next: () => this.setState({ slide: (s.slide + 1) % 3 }),
+      tabs: [['Keo epoxy 2 thành phần','Chống thấm, không đen ron'],['Dụng cụ thi công','Combo tự làm từ 490K'],['Dịch vụ thi công','Trọn gói tại TP.HCM']].map((t, i) => { const on = s.slide === i; return {
+        n: '0' + (i + 1), title: t[0], sub: t[1], on, pick: () => this.setState({ slide: i }),
+        style: 'min-height:76px;display:flex;align-items:center;gap:14px;padding:0 24px;border:0;background:' + (on ? '#FFF2F1' : '#fff') + ';color:#1E293B;font-family:inherit;border-bottom:3px solid ' + (on ? '#8C0501' : 'transparent'),
+        numStyle: 'font-size:26px;font-weight:900;color:' + (on ? '#8C0501' : '#CBD5E1') }; }),
+      services: [{"num": "01", "name": "Chà ron epoxy công trình mới", "short": "Công trình mới", "img": "./assets/489eea6c7c6f8a07c17769fb9d708eaf.jpg"}, {"num": "02", "name": "Chà lại ron gạch cũ", "short": "Cải tạo ron cũ", "img": "./assets/6f1a34a1cc0355cd812ab64bc29cdaa1.jpg"}, {"num": "03", "name": "Chà ron nhà vệ sinh, nhà tắm & bếp", "short": "Khu vực ẩm ướt", "img": "./assets/5591b5124eb9b4f12a4114c5ec28dab6.jpg"}, {"num": "04", "name": "Chà ron sân thượng, ban công & ngoài trời", "short": "Ngoài trời", "img": "./assets/9bd217700240c0575183229b732c372a.jpg"}, {"num": "05", "name": "Chà ron hồ bơi", "short": "Hồ bơi", "img": "./assets/e4d6a75dc640f147b082b558cdc768f2.jpg"}, {"num": "06", "name": "Chà ron dự án & công trình thương mại", "short": "Dự án", "img": "./assets/75c8d160416489993995cae3896e3bcf.jpg"}],
+      sent2: s.sent2, notSent2: !s.sent2, submit2: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent2: true }); },
+      sent: s.sent, notSent: !s.sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); },
+      needs: [['Báo giá sỉ keo epoxy', 'Đại lý, cửa hàng VLXD, nhà thầu'], ['Báo giá thi công chà ron', 'Khảo sát miễn phí TP.HCM & tỉnh lân cận']].map((l, i) => { const on = s.need === i; return { label: l[0], sub: l[1], on: on ? 'true' : 'false', pick: () => this.setState({ need: i }),
+        style: 'min-height:46px;width:100%;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;font-family:inherit;cursor:pointer;color:#1E293B;' + (on ? 'background:#FFF2F1;border:2px solid #8C0501' : 'background:#fff;border:1px solid #E2E8F0'),
+        dot: 'flex:none;width:18px;height:18px;border-radius:999px;box-sizing:border-box;' + (on ? 'border:5px solid #8C0501;background:#fff' : 'border:2px solid #CBD5E1;background:#fff') }; }),
+      pains: [
+        { t: 'Ron đen, nấm mốc', d: 'Xi măng hút nước, bám bẩn, chà mãi không sạch.', img: B + 'a50b860cce1de105781036011d7e9c57' },
+        { t: 'Thấm nước xuống trần', d: 'Nước len qua khe ron, gây ố, bong sơn tầng dưới.', img: B + '98e1a4a1f53e937f01906de09ad5a7a0' },
+        { t: 'Ron nứt, bong tróc', d: 'Co ngót theo thời gian, khe hở ngày càng rộng.', img: B + 'f561ce074935c12570cb8340a3e5029b' },
+        { t: 'Mất thẩm mỹ', d: 'Gạch đẹp nhưng đường ron loang lổ làm cả không gian cũ đi.', img: B + '2379f9f050ec20c4ce58f0d3016e60c1' }
+      ],
+      works: [
+        { t: 'Sàn phòng khách gạch bóng', img: B + 'a50b860cce1de105781036011d7e9c57' },
+        { t: 'Tường nhà tắm', img: B + '335bea9370a7d960fe1965bdfce6d0ae' },
+        { t: 'Gạch vân đá', img: B + '2379f9f050ec20c4ce58f0d3016e60c1' },
+        { t: 'Hồ bơi mosaic', img: B + '314a16a01b6f89ce257fd0e8b5c8942e' }
+      ],
+      products: [
+        { name: 'Keo Chà Ron Epoxy 2 Thành Phần BASE Pro (400ml)', brand: 'BASE', badge: 'Bán chạy #1', price: '185.000đ', old: '230.000đ', img: B + '0a3b10839e5e4ea1a3002707f970e693' },
+        { name: 'Keo Ron Epoxy Chống Thấm Nhà Tắm & Hồ Bơi', brand: 'Saveto', badge: 'Chống thấm', price: '210.000đ', old: '260.000đ', img: B + '314a16a01b6f89ce257fd0e8b5c8942e' },
+        { name: 'Keo Ron Epoxy Kim Tuyến Ánh Vàng / Bạc', brand: 'Grano', badge: 'Ánh kim', price: '225.000đ', old: '275.000đ', img: B + '2379f9f050ec20c4ce58f0d3016e60c1' },
+        { name: 'Súng Bắn Keo 2 Thành Phần Hợp Kim Trợ Lực', brand: 'BASE', badge: 'Chuyên dụng', price: '165.000đ', old: '', img: B + '1ed62ee7f1349d4ed3519ec27a2d764a' }
+      ],
+      compare: [['Chống thấm','[ ]','[ ]'],['Chống nấm mốc','[ ]','[ ]'],['Độ bền màu','[ ]','[ ]'],['Vệ sinh','[ ]','[ ]'],['Tuổi thọ','[ ]','[ ]']].map(x => ({ k: x[0], a: x[1], b: x[2] })),
+      steps: [{"n": "01", "t": "Khảo sát & chốt màu", "d": "Kiểm tra nền gạch, khe ron, độ ẩm; thi công mẫu để bạn duyệt màu.", "ok": "Duyệt mẫu trước khi làm", "im": 0}, {"n": "02", "t": "Chuẩn bị bề mặt", "d": "Làm sạch hoặc cạo ron cũ đúng độ sâu; che phủ PE bảo vệ đồ đạc.", "ok": "Tài sản được che phủ", "im": 1}, {"n": "03", "t": "Bơm keo", "d": "Kiểm tra hạn dùng, đi keo liên tục, đầy khe, hạn chế rỗng khí.", "ok": "Keo chính hãng, còn hạn", "im": 2}, {"n": "04", "t": "Miết & xử lý keo dư", "d": "Tạo hình ron đều; làm sạch keo thừa đúng cách, không xước gạch.", "ok": "Không xước, không loang màu", "im": 3}, {"n": "05", "t": "Bảo vệ & nghiệm thu", "d": "Khoanh vùng khi keo đóng rắn; kiểm tra màu, độ đều, vệ sinh, bàn giao.", "ok": "Nghiệm thu cùng bạn", "im": 5}].map(p => ({ ...p,
+        img: B + ['98e1a4a1f53e937f01906de09ad5a7a0','f561ce074935c12570cb8340a3e5029b','031e8cbe8917b8cc2122d4742bb04106','d9a1c6714bd31ae2cff42f2e18f10d81','dd42f38cd3df9aa4a7069aa313f64bdc','602d51f5c88d87c41b80c8592e72d11c'][p.im] })),
+      reviews: [{ i: 'A', t: 'Chủ nhà · Quận 7' }, { i: 'B', t: 'Nhà thầu · Thủ Đức' }, { i: 'C', t: 'Tự thi công · Bình Thạnh' }],
+      posts: [
+        { c: 'HƯỚNG DẪN', t: 'Quy trình 6 bước tự chà ron epoxy tại nhà', img: B + 'd9a1c6714bd31ae2cff42f2e18f10d81' },
+        { c: 'SO SÁNH', t: 'Keo ron epoxy và xi măng trắng: chọn loại nào?', img: B + 'a50b860cce1de105781036011d7e9c57' },
+        { c: 'KINH NGHIỆM', t: 'Cách chọn màu keo ron hợp với màu gạch', img: B + '2379f9f050ec20c4ce58f0d3016e60c1' }
+      ],
+      faqs: faqs.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, sign: s.faq === i ? '−' : '+', pick: () => this.setState({ faq: s.faq === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

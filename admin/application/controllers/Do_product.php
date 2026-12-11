@@ -73,6 +73,10 @@ class do_product extends CI_Controller
 	var $ccode_product  = '';
 	var $ctiktok  = '';
 	var $cfull_flashsale 	    = ''; 
+	var $m_cproduct_areas       = '';
+	var $m_cproduct_extra_json  = '';
+	var $m_product_extra        = array();
+	var $m_obj_areas            = array();
     function __construct()
 	{ 
 		parent::__construct(); 
@@ -252,6 +256,117 @@ class do_product extends CI_Controller
             $this->ccode_product = trim($_POST['ccode_product']);
 		if (isset($_POST['chkItems']))
 			$this->cfull_flashsale	= $_POST['chkItems'];
+
+        // Khu vực lọc sản phẩm (/san-pham/khu-vuc/{slug})
+        if (isset($_POST['txt_ccode'])) {
+            $areas_arr = isset($_POST['chk_product_areas']) && is_array($_POST['chk_product_areas']) ? $_POST['chk_product_areas'] : array();
+            $areas_clean = array();
+            foreach ($areas_arr as $as) {
+                $as = trim((string) $as);
+                if ($as !== '') $areas_clean[] = $as;
+            }
+            $this->m_cproduct_areas = implode(',', array_unique($areas_clean));
+
+            // Cấu hình chi tiết sản phẩm (JSON lưu vào cproduct_extra)
+            $pextra = array();
+            $pextra['unit_short']       = isset($_POST['pextra_unit_short']) ? trim((string) $_POST['pextra_unit_short']) : '';
+            $pextra['wholesale_note']   = isset($_POST['pextra_wholesale_note']) ? trim((string) $_POST['pextra_wholesale_note']) : '';
+            $pextra['why_subtitle']     = isset($_POST['pextra_why_subtitle']) ? trim((string) $_POST['pextra_why_subtitle']) : '';
+            $pextra['related_tool_ids'] = isset($_POST['pextra_related_tool_ids']) ? trim((string) $_POST['pextra_related_tool_ids']) : '';
+
+            // Màu sắc: mỗi dòng "Tên màu|#MãHex"
+            $colors = array();
+            if (!empty($_POST['pextra_colors'])) {
+                foreach (explode("\n", str_replace("\r", "", (string) $_POST['pextra_colors'])) as $line) {
+                    $line = trim($line);
+                    if ($line === '') continue;
+                    $parts = array_map('trim', explode('|', $line));
+                    if ($parts[0] !== '') {
+                        $colors[] = array(
+                            'name' => $parts[0],
+                            'hex'  => !empty($parts[1]) ? $parts[1] : '#E2E8F0',
+                        );
+                    }
+                }
+            }
+            $pextra['colors'] = $colors;
+
+            // Phân loại nơi sử dụng hiển thị nút chọn trên PDP
+            $area_vars = array();
+            if (!empty($_POST['pextra_area_variants'])) {
+                foreach (explode("\n", str_replace("\r", "", (string) $_POST['pextra_area_variants'])) as $line) {
+                    $line = trim($line);
+                    if ($line !== '') $area_vars[] = $line;
+                }
+            }
+            $pextra['area_variants'] = $area_vars;
+
+            // Thông số kỹ thuật: mỗi dòng "Tên thông số|Giá trị"
+            $specs = array();
+            if (!empty($_POST['pextra_specs'])) {
+                foreach (explode("\n", str_replace("\r", "", (string) $_POST['pextra_specs'])) as $line) {
+                    $line = trim($line);
+                    if ($line === '') continue;
+                    $parts = array_map('trim', explode('|', $line));
+                    if (count($parts) >= 2 && $parts[0] !== '') {
+                        $specs[] = array('label' => $parts[0], 'value' => $parts[1]);
+                    }
+                }
+            }
+            $pextra['specs'] = $specs;
+
+            // Phù hợp sử dụng (tags)
+            $suitable = array();
+            if (!empty($_POST['pextra_suitable_for'])) {
+                foreach (explode("\n", str_replace("\r", "", (string) $_POST['pextra_suitable_for'])) as $line) {
+                    $line = trim($line);
+                    if ($line !== '') $suitable[] = $line;
+                }
+            }
+            $pextra['suitable_for'] = $suitable;
+
+            // 4 thẻ Vì sao chọn sản phẩm này
+            $why_items = array();
+            $wt_arr = isset($_POST['pextra_why_title']) && is_array($_POST['pextra_why_title']) ? $_POST['pextra_why_title'] : array();
+            $wd_arr = isset($_POST['pextra_why_desc']) && is_array($_POST['pextra_why_desc']) ? $_POST['pextra_why_desc'] : array();
+            $wi_arr = isset($_POST['pextra_why_icon']) && is_array($_POST['pextra_why_icon']) ? $_POST['pextra_why_icon'] : array();
+            for ($k = 0; $k < 4; $k++) {
+                $wt = isset($wt_arr[$k]) ? trim((string) $wt_arr[$k]) : '';
+                $wd = isset($wd_arr[$k]) ? trim((string) $wd_arr[$k]) : '';
+                $wi = isset($wi_arr[$k]) ? trim((string) $wi_arr[$k]) : '';
+                if ($wt !== '' || $wd !== '') {
+                    $why_items[] = array('icon' => $wi, 'title' => $wt, 'desc' => $wd);
+                }
+            }
+            $pextra['why_items'] = $why_items;
+
+            // Video YouTube / TikTok URLs
+            $videos = array();
+            if (!empty($_POST['pextra_video_links'])) {
+                foreach (explode("\n", str_replace("\r", "", (string) $_POST['pextra_video_links'])) as $line) {
+                    $line = trim($line);
+                    if ($line !== '') $videos[] = $line;
+                }
+            }
+            $pextra['video_links'] = $videos;
+
+            // FAQ riêng của sản phẩm: mỗi dòng "Câu hỏi|Câu trả lời"
+            $faqs = array();
+            if (!empty($_POST['pextra_faqs'])) {
+                foreach (explode("\n", str_replace("\r", "", (string) $_POST['pextra_faqs'])) as $line) {
+                    $line = trim($line);
+                    if ($line === '') continue;
+                    $parts = array_map('trim', explode('|', $line, 2));
+                    if (count($parts) >= 2 && $parts[0] !== '' && $parts[1] !== '') {
+                        $faqs[] = array('q' => $parts[0], 'a' => $parts[1]);
+                    }
+                }
+            }
+            $pextra['faqs'] = $faqs;
+
+            $this->m_product_extra = $pextra;
+            $this->m_cproduct_extra_json = json_encode($pextra, JSON_UNESCAPED_UNICODE);
+        }
     }
     private function caculate_data()
     {
@@ -302,7 +417,15 @@ class do_product extends CI_Controller
 				$this->cphap_ly            = $obj_data['cphap_ly'];
 				$this->cduong_truoc_nha            = $obj_data['cduong_truoc_nha'];
 				$this->cphong_an            = $obj_data['cphong_an'];
-				$this->ccode_product            = $obj_data['ccode_product'];		
+				$this->ccode_product            = $obj_data['ccode_product'];
+				$this->m_cproduct_areas         = isset($obj_data['cproduct_areas']) ? $obj_data['cproduct_areas'] : '';
+				$this->m_cproduct_extra_json    = isset($obj_data['cproduct_extra']) ? $obj_data['cproduct_extra'] : '';
+				if (!empty($this->m_cproduct_extra_json)) {
+					$dec_pe = json_decode($this->m_cproduct_extra_json, true);
+					if (is_array($dec_pe)) {
+						$this->m_product_extra = $dec_pe;
+					}
+				}
                //$this->cfull_flashsale		 			= $obj_data['cfull_flashsale'];
                 $this->m_link_page                 = base_url() . 'index.php/do_product/f_update_edit';
                 $this->m_form_title                = $this->m_language_key('FormEditTitle') . '<label style="color:#FF6633"> ' . $this->m_txt_cproducts . '</label>';
@@ -333,6 +456,24 @@ class do_product extends CI_Controller
         }
         $this->m_obj_material_product_view = Obj_get_material_product_list($this->m_nid_user_login);
         $this->m_obj_cat_product_view      = Obj_get_cat_product_list($this->m_cbo_nid_material_products);
+        $brand_q = $this->db->where('nstatus', 1)->order_by('cindex', 'ASC')->order_by('nid', 'ASC')->get(Fget_ap_table('tbrand_products'));
+        $this->m_obj_brand = ($brand_q && $brand_q->num_rows() > 0) ? $brand_q->result_array() : array();
+        $area_q = $this->db->where('ccode', 'product_area')->where('nstatus', 1)->order_by('cindex+0', 'ASC', false)->order_by('nid', 'ASC')->get(Fget_ap_table('tmodule'));
+        $this->m_obj_areas = array();
+        if ($area_q && $area_q->num_rows() > 0) {
+            foreach ($area_q->result_array() as $ar) {
+                $slug = !empty($ar['ctag']) ? trim((string) $ar['ctag']) : trim((string) $ar['cmodule']);
+                if ($slug !== '') {
+                    $this->m_obj_areas[] = array('ccode' => $slug, 'cname' => $ar['cmodule']);
+                }
+            }
+        }
+        if (empty($this->m_obj_areas)) {
+            $this->m_obj_areas = array(
+                array('ccode' => 'trong-nha', 'cname' => 'Trong nhà'),
+                array('ccode' => 'ngoai-troi', 'cname' => 'Ngoài trời'),
+            );
+        }
 		//$this->m_obj_loai_bds_view = Obj_get_loai_bds_list();
 		//$this->m_obj_loai_tin_view = Obj_get_loai_tin_list();
 		//$this->m_obj_huong_view = Obj_get_huong_list();
@@ -409,7 +550,12 @@ class do_product extends CI_Controller
         $data['txt_cdetail']               = $this->m_txt_cdetail;
         $data['cgioi_thieu']                = $this->cgioi_thieu;
         $data['nid']                       = $this->m_nid;
-        $data['nid_brand_products']        = $this->nid_brand_products;
+        $data['nid_brand_products']        = $this->m_cbo_nid_brand_products;
+        $data['cbo_nid_brand_products']    = $this->m_cbo_nid_brand_products;
+        $data['brand_product_view']        = $this->m_obj_brand;
+        $data['product_areas_list']        = $this->m_obj_areas;
+        $data['cproduct_areas']            = $this->m_cproduct_areas;
+        $data['product_extra']             = $this->m_product_extra;
         $data['cbo_nid_material_products'] = $this->m_cbo_nid_material_products;
         $data['material_product_view']     = $this->m_obj_material_product_view;
         $data['ccong_dung']             = $this->ccong_dung;
@@ -440,6 +586,7 @@ class do_product extends CI_Controller
         $data['cbo_nid_weight']            = $this->m_cbo_nid_weight;
         $data['obj_weight_view']           = $this->m_obj_weight_view;
 		$data['cfull_flashsale']					= $this->cfull_flashsale;
+        $data['seo_meta']                  = !empty($this->m_nid) ? admin_get_seo_meta('product', (string)$this->m_nid) : admin_get_seo_meta('', '');
         $data['menu_active']               = 'product';
         $this->load->view('product_view/index.php', $data);
     }
@@ -493,7 +640,7 @@ class do_product extends CI_Controller
                 //'nid_material_products' => $this->m_cbo_nid_material_products,
 				'nid_material_products' => get_cat_product_id_sec($this->m_cbo_nid_cat_products),
                 'nid_cat_products' => $this->m_cbo_nid_cat_products,
-				//'nid_brand_products' => $this->m_cbo_nid_brand_products,
+				'nid_brand_products' => ($this->m_cbo_nid_brand_products !== '' && $this->m_cbo_nid_brand_products !== '0') ? (int)$this->m_cbo_nid_brand_products : NULL,
                 //'nid_loai_tin' => $this->m_cbo_loai_tin,
 				//'nid_loai_bds' => $this->m_cbo_loai_bds,
 				//'nid_huong' => $this->m_cbo_huong,
@@ -531,6 +678,8 @@ class do_product extends CI_Controller
                 'csan_thuong' => $this->csan_thuong,
                 'cdescription' => $this->m_txt_cdescription,
                 'cdetail' => $this->m_txt_cdetail,
+                'cproduct_areas' => $this->m_cproduct_areas,
+                'cproduct_extra' => $this->m_cproduct_extra_json,
 				//'cfull_flashsale'					=> $this->cfull_flashsale,
                 //'nid_weight' => $this->m_cbo_nid_weight,
                 'niduser01' => $this->m_nid_user_login,
@@ -539,6 +688,10 @@ class do_product extends CI_Controller
                 'ddate02' => dbget_current_date()
             );
             $this->product_model->insert($data);
+            $new_nid = $this->db->insert_id();
+            if (!empty($new_nid)) {
+                admin_save_seo_meta('product', (string)$new_nid, $_POST);
+            }
 			
             return TRUE;
         } else {
@@ -586,11 +739,14 @@ class do_product extends CI_Controller
                 'csan_thuong' => $this->csan_thuong,
                 'cdescription' => $this->m_txt_cdescription,
                 'cdetail' => $this->m_txt_cdetail,
+                'cproduct_areas' => $this->m_cproduct_areas,
+                'cproduct_extra' => $this->m_cproduct_extra_json,
                  'cdien_tich' => $this->cdien_tich,
                 'cdia_diem' => $this->cdia_diem,
                 //'nid_material_products' => $this->m_cbo_nid_material_products,
 				'nid_material_products' => get_cat_product_id_sec($this->m_cbo_nid_cat_products),
                 'nid_cat_products' => $this->m_cbo_nid_cat_products,
+                'nid_brand_products' => ($this->m_cbo_nid_brand_products !== '' && $this->m_cbo_nid_brand_products !== '0') ? (int)$this->m_cbo_nid_brand_products : NULL,
 				//'nid_loai_tin' => $this->m_cbo_loai_tin,
 				//'nid_loai_bds' => $this->m_cbo_loai_bds,
 				//'nid_huong' => $this->m_cbo_huong,
@@ -621,6 +777,7 @@ class do_product extends CI_Controller
                 $data['cproduct_fb'] = $this->cproduct_fb;
             }
             $this->product_model->update_bynid($this->m_nid, $data);
+            admin_save_seo_meta('product', (string)$this->m_nid, $_POST);
 			
             return TRUE;
         } else {

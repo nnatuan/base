@@ -55,10 +55,12 @@
 										</span>
 									</div>	
 								  </th>	
-								  <th>Tên</th>
-								  <th>Chỉ mục</th>
-								  <th>Trạng thái</th>
-								  <th>Ngày tạo</th>
+								  <th style="width:120px;">Logo</th>
+								  <th>Tên thương hiệu</th>
+								  <th>Code (Slug)</th>
+								  <th style="width:90px;">Chỉ mục</th>
+								  <th style="width:100px;">Trạng thái</th>
+								  <th style="width:110px;">Ngày tạo</th>
 								</tr>
 							  </thead>
 								<tbody>
@@ -76,10 +78,18 @@
 											</span>	
 										 </div>
 									 </td>
-									 <td class="text-left"><a href="<?php echo base_url() . 'index.php/do_brand_product/f_edit/' . $data['nid']; ?>"><?php echo Fview_text($data['cbrand_products']); ?></a></td>
+									 <td>
+										 <?php if (!empty($data['cimage'])): ?>
+											<img src="<?php echo $fr_img . 'upload/images_product/brand/' . $data['cimage']; ?>" alt="<?php echo htmlspecialchars($data['cbrand_products']); ?>" style="max-height:36px;max-width:100px;object-fit:contain;" />
+										 <?php else: ?>
+											<span class="text-muted">—</span>
+										 <?php endif; ?>
+									 </td>
+									 <td class="text-left"><a href="<?php echo base_url() . 'index.php/do_brand_product/f_edit/' . $data['nid']; ?>"><strong><?php echo Fview_text($data['cbrand_products']); ?></strong></a></td>
+									 <td class="text-left"><code><?php echo Fview_text($data['ccode']); ?></code></td>
 									 <td><?php echo Fview_text($data['cindex']); ?></td>					 
 									 <td>
-										<a href="javascript:void(0)" onclick="update_status('tcat_products','<?php echo $data['nid']; ?>','nstatus')">
+										<a href="javascript:void(0)" onclick="update_status('tbrand_products','<?php echo $data['nid']; ?>','nstatus')">
 											<i id="i-nstatus-<?php echo $data['nid']; ?>" class="i-status fa <?php if($data['nstatus']==1) echo "fa-check text-success"; else echo "fa-times text-danger"; ?>" aria-hidden="true"></i>
 										</a>
 									</td>

@@ -65,12 +65,21 @@ class About extends CI_Controller
         $data['menu_top']    = 'about';
         $data['g_ishome']    = 0;
         $data['obj_content'] = $obj_data;
-		/*
-		$menu_data = get_menu_frontend();
-		$menu_tree = build_menu_tree($menu_data, 0);
-		$data['menu_html'] = render_menu_tree($menu_tree, 'elementor-nav-menu');
-		$data['mobile_menu_html'] = render_mobile_menu($menu_tree);
-		*/
+
+        // Lấy cấu hình trang Giới thiệu từ base_tconfig
+        $configs_query = $this->db->get(Fget_ap_table('tconfig'));
+        $site_configs = [];
+        if ($configs_query && $configs_query->num_rows() > 0) {
+            foreach ($configs_query->result_array() as $row) {
+                if (!empty($row['ccode'])) {
+                    $site_configs[$row['ccode']] = $row['cvalue'];
+                }
+            }
+        }
+        $data['site_configs'] = $site_configs;
+
+        apply_page_seo_meta($data, 'article', '1');
+
         $this->load->view('about', $data);
     }
     private function destroy_data()

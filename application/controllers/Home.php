@@ -115,39 +115,35 @@ class home extends CI_Controller
         $data['site_configs'] = $site_configs;
         $data['hero_configs'] = $site_configs;
 
-        // 2. Lấy sản phẩm nổi bật (Best Sellers) từ base_tproducts kèm thông tin danh mục từ base_tcat_products
-        $this->db->select('p.*, c.ccode as cat_slug, c.ccat_products as cat_name');
+        // 2. Lấy danh sách thương hiệu keo ron từ base_tbrand_products (dùng cho Marquee logo & Tab lọc hãng)
+        $this->db->where('nstatus', 1);
+        $this->db->order_by('cindex', 'ASC');
+        $this->db->order_by('nid', 'ASC');
+        $brands_query = $this->db->get(Fget_ap_table('tbrand_products'));
+        $brands_list = ($brands_query && $brands_query->num_rows() > 0) ? $brands_query->result_array() : [];
+        $data['brands'] = $brands_list;
+
+        // 2b. Lấy sản phẩm nổi bật & theo hãng từ base_tproducts kèm danh mục và thương hiệu
+        $this->db->select('p.*, c.ccode as cat_slug, c.ccat_products as cat_name, b.ccode as brand_slug, b.cbrand_products as brand_name');
         $this->db->from(Fget_ap_table('tproducts') . ' as p');
         $this->db->join(Fget_ap_table('tcat_products') . ' as c', 'p.nid_cat_products = c.nid', 'left');
-        $this->db->where('p.nhome', 1);
+        $this->db->join(Fget_ap_table('tbrand_products') . ' as b', 'p.nid_brand_products = b.nid', 'left');
         $this->db->where('p.nstatus', 1);
+        $this->db->order_by('p.nhome', 'DESC');
+        $this->db->order_by('p.nspecial', 'DESC');
         $this->db->order_by('p.cindex', 'ASC');
+        $this->db->order_by('p.nid', 'DESC');
         $prods_query = $this->db->get();
         $data['best_sellers'] = ($prods_query && $prods_query->num_rows() > 0) ? $prods_query->result_array() : [];
 
-        // 3. Lấy danh mục sản phẩm từ base_tcat_products
+        // 3. Lấy toàn bộ danh mục sản phẩm từ base_tcat_products làm Tabs lọc sản phẩm
         $this->db->where('nstatus', 1);
         $this->db->order_by('cindex', 'ASC');
         $cats_query = $this->db->get(Fget_ap_table('tcat_products'));
         $all_categories = ($cats_query && $cats_query->num_rows() > 0) ? $cats_query->result_array() : [];
 
-        // Nhóm danh mục làm Tab lọc sản phẩm (nspecial = '1' hoặc 2 danh mục chính đầu tiên)
-        $cat_tabs = [];
-        $detailed_cats = [];
-        foreach ($all_categories as $cat) {
-            if (isset($cat['nspecial']) && (string)$cat['nspecial'] === '1') {
-                $cat_tabs[] = $cat;
-            } else {
-                $detailed_cats[] = $cat;
-            }
-        }
-        if (empty($cat_tabs) && !empty($all_categories)) {
-            $cat_tabs = array_slice($all_categories, 0, 2);
-            $detailed_cats = array_slice($all_categories, 2);
-        }
-
-        $data['cat_tabs']   = $cat_tabs;
-        $data['categories'] = !empty($detailed_cats) ? $detailed_cats : $all_categories;
+        $data['cat_tabs']   = $all_categories;
+        $data['categories'] = $all_categories;
 
         // 4. Lấy các nhóm nội dung từ base_tnews phân nhóm theo nid_cat_news:
         // nid_cat_news = 2: Dịch vụ thi công
@@ -188,12 +184,14 @@ class home extends CI_Controller
         $mod_query = $this->db->get(Fget_ap_table('tmodule'));
         $modules = ($mod_query && $mod_query->num_rows() > 0) ? $mod_query->result_array() : [];
 
-        $sec_modules    = [];
-        $hero_bullets   = [];
-        $hero_stats     = [];
-        $partner_logos  = [];
-        $brand_benefits = [];
-        $about_metrics  = [];
+        $sec_modules        = [];
+        $hero_bullets       = [];
+        $hero_stats         = [];
+        $partner_logos      = [];
+        $brand_benefits     = [];
+        $about_metrics      = [];
+        $construction_steps = [];
+        $epoxy_pains        = [];
 
         foreach ($modules as $m) {
             $code = trim((string) $m['ccode']);
@@ -215,6 +213,12 @@ class home extends CI_Controller
                 case 'about_metric':
                     $about_metrics[] = $m;
                     break;
+                case 'construction_step':
+                    $construction_steps[] = $m;
+                    break;
+                case 'epoxy_pain':
+                    $epoxy_pains[] = $m;
+                    break;
                 // Fallback nếu tnews chưa có dữ liệu
                 case 'testimonial':
                     if (empty($testimonials)) $testimonials[] = $m;
@@ -228,22 +232,52 @@ class home extends CI_Controller
             }
         }
 
-        $data['sec_modules']    = $sec_modules;
-        $data['hero_bullets']   = $hero_bullets;
-        $data['hero_stats']     = $hero_stats;
-        $data['partner_logos']  = $partner_logos;
-        $data['services']       = $services;
-        $data['testimonials']   = $testimonials;
-        $data['brand_benefits'] = $brand_benefits;
-        $data['ugc_items']      = $ugc_items;
-        $data['about_metrics']  = $about_metrics;
-        $data['faqs']           = $faqs;
+        $data['sec_modules']        = $sec_modules;
+        $data['hero_bullets']       = $hero_bullets;
+        $data['hero_stats']         = $hero_stats;
+        $data['partner_logos']      = $partner_logos;
+        $data['services']           = $services;
+        $data['testimonials']       = $testimonials;
+        $data['brand_benefits']     = $brand_benefits;
+        $data['ugc_items']          = $ugc_items;
+        $data['about_metrics']      = $about_metrics;
+        $data['faqs']               = $faqs;
+        $data['construction_steps'] = $construction_steps;
+        $data['epoxy_pains']        = $epoxy_pains;
+
+        // 5b. Lấy 3 bài viết Tin tức & Kiến thức hiển thị trang chủ (chome = 1)
+        $this->db->where('chome', '1');
+        $this->db->where('nstatus', 1);
+        $this->db->where_not_in('nid_cat_news', [2, 3, 4, 5]);
+        $this->db->order_by('cindex', 'ASC');
+        $this->db->order_by('ddate01', 'DESC');
+        $this->db->order_by('nid', 'DESC');
+        $this->db->limit(3);
+        $home_news_q = $this->db->get(Fget_ap_table('tnews'));
+        $home_news = ($home_news_q && $home_news_q->num_rows() > 0) ? $home_news_q->result_array() : [];
+
+        if (empty($home_news)) {
+            // Dự phòng: Lấy 3 bài viết mới nhất thuộc nhóm Tin tức (cat = 1)
+            $this->db->where('nid_cat_news', 1);
+            $this->db->where('nstatus', 1);
+            $this->db->order_by('cindex', 'ASC');
+            $this->db->order_by('ddate01', 'DESC');
+            $this->db->order_by('nid', 'DESC');
+            $this->db->limit(3);
+            $fallback_news_q = $this->db->get(Fget_ap_table('tnews'));
+            if ($fallback_news_q && $fallback_news_q->num_rows() > 0) {
+                $home_news = $fallback_news_q->result_array();
+            }
+        }
+        $data['home_news']      = $home_news;
 
         // 6. Lấy danh sách banner slider từ base_tbanner_images
         $this->db->where('nstatus', 1);
         $this->db->order_by('cindex', 'ASC');
         $banner_query = $this->db->get(Fget_ap_table('tbanner_images'));
         $data['banners']        = ($banner_query && $banner_query->num_rows() > 0) ? $banner_query->result_array() : [];
+
+        apply_page_seo_meta($data, 'page', 'home');
 
         $this->load->view('home', $data);
     }

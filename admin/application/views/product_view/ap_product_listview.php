@@ -55,8 +55,9 @@
 										</span>
 									</div>	
 								  </th>
-								  <th style="width:400px;">Tên</th>
-								  <th style="width:200px;">Nhóm</th>
+								  <th style="width:360px;">Tên</th>
+								  <th style="width:180px;">Nhóm</th>
+								  <th style="width:140px;">Thương hiệu</th>
 								  <th style="width:100px;">Trạng thái</th>
 								  <th style="width:100px;">Trang chủ</th>
 								  <th style="width:100px;">Khuyến mãi</th>
@@ -75,6 +76,7 @@
 										<input name="txtf_cproducts" type="text" class="form-control" value="<?php echo $txtf_cproducts; ?>" id="txtf_cproducts"/>					
 									</td>
 									<td><div id="cnid_cat_products"><?php echo $gencbo_cat_product_list ?></div></td>
+									<td><div id="cnid_brand_products"><?php echo $gencbo_brand_product_list; ?></div></td>
 									<td><?php echo $gen_cbo_status ?></td>
 									<td><?php echo $gen_cbo_home; ?></td>
 									<td>&nbsp</td>
@@ -98,6 +100,7 @@
 									 </td>
 									 <td class="text-left"><a href="<?php echo base_url() . 'index.php/do_product/f_edit/' . $data['nid']; ?>"><?php echo Fview_text($data['cproducts']); ?></a></td>  
 									<td class="text-left"><?php echo get_cat_product_name($data['nid_cat_products']); ?></td>	
+									<td class="text-left"><?php echo (!empty($data['nid_brand_products']) && isset($brand_map[$data['nid_brand_products']])) ? htmlspecialchars($brand_map[$data['nid_brand_products']]) : '<span class="text-muted">—</span>'; ?></td>
 									<td>
 										<a href="javascript:void(0)" onclick="update_status('tproducts','<?php echo $data['nid']; ?>','nstatus')">
 											<i id="i-nstatus-<?php echo $data['nid']; ?>" class="i-status fa <?php if($data['nstatus']==1) echo "fa-check text-success"; else echo "fa-times text-danger"; ?>" aria-hidden="true"></i>

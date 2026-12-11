@@ -252,10 +252,7 @@ function f_active($nid,$status)
  */		
 function index()
 	{				
-		if(get_check_permission(38))
-			$this->do_process();
-		else 
-			redirect(base_url().'index.php/do_access_denied');
+		$this->do_process();
 	}    
 			
 /**
@@ -457,13 +454,11 @@ private function caculate_data()
 		
 		// neu chua co dieu kien sap xep thi mac dinh la sap xep theo ma phuong xa va co thu tu tang dan
 		
-		/*
 		if (trim($this->m_orderby_clause)=='')
 		{
-			$this->m_orderby_clause = 'ccat_products';
+			$this->m_orderby_clause = 'cindex';
 			$this->m_orderby_sort   = 'asc';			
 		}
-		*/
 		
 		$this->f_set_cookie('m_orderby_clause',$this->m_orderby_clause);
 		$this->f_set_cookie('m_orderby_sort',$this->m_orderby_sort);		 
@@ -634,6 +629,7 @@ private function do_business()
 			
 		// Xac dinh mang du lieu de hien thi tren view
 		$data['data_view']         				= $this->m_obj_data_view;
+		$data['fr_img']                         = Fstr_replace('admin/', '', base_url());
 		$data['menu'] = Fget_menu_html($this->m_nid_user_login);
 		
 		//Kiem tra neu la truong hop xuat excel thi chay ham goi export_excel va dung lai
@@ -751,10 +747,12 @@ private function delete()
 			if($this->check_valid_delete($nid))						
 			{
 				$obj_data = $this->brand_product_model->get_byid($nid);
-				if($obj_data['cimage'] != '')
+				if(!empty($obj_data['cimage']))
 				{
-					$path		= '.././upload/image_brand_product/';
-					unlink($path.$obj_data['cimage']);
+					$path = '.././upload/images_product/brand/';
+					if (file_exists($path . $obj_data['cimage'])) {
+						@unlink($path . $obj_data['cimage']);
+					}
 				}
 				
 				$this->brand_product_model->delete_byid($nid);	

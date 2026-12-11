@@ -118,6 +118,15 @@
 													 <?php endif; ?>
 												</div>
 											</div>
+
+										<div class="mt-4">
+											<?php $this->load->view('modules/mod_seo_box', array(
+												'seo_meta'          => isset($seo_meta) ? $seo_meta : array(),
+												'seo_schema_preset' => 'collection',
+												'seo_box_id'        => 'cat_' . (int)$nid,
+												'seo_box_note'      => 'Áp dụng cho trang danh mục sản phẩm <code>/san-pham/danh-muc/' . htmlspecialchars((string)$txt_ccode, ENT_QUOTES, 'UTF-8') . '</code>.',
+											)); ?>
+										</div>
 										
 										<div class="ln_solid"></div>
 										<div class="item form-group">

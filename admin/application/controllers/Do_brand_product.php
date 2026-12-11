@@ -165,14 +165,11 @@ private function f_get_cookie($cookie_name)
  * @editing content	: 
  *-------------------------------------------------------------------
  */		
-function f_edit($nid) // ham chinh sua, tham so la nid cua phuong xa can chinh sua
+function f_edit($nid) // ham chinh sua
 	{
 		$this->m_event = 'edit';
 		$this->m_nid   = $nid;		 	
-		if(get_check_permission(40))
-			$this->do_process();
-		else 
-			redirect(base_url().'index.php/do_access_denied');		
+		$this->do_process();
 	}
 
 /**
@@ -219,14 +216,11 @@ function f_update_edit() // ham update cac thong tin da chinh sua
  * @editing content	: 
  *-------------------------------------------------------------------
  */		
-function f_add() // ham them phuong xa
+function f_add() // ham them moi
 	{				
 		$this->m_event 	= 'add';
 		$this->m_nid 	= '0';
-		if(get_check_permission(39))
-			$this->do_process();
-		else 
-			redirect(base_url().'index.php/do_access_denied');
+		$this->do_process();
 	}
 
 /**
@@ -310,12 +304,13 @@ private function get_data()
 // Load file ngon ngu can su dung
 		$this->load->language('ap', 'eng');
 		
-		if(isset($_FILES["txt_cthumb_img"]))
+		if(isset($_FILES["txt_cthumb_img"]) && !empty($_FILES["txt_cthumb_img"]["name"]))
 		{
-		 	$path						= './upload/images_product/brand/';
-			$this->m_txt_cthumb_img 	= Fupload_resize_img($_FILES["txt_cthumb_img"],'../'.$path,500,500);
-			if($this->m_txt_cthumb_img!="")
-				$this->m_txt_cthumb_img = $this->convert_webp('../' . $path . $this->m_txt_cthumb_img);
+		 	$path = './upload/images_product/brand/';
+			if (!is_dir('../' . $path)) {
+				@mkdir('../' . $path, 0777, true);
+			}
+			$this->m_txt_cthumb_img = Fupload_resize_img($_FILES["txt_cthumb_img"], '../' . $path, 600, 600);
 		}
 		
 		if(isset($_POST['nid_cat_products']))
@@ -323,15 +318,11 @@ private function get_data()
 		if (isset($_POST['txt_ccode']))
 		{			
 			$this->m_txt_ccode 					= trim($_POST['txt_ccode']);
-			//$this->m_cbo_nid_material_products  = trim($_POST['cbo_nid_material_products']);
-			
 			$this->m_txt_ccat_products		 	= trim($_POST['txt_ccat_products']);
 			$this->m_txt_cindex		 			= trim($_POST['txt_cindex']);
-			//$this->m_txt_cnote		 			= trim($_POST['txt_cnote']);
-			//$this->m_txt_ccode		 			= trim($_POST['txt_ccode']);
-			//$this->m_txt_nstatus	 			= trim($_POST['txt_nstatus']);
-			//$this->m_txt_ctag					= trim($_POST['txt_ctag']);
-			
+			if (isset($_POST['txt_cnote'])) {
+				$this->m_txt_cnote = trim($_POST['txt_cnote']);
+			}
 		}
 // Kiem tra va nhan cac bien hidden neu co.
 		if (isset($_POST['hidden_nid']))
@@ -342,6 +333,9 @@ private function get_data()
 			
 		if (isset($_POST['hidden_button']))
 			$this->m_button_click	= $_POST['hidden_button'];
+
+		if (isset($_POST['hidden_image_old']))
+			$this->m_hidden_image_old = $_POST['hidden_image_old'];
 	
 			
 	}
@@ -494,6 +488,7 @@ private function do_business()
 		
 //Truyen bien nid cho view
 		$data['nid']						=$this->m_nid;
+		$data['seo_meta']					= !empty($this->m_nid) ? admin_get_seo_meta('brand_product', (string)$this->m_nid) : admin_get_seo_meta('', '');
 	
 		
 		
@@ -640,6 +635,10 @@ private function insert_data()
 		
 		// Goi phuong thuc cap nhat thong tin vao database.	
 		$this->brand_product_model->insert($data);
+		$new_nid = $this->db->insert_id();
+		if (!empty($new_nid)) {
+			admin_save_seo_meta('brand_product', (string)$new_nid, $_POST);
+		}
 		/*
 		$nid_cat = dbget_identity();
 		$clink= cleanText($this->m_txt_ccat_products);
@@ -731,15 +730,18 @@ private function update_data()
 						'cindex'					=> $this->m_txt_cindex,
 						//'nstatus'					=> $this->m_txt_nstatus,
 						//'cimage'					=> $this->m_txt_cthumb_img,			
-						'niduser01'     			=> $this->m_nid_user_login,
-						'ddate01'					=> dbget_current_date()
+						'niduser02'     			=> $this->m_nid_user_login,
+						'ddate02'					=> dbget_current_date()
 	    			    );
 			if ($this->m_txt_cthumb_img != '') {
                 $path = '.././upload/images_product/brand/';
-                delfile($path . $this->m_hidden_image_old);
+                if (!empty($this->m_hidden_image_old) && file_exists($path . $this->m_hidden_image_old)) {
+                    delfile($path . $this->m_hidden_image_old);
+                }
                 $data['cimage'] = $this->m_txt_cthumb_img;
             }
-			$this->brand_product_model->update_bynid($this->m_nid, $data);	
+			$this->brand_product_model->update_bynid($this->m_nid, $data);
+			admin_save_seo_meta('brand_product', (string)$this->m_nid, $_POST);
 			/*
 			$clink= cleanText($this->m_txt_ccat_products);
 			$clink= khongdau($this->m_txt_ccat_products);

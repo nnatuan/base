@@ -43,5 +43,7 @@
 $route['default_controller'] = "do_init";
 $route['scaffolding_trigger'] = "";
 $route['cai-dat'] = "do_setting/f_edit";
+$route['do_banner_images'] = "do_banner_edit";
+$route['do_banner_images/(:any)'] = "do_banner_edit/$1";
 /* End of file routes.php */
 /* Location: ./system/application/config/routes.php */

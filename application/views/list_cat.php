@@ -85,9 +85,14 @@
                         $prod_id    = !empty($item['nid']) ? (int)$item['nid'] : 0;
                         $prod_price = $price_sale > 0 ? $price_sale : ($price_old > 0 ? $price_old : 0);
 
-                        $desc = !empty($item['cdescription']) ? strip_tags($item['cdescription']) : '';
+                        // Xử lý làm sạch mô tả sản phẩm: Loại bỏ triệt để thẻ HTML (h2, p, script...) và cắt ngắn chuẩn 120 ký tự
+                        $desc = !empty($item['cdescription']) ? trim(strip_tags(html_entity_decode((string)$item['cdescription'], ENT_QUOTES, 'UTF-8'))) : '';
                         if (empty($desc) && !empty($item['cshort_content'])) {
-                            $desc = strip_tags($item['cshort_content']);
+                            $desc = trim(strip_tags(html_entity_decode((string)$item['cshort_content'], ENT_QUOTES, 'UTF-8')));
+                        }
+                        $desc = preg_replace('/\s+/', ' ', $desc);
+                        if (mb_strlen($desc, 'UTF-8') > 120) {
+                            $desc = mb_substr($desc, 0, 117, 'UTF-8') . '...';
                         }
                         if (empty($desc)) {
                             $desc = 'Keo chà ron Epoxy cao cấp chống thấm, kháng nấm mốc và bảo vệ đường ron bền đẹp.';

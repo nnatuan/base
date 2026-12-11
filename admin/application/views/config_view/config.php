@@ -30,7 +30,17 @@
 										<div class="item form-group">
 											<label class="col-form-label col-md-2 col-sm-2 label-align">Giá trị <span class="required">*</span></label>
 											<div class="col-md-8 col-sm-8 ">
-												<input type="text" name="txt_cvalue" value="<?php echo $txt_cvalue; ?>" required="required" class="form-control ">
+												<?php 
+												$is_multiline = (
+													strlen($txt_cvalue) > 80 
+													|| strpos($txt_cvalue, "\n") !== false 
+													|| (isset($nid) && in_array($nid, [2, 4]))
+												);
+												if ($is_multiline): ?>
+													<textarea name="txt_cvalue" rows="10" required="required" class="form-control" style="font-family: inherit;"><?php echo htmlspecialchars($txt_cvalue); ?></textarea>
+												<?php else: ?>
+													<input type="text" name="txt_cvalue" value="<?php echo htmlspecialchars($txt_cvalue); ?>" required="required" class="form-control ">
+												<?php endif; ?>
 											</div>
 										</div>
 										<div class="item form-group">

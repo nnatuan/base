@@ -690,6 +690,7 @@ private function caculate_data()
 		$this->cfreeship 						= $this->f_get_cookie('cfreeship');
 		$this->m_cbof_nid_material_products			= $this->f_get_cookie('m_cbof_nid_material_products');
 		$this->m_cbof_nid_cat_products				= $this->f_get_cookie('m_cbof_nid_cat_products');
+		$this->nid_brand							= $this->f_get_cookie('nid_brand');
 		$this->m_chkf_ctag							= $this->f_get_cookie('m_chkf_ctag');	
 		
 		// Xac dinh menh de where cua cau lenh sql		
@@ -741,7 +742,8 @@ private function caculate_data()
 		$this->m_obj_material_product_view 	= Obj_get_material_product_list($this->m_nid_user_login);
 		$this->m_obj_cat_product_view 		= Obj_get_cat_product_list();
 		
-		$this->m_obj_brand					= Obj_get_brand_product_list($this->m_cbof_nid_cat_products);
+		$brand_q = $this->db->order_by('cindex', 'ASC')->order_by('nid', 'ASC')->get(Fget_ap_table('tbrand_products'));
+		$this->m_obj_brand = ($brand_q && $brand_q->num_rows() > 0) ? $brand_q->result_array() : array();
 		if (trim($this->m_orderby_sort) == 'asc' || trim($this->m_orderby_sort) == '')
 			$this->m_orderby_sort   = 'desc';			
 		else
@@ -851,7 +853,14 @@ private function do_business()
 		$data['gencbo_material_product_list']	= Fgen_html_combobox('', 'cbof_nid_material_products', $this->m_cbof_nid_material_products, '', $this->m_obj_material_product_view, 'nid', 'cmaterial_products','','');
 		$data['gencbo_cat_product_list']		= Fgen_html_combobox('', 'cbof_nid_cat_products', $this->m_cbof_nid_cat_products, '', $this->m_obj_cat_product_view, 'nid', 'ccat_products','submit','');
 		
-		$data['gencbo_brand_product_list']		= Fgen_html_combobox('', 'cbof_nid_brand_products', $this->nid_brand, '', $this->m_obj_brand, 'nid', 'cbrand_products','','');
+		$data['gencbo_brand_product_list']		= Fgen_html_combobox('', 'cbof_nid_brand_products', $this->nid_brand, '', $this->m_obj_brand, 'nid', 'cbrand_products', 'submit', '');
+		$brand_map = array();
+		if (!empty($this->m_obj_brand)) {
+			foreach ($this->m_obj_brand as $br) {
+				$brand_map[$br['nid']] = $br['cbrand_products'];
+			}
+		}
+		$data['brand_map'] = $brand_map;
 
 		// Xac dinh mang du lieu de hien thi tren view
 		$data['data_view']         				= $this->m_obj_data_view;
@@ -943,6 +952,8 @@ private function get_where_string()
 		// 	$str_result = $str_result . ' AND nid_material_products = "' . trim($this->m_cbof_nid_material_products) . '" ';
 		if ($this->m_cbof_nid_cat_products != '')
 			$str_result = $str_result . ' AND nid_cat_products = "' . trim($this->m_cbof_nid_cat_products) . '" ';
+		if ($this->nid_brand != '')
+			$str_result = $str_result . ' AND nid_brand_products = "' . (int)trim($this->nid_brand) . '" ';
 		
 		//if ($this->m_chkf_ctag == 1)
 		//	$str_result = $str_result . ' AND ctag = "" ';	

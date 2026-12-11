@@ -937,3 +937,54 @@ function fix_content_images($html)
 	return $html;
 }
 
+/**
+ * Tu dong nhung video YouTube (ngang 16:9 / Shorts 9:16) va TikTok (9:16) trong noi dung Rich Text
+ * Ho tro ca link thuan trong <p>...</p>, the <a href="...">link</a>, va iframe dan san tu CKEditor.
+ */
+function render_rich_content_media($html)
+{
+	if (empty($html)) {
+		return $html;
+	}
+
+	$html = fix_content_images($html);
+
+	// 1. Loai bo script widget rac tu trinh soan thao cu (n1ed) neu co
+	$html = preg_replace('/<script[^>]*cdn\.n1ed\.com[^>]*><\/script>/i', '', $html);
+
+	// 2. Chuyen link YouTube nam rieng trong <p>...</p> (dang text hoac <a>) thanh iframe responsive
+	$html = preg_replace_callback(
+		'/<p[^>]*>\s*(?:<a[^>]+href=["\']([^"\']+)["\'][^>]*>[^<]*<\/a>|(https?:\/\/[^\s<]+))\s*<\/p>/i',
+		function ($m) {
+			$url = trim(!empty($m[1]) ? $m[1] : $m[2]);
+			if ($url === '') {
+				return $m[0];
+			}
+
+			// YouTube Shorts (9:16)
+			if (preg_match('/(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,20})/i', $url, $ym)) {
+				$vid = htmlspecialchars($ym[1], ENT_QUOTES, 'UTF-8');
+				return '<div class="basc-rt-video-wrap is-vertical"><iframe src="https://www.youtube.com/embed/' . $vid . '" title="YouTube Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+			}
+
+			// YouTube thuong (watch?v=, youtu.be/, embed/)
+			if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,20})/i', $url, $ym)) {
+				$vid = htmlspecialchars($ym[1], ENT_QUOTES, 'UTF-8');
+				return '<div class="basc-rt-video-wrap is-landscape"><iframe src="https://www.youtube.com/embed/' . $vid . '" title="YouTube Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+			}
+
+			// TikTok video (9:16)
+			if (preg_match('/tiktok\.com\/.*?(?:video|photo)\/(\d+)/i', $url, $tm)) {
+				$tid = htmlspecialchars($tm[1], ENT_QUOTES, 'UTF-8');
+				$safe_url = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+				return '<div class="basc-rt-video-wrap is-vertical is-tiktok"><iframe src="https://www.tiktok.com/embed/v2/' . $tid . '" title="TikTok Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" loading="lazy"></iframe><a href="' . $safe_url . '" target="_blank" rel="noopener" class="basc-rt-tiktok-origin"><i class="fa-brands fa-tiktok"></i> Xem video gốc trên TikTok</a></div>';
+			}
+
+			return $m[0];
+		},
+		$html
+	);
+
+	return $html;
+}
+

@@ -189,6 +189,8 @@
 		height: '400px',
 		filebrowserImageBrowseUrl: roxyFileman + '?type=image',
 		removeDialogTabs: 'link:upload;image:upload',
+		allowedContent: true,
+		extraAllowedContent: 'iframe[*];blockquote[*]',
 		Flmngr: flmngrConfig
 	};
 	$(function(){

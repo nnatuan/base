@@ -317,8 +317,8 @@ function Fupload_resize_img($file,$path,$modwidth,$modheight)
 	$allowed_exts = array('gif', 'jpeg', 'jpg', 'png', 'webp', 'pjpeg', 'svg');
 	$allowed_mimes = array('image/gif', 'image/jpeg', 'image/pjpeg', 'image/png', 'image/x-png', 'image/webp', 'image/svg+xml', 'image/svg');
 
-	// Cho phep neu phu hop phan mo rong hoac MIME type
-	if ((in_array($ext, $allowed_exts) || in_array($file_type, $allowed_mimes)) && ($file["size"] < 5000000)) {
+	// Cho phep neu phu hop phan mo rong hoac MIME type (toi da 10MB)
+	if ((in_array($ext, $allowed_exts) || in_array($file_type, $allowed_mimes)) && ($file["size"] < 10000000)) {
 		if (!file_exists($path)) {
 			@mkdir($path, 0777, true);
 		}
@@ -359,6 +359,8 @@ function Fupload_resize_img($file,$path,$modwidth,$modheight)
 					$image = @imagecreatefrompng($file_tmp);
 				} elseif ($ext == 'webp' || $file_type == 'image/webp') {
 					if (function_exists('imagecreatefromwebp')) {
+						imagealphablending($tn, false);
+						imagesavealpha($tn, true);
 						$image = @imagecreatefromwebp($file_tmp);
 					}
 				} else {
@@ -491,10 +493,19 @@ function resize_img($file,$file_name,$path1,$path,$modwidth,$modheight)
 		{
 			$image = imagecreatefromgif($file_tmp);
 		}
+		elseif ($file["type"] == "image/webp" && function_exists('imagecreatefromwebp'))
+		{
+			$image = @imagecreatefromwebp($file_tmp);
+		}
 
-		imagecopyresampled($tn, $image, 0, 0, 0, 0, $modwidth, $modheight, $width, $height) ; 
-
-		imagejpeg($tn, $save, 100) ; 
+		if ($image) {
+			imagecopyresampled($tn, $image, 0, 0, 0, 0, $modwidth, $modheight, $width, $height) ;
+			if ($file["type"] == "image/webp" && function_exists('imagewebp')) {
+				imagewebp($tn, $save, 90);
+			} else {
+				imagejpeg($tn, $save, 100) ;
+			}
+		}
 	}
 	
 	return 'resize_'.$file_name;

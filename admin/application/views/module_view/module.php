@@ -46,6 +46,12 @@
 													<option value="sec_faqs">Section Câu hỏi thường gặp</option>
 													<option value="faq">Câu hỏi FAQ chi tiết</option>
 													<option value="sec_final_cta">Section Đặt lịch & CTA chân trang</option>
+													<option value="construction_step">Phương án thi công (5 giai đoạn trang chủ &amp; dịch vụ)</option>
+													<option value="cost_factor">Chi phí thi công (6 yếu tố ảnh hưởng giá trang dịch vụ)</option>
+													<option value="epoxy_pain">Vấn đề ron xi măng (Section Vì sao chọn Epoxy)</option>
+													<option value="product_trust">Trang chi tiết SP - Box Cam kết & Chính sách BASE</option>
+													<option value="product_area">Khu vực sử dụng sản phẩm (URL /san-pham/khu-vuc/{ctag})</option>
+													<option value="news_category">Chuyên mục Tin tức (Filter trên trang /tin-tuc)</option>
 												</datalist>
 											</div>
 										</div>
@@ -112,6 +118,28 @@
 												 <?php endif; ?>
 											</div>
 										</div>
+
+										<div id="area-seo-box-wrap" class="mt-4" style="<?php echo (trim((string)$txt_ccode) === 'product_area') ? '' : 'display:none;'; ?>">
+											<?php $this->load->view('modules/mod_seo_box', array(
+												'seo_meta'          => isset($seo_meta) ? $seo_meta : array(),
+												'seo_schema_preset' => 'collection',
+												'seo_box_id'        => 'area_' . (int)$nid,
+												'seo_box_note'      => 'Áp dụng cho trang lọc sản phẩm theo khu vực sử dụng <code>/san-pham/khu-vuc/' . htmlspecialchars((string)$txt_ctag, ENT_QUOTES, 'UTF-8') . '</code>.',
+											)); ?>
+										</div>
+										<script>
+										(function(){
+											var codeInp = document.getElementById('txt_ccode');
+											var seoBox = document.getElementById('area-seo-box-wrap');
+											if (codeInp && seoBox) {
+												var toggleSeo = function() {
+													seoBox.style.display = (codeInp.value.trim() === 'product_area') ? '' : 'none';
+												};
+												codeInp.addEventListener('input', toggleSeo);
+												codeInp.addEventListener('change', toggleSeo);
+											}
+										})();
+										</script>
 										
 										<div class="ln_solid"></div>
 										<div class="item form-group">
