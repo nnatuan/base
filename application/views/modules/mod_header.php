@@ -70,11 +70,11 @@ $is_home_page = ($current_menu === 'home');
         </nav>
 
         <div class="basc-nav-actions">
-            <a href="<?php echo $is_home_page ? '#final-cta' : base_url() . '#final-cta'; ?>" class="btn-basc-schedule" title="Đặt lịch khảo sát">
+            <a href="<?php echo $is_home_page ? '#final-cta' : base_url() . '#final-cta'; ?>" class="btn-basc-schedule" title="Đặt lịch khảo sát" data-track="cta_schedule_nav">
                 <i class="fa-solid fa-calendar-check"></i>
                 <span>Đặt Lịch Khảo Sát</span>
             </a>
-            <button type="button" class="basc-icon-btn" id="basc-cart-btn" title="Giỏ hàng" aria-label="Giỏ hàng">
+            <button type="button" class="basc-icon-btn" id="basc-cart-btn" title="Giỏ hàng" aria-label="Giỏ hàng" data-track="cta_open_cart">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="basc-cart-badge" id="basc-cart-count">0</span>
             </button>
@@ -101,7 +101,7 @@ $is_home_page = ($current_menu === 'home');
             <a href="<?php echo base_url('dich-vu'); ?>" class="basc-mobile-nav-link <?php echo ($current_menu === 'services') ? 'active' : ''; ?>">Dịch vụ thi công</a>
             <a href="<?php echo base_url('tin-tuc'); ?>" class="basc-mobile-nav-link <?php echo ($current_menu === 'news') ? 'active' : ''; ?>">Tin tức</a>
             <a href="<?php echo base_url('lien-he'); ?>" class="basc-mobile-nav-link <?php echo ($current_menu === 'contact') ? 'active' : ''; ?>">Liên hệ</a>
-            <a href="<?php echo $is_home_page ? '#final-cta' : base_url() . '#final-cta'; ?>" class="basc-mobile-nav-link basc-mobile-schedule-link">
+            <a href="<?php echo $is_home_page ? '#final-cta' : base_url() . '#final-cta'; ?>" class="basc-mobile-nav-link basc-mobile-schedule-link" data-track="cta_schedule_nav">
                 <i class="fa-solid fa-calendar-check"></i> Đặt lịch khảo sát
             </a>
         </div>

@@ -193,7 +193,7 @@ $resolve_rel_img = function($rel) {
                         <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="basc-art-side-btn-green">
                             <i class="fa-solid fa-phone"></i> Gọi <?php echo htmlspecialchars($cfg_hotline); ?>
                         </a>
-                        <a href="<?php echo base_url('lien-he'); ?>" class="basc-art-side-btn-outline">
+                        <a href="<?php echo base_url('lien-he'); ?>" class="basc-art-side-btn-outline" data-track="cta_article_quote">
                             Gửi yêu cầu báo giá
                         </a>
                     </div>
@@ -254,7 +254,7 @@ $resolve_rel_img = function($rel) {
                 <p><?php echo htmlspecialchars($cfg('news_list_cta_desc', 'Gọi hotline hoặc để lại thông tin, BASE sẽ liên hệ lại sớm.')); ?></p>
             </div>
             <div class="basc-blog-cta-actions">
-                <a href="<?php echo base_url('lien-he'); ?>" class="basc-blog-cta-btn-green">Liên hệ BASE</a>
+                <a href="<?php echo base_url('lien-he'); ?>" class="basc-blog-cta-btn-green" data-track="cta_blog_contact">Liên hệ BASE</a>
                 <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="basc-blog-cta-btn-outline">Gọi <?php echo htmlspecialchars($cfg_hotline); ?></a>
             </div>
         </div>

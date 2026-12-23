@@ -270,7 +270,7 @@ $resolve_news_img = function($item) {
                     <p><?php echo htmlspecialchars($cfg('news_list_cta_desc', 'Gọi hotline hoặc để lại thông tin, BASE sẽ liên hệ lại sớm.')); ?></p>
                 </div>
                 <div class="basc-blog-cta-actions">
-                    <a href="<?php echo base_url('lien-he'); ?>" class="basc-blog-cta-btn-green">Liên hệ BASE</a>
+                    <a href="<?php echo base_url('lien-he'); ?>" class="basc-blog-cta-btn-green" data-track="cta_blog_contact">Liên hệ BASE</a>
                     <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="basc-blog-cta-btn-outline">Gọi <?php echo htmlspecialchars($cfg_hotline); ?></a>
                 </div>
             </div>

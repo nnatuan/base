@@ -2,7 +2,7 @@
 
 ## Quy tắc bắt buộc
 1. **Tuyệt đối không dùng terminal / command line và không chạy bất kỳ workflow script nào:** 
-   - Không chạy bất kỳ lệnh hệ thống nào (`cmd`, `powershell`, `bash`, `git`, `php`, `npm`) thông qua công cụ terminal (`run_command`).
+   - Tuyệt đối không gọi bất kỳ công cụ chạy lệnh hệ thống nào (run_command, bash, shell, terminal) để chạy cmd, powershell, git, php, npm hay script python/node.
    - Tuyệt đối không gọi công cụ chạy script (`python`, `node`, `shutil`, `ctypes`...) dưới mọi hình thức: kể cả để đọc file, kiểm tra ký tự, convert hình ảnh hay **di chuyển, copy, đổi tên, xóa file/thư mục**.
    - Nếu cần thực hiện các tác vụ thao tác file hàng loạt (như convert ảnh sang WebP, cắt/chuyển thư mục ảnh, dọn dẹp dữ liệu...): Chỉ viết mã nguồn thành file `.php` tạm trong workspace để người dùng tự chạy qua trình duyệt web (`localhost`). Mọi thao tác đọc/sửa code chỉ dùng công cụ workspace (`grep_search`, `view_file`, `replace_file_content`, `write_to_file`).
 2. **Đọc và thao tác file:** Sử dụng các công cụ workspace (`view_file`, `list_dir`, `grep_search`, `replace_file_content`, `write_to_file`,...) để xem, tìm kiếm và chỉnh sửa file.

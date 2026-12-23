@@ -179,4 +179,31 @@
 	  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-      <link rel="stylesheet" href="<?php echo base_url(); ?>css/style.css?v=<?php echo time(); ?>">
+      <link rel="stylesheet" href="<?php echo base_url(); ?>css/style.css?v=1.0.5">
+	  <link rel="stylesheet" href="<?php echo base_url(); ?>css/responsive_style.css?v=1.0.5">	
+		
+      <?php
+      // Tracking: Google Tag Manager & Google Analytics 4 (ID cấu hình trong CMS > Cấu Hình: gtm_container_id, ga4_measurement_id)
+      $gtm_container_id  = function_exists('get_tracking_gtm_id') ? get_tracking_gtm_id() : '';
+      $ga4_measurement_id = function_exists('get_tracking_ga4_id') ? get_tracking_ga4_id() : '';
+      ?>
+      <?php if ($gtm_container_id !== ''): ?>
+      <!-- Google Tag Manager -->
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','<?php echo $gtm_container_id; ?>');</script>
+      <!-- End Google Tag Manager -->
+      <?php endif; ?>
+      <?php if ($ga4_measurement_id !== ''): ?>
+      <!-- Google tag (gtag.js) - GA4 -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo $ga4_measurement_id; ?>"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '<?php echo $ga4_measurement_id; ?>');
+      </script>
+      <!-- End Google tag (gtag.js) -->
+      <?php endif; ?>

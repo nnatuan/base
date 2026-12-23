@@ -4860,3 +4860,19 @@ function render_menu_tree(array $tree, $ul_class = 'elementor-nav-menu') {
 
     return $html;
 }
+
+// Tracking: Google Tag Manager & GA4 (cấu hình trong CMS > Cấu Hình: ccode 'gtm_container_id', 'ga4_measurement_id')
+if (!function_exists('get_tracking_gtm_id')) {
+function get_tracking_gtm_id()
+	{
+		$id = function_exists('get_value_by_code') ? trim((string) get_value_by_code('gtm_container_id', '')) : '';
+		return preg_replace('/[^A-Za-z0-9\-]/', '', $id);
+	}
+}
+if (!function_exists('get_tracking_ga4_id')) {
+function get_tracking_ga4_id()
+	{
+		$id = function_exists('get_value_by_code') ? trim((string) get_value_by_code('ga4_measurement_id', '')) : '';
+		return preg_replace('/[^A-Za-z0-9\-]/', '', $id);
+	}
+}

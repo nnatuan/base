@@ -17,6 +17,10 @@ class Do_banner_edit extends CI_Controller
     var $m_txt_cnote          = '';
     var $m_txt_cthumb_img     = '';
     var $m_hidden_image_old   = '';
+    var $m_txt_btn1_text      = '';
+    var $m_txt_btn1_link      = '';
+    var $m_txt_btn2_text      = '';
+    var $m_txt_btn2_link      = '';
 
     function __construct()
     {
@@ -111,6 +115,57 @@ class Do_banner_edit extends CI_Controller
         if (isset($_POST['hidden_image_old'])) {
             $this->m_hidden_image_old = trim((string)$_POST['hidden_image_old']);
         }
+        if (isset($_POST['txt_btn1_text'])) {
+            $this->m_txt_btn1_text = trim((string)$_POST['txt_btn1_text']);
+        }
+        if (isset($_POST['txt_btn1_link'])) {
+            $this->m_txt_btn1_link = trim((string)$_POST['txt_btn1_link']);
+        }
+        if (isset($_POST['txt_btn2_text'])) {
+            $this->m_txt_btn2_text = trim((string)$_POST['txt_btn2_text']);
+        }
+        if (isset($_POST['txt_btn2_link'])) {
+            $this->m_txt_btn2_link = trim((string)$_POST['txt_btn2_link']);
+        }
+    }
+
+    private function parse_cta_from_ctag($ctag)
+    {
+        $res = array(
+            'btn1_text' => '',
+            'btn1_link' => '',
+            'btn2_text' => '',
+            'btn2_link' => '',
+        );
+        $raw = trim((string)$ctag);
+        if ($raw === '') {
+            return $res;
+        }
+        $decoded = @json_decode($raw, true);
+        if (is_array($decoded)) {
+            $res['btn1_text'] = isset($decoded['btn1_text']) ? trim((string)$decoded['btn1_text']) : '';
+            $res['btn1_link'] = isset($decoded['btn1_link']) ? trim((string)$decoded['btn1_link']) : '';
+            $res['btn2_text'] = isset($decoded['btn2_text']) ? trim((string)$decoded['btn2_text']) : '';
+            $res['btn2_link'] = isset($decoded['btn2_link']) ? trim((string)$decoded['btn2_link']) : '';
+        } else {
+            // Tương thích dữ liệu cũ: ctag lưu trực tiếp slug hoặc URL nút 1
+            $res['btn1_link'] = $raw;
+            $res['btn1_text'] = (strpos($raw, 'dich-vu') !== false) ? 'Xem Dịch Vụ' : 'Mua Keo Ngay';
+            $res['btn2_text'] = 'Đặt Lịch Khảo Sát';
+            $res['btn2_link'] = '#bao-gia';
+        }
+        return $res;
+    }
+
+    private function build_ctag_json()
+    {
+        $payload = array(
+            'btn1_text' => $this->m_txt_btn1_text,
+            'btn1_link' => $this->m_txt_btn1_link,
+            'btn2_text' => $this->m_txt_btn2_text,
+            'btn2_link' => $this->m_txt_btn2_link,
+        );
+        return json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     private function caculate_data()
@@ -128,6 +183,11 @@ class Do_banner_edit extends CI_Controller
                     $this->m_txt_cnote          = isset($row['cnote']) ? $row['cnote'] : '';
                     $this->m_txt_cthumb_img     = isset($row['cimage']) ? $row['cimage'] : '';
                     $this->m_hidden_image_old   = $this->m_txt_cthumb_img;
+                    $cta = $this->parse_cta_from_ctag(isset($row['ctag']) ? $row['ctag'] : '');
+                    $this->m_txt_btn1_text      = $cta['btn1_text'];
+                    $this->m_txt_btn1_link      = $cta['btn1_link'];
+                    $this->m_txt_btn2_text      = $cta['btn2_text'];
+                    $this->m_txt_btn2_link      = $cta['btn2_link'];
                 }
                 $this->m_link_page = base_url() . 'index.php/do_banner_images/f_update_edit';
                 $this->m_event     = 'update_edit';
@@ -177,6 +237,10 @@ class Do_banner_edit extends CI_Controller
         $data['txt_cindex']         = $this->m_txt_cindex;
         $data['txt_cnote']          = $this->m_txt_cnote;
         $data['txt_cthumb_img']     = ($this->m_txt_cthumb_img !== '') ? $this->m_txt_cthumb_img : $this->m_hidden_image_old;
+        $data['txt_btn1_text']      = $this->m_txt_btn1_text;
+        $data['txt_btn1_link']      = $this->m_txt_btn1_link;
+        $data['txt_btn2_text']      = $this->m_txt_btn2_text;
+        $data['txt_btn2_link']      = $this->m_txt_btn2_link;
         $data['m_message']          = $this->m_error_msg;
         $data['menu_active']        = 'banner_images';
 
@@ -202,6 +266,7 @@ class Do_banner_edit extends CI_Controller
             'ccode'          => $this->m_txt_ccode,
             'cindex'         => ($this->m_txt_cindex !== '') ? $this->m_txt_cindex : '1',
             'cnote'          => $this->m_txt_cnote,
+            'ctag'           => $this->build_ctag_json(),
             'cimage'         => $this->m_txt_cthumb_img,
             'nstatus'        => 1,
             'niduser01'      => $this->m_nid_user_login,
@@ -223,6 +288,7 @@ class Do_banner_edit extends CI_Controller
             'ccode'          => $this->m_txt_ccode,
             'cindex'         => ($this->m_txt_cindex !== '') ? $this->m_txt_cindex : '1',
             'cnote'          => $this->m_txt_cnote,
+            'ctag'           => $this->build_ctag_json(),
             'niduser02'      => $this->m_nid_user_login,
             'ddate02'        => dbget_current_date(),
         );

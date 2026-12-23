@@ -30,7 +30,30 @@
 										<div class="item form-group">
 											<label class="col-form-label col-md-2 col-sm-2 label-align">Link </label>
 											<div class="col-md-8 col-sm-8 ">
-												<input type="text" name="txt_ccode" value="<?php echo $txt_ccode; ?>" placeholder="" class="form-control ">
+												<input type="text" name="txt_ccode" value="<?php echo $txt_ccode; ?>" placeholder="Badge / Nhãn nhỏ trên banner" class="form-control ">
+											</div>
+										</div>
+										<div class="item form-group">
+											<label class="col-form-label col-md-2 col-sm-2 label-align">Nút CTA 1 (Chính)</label>
+											<div class="col-md-4 col-sm-4 ">
+												<input type="text" name="txt_btn1_text" value="<?php echo htmlspecialchars(isset($txt_btn1_text) ? $txt_btn1_text : '', ENT_QUOTES, 'UTF-8'); ?>" placeholder="Chữ nút 1 (VD: Mua Keo Ngay)" class="form-control">
+											</div>
+											<div class="col-md-4 col-sm-4 ">
+												<input type="text" name="txt_btn1_link" value="<?php echo htmlspecialchars(isset($txt_btn1_link) ? $txt_btn1_link : '', ENT_QUOTES, 'UTF-8'); ?>" placeholder="URL nút 1 (VD: /san-pham, /dich-vu, https://...)" class="form-control">
+											</div>
+										</div>
+										<div class="item form-group">
+											<label class="col-form-label col-md-2 col-sm-2 label-align">Nút CTA 2 (Phụ)</label>
+											<div class="col-md-4 col-sm-4 ">
+												<input type="text" name="txt_btn2_text" value="<?php echo htmlspecialchars(isset($txt_btn2_text) ? $txt_btn2_text : '', ENT_QUOTES, 'UTF-8'); ?>" placeholder="Chữ nút 2 (VD: Đặt Lịch Khảo Sát)" class="form-control">
+											</div>
+											<div class="col-md-4 col-sm-4 ">
+												<input type="text" name="txt_btn2_link" value="<?php echo htmlspecialchars(isset($txt_btn2_link) ? $txt_btn2_link : '', ENT_QUOTES, 'UTF-8'); ?>" placeholder="URL nút 2 (VD: #bao-gia, /lien-he, tel:0909688810)" class="form-control">
+											</div>
+										</div>
+										<div class="item form-group">
+											<div class="col-md-8 col-sm-8 offset-md-2">
+												<small class="text-muted">Mẹo: Có thể nhập đường dẫn ngắn như <code>/san-pham</code>, <code>/dich-vu</code>, <code>/lien-he</code>, <code>#bao-gia</code> hoặc link đầy đủ <code>https://...</code>. Để trống cả Chữ và URL nếu muốn ẩn nút.</small>
 											</div>
 										</div>
 										<div class="item form-group">

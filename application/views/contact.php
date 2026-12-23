@@ -257,6 +257,13 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(function(r) { return r.json(); })
             .then(function(data) {
                 if (data && data.status === 'success') {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: 'generate_lead',
+                        form_name: 'contact_quote',
+                        lead_status: 'success',
+                        page_path: window.location.pathname
+                    });
                     contactForm.reset();
                     syncNeedHint();
                     if (okBox) okBox.style.display = 'flex';

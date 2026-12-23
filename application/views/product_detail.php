@@ -897,6 +897,26 @@ document.addEventListener('keydown', function(e) {
 });
 </script>
 
+<script>
+// Tracking GA4: sự kiện xem sản phẩm chi tiết (view_item)
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'view_item',
+    ecommerce: {
+        currency: 'VND',
+        value: <?php echo (float) $prod_price; ?>,
+        items: [{
+            item_id: '<?php echo (int) $obj_detail['nid']; ?>',
+            item_name: <?php echo json_encode($prod_name, JSON_UNESCAPED_UNICODE); ?>,
+            price: <?php echo (float) $prod_price; ?>,
+            quantity: 1,
+            item_brand: <?php echo json_encode($brand_name, JSON_UNESCAPED_UNICODE); ?>,
+            item_category: <?php echo json_encode($cat_name, JSON_UNESCAPED_UNICODE); ?>
+        }]
+    }
+});
+</script>
+
 <?php
 $this->load->view('modules/mod_footer');
 $this->load->view('footer');

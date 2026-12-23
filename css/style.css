@@ -15410,21 +15410,56 @@ html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-img-scrim
     display: none !important;
 }
 
-/* 2 nút CTA nằm ở vùng trống đáy-trái của ảnh */
-html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+/* 2 nút CTA căn đúng trục .basc-container toàn site (1220px), co giãn mượt khi zoom */
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap.basc-container {
     position: absolute !important;
     left: 0 !important;
     right: 0 !important;
     top: auto !important;
-    bottom: 2.5% !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 1220px !important;
+    margin: 0 auto !important;
     height: auto !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    padding: 0 20px clamp(14px, 2.4vw, 44px) 20px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    text-align: left !important;
     z-index: 3;
 }
 
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-title,
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-desc {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-cta-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: clamp(8px, 0.9vw, 14px) !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-cta-row .btn-basc {
+    padding: clamp(7px, 0.72vw, 12px) clamp(14px, 1.35vw, 22px) !important;
+    font-size: clamp(0.76rem, 0.92vw, 0.94rem) !important;
+    line-height: 1.25 !important;
+    white-space: nowrap;
+}
+
 html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-dots {
-    bottom: 8px !important;
+    bottom: clamp(6px, 0.7vw, 12px) !important;
+    z-index: 5 !important;
 }
 
 /* Thanh báo giá không đè lên banner */
@@ -15432,7 +15467,7 @@ html body main.basc-home-v2 .basc-quick-quote-wrap {
     margin-top: 18px !important;
 }
 
-/* Mobile: ảnh full ngang, nút CTA xuống dưới ảnh */
+/* Mobile (<= 768px): ảnh full ngang, nút CTA xuống dưới ảnh căn chỉnh gọn gàng */
 @media (max-width: 768px) {
     html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-container {
         aspect-ratio: auto !important;
@@ -15455,14 +15490,37 @@ html body main.basc-home-v2 .basc-quick-quote-wrap {
         height: auto !important;
         aspect-ratio: 1920 / 680;
     }
-    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap {
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-content-wrap.basc-container {
         position: relative !important;
         bottom: auto !important;
-        padding: 12px 16px 6px !important;
+        padding: 12px 16px 14px !important;
         background: #FAF8F7;
+        display: flex !important;
+        align-items: center !important;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-cta-row {
+        justify-content: center !important;
+        gap: 10px !important;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-cta-row .btn-basc {
+        padding: 10px 18px !important;
+        font-size: 0.88rem !important;
     }
     html body main.basc-home-v2 section.basc-hero-image-slider .basc-slider-dots {
         bottom: auto !important;
-        top: calc((100vw * 680 / 1920) - 22px) !important;
+        top: calc((100vw * 680 / 1920) - 20px) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide-cta-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+    html body main.basc-home-v2 section.basc-hero-image-slider .basc-slide.has-pure-image .basc-slide-cta-row .btn-basc {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
     }
 }

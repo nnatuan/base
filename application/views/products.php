@@ -213,7 +213,8 @@ if ($event_mode !== 'all') {
                 <!-- Filter ngang theo Brand đối tác -->
                 <div class="basc-plp-brand-chips" role="navigation" aria-label="Lọc nhanh theo thương hiệu">
                     <a href="<?php echo htmlspecialchars($build_filter_url(['brand' => ''])); ?>"
-                       class="basc-plp-brand-chip is-all <?php echo ($active_brand === '') ? 'is-active' : ''; ?>">
+                       class="basc-plp-brand-chip is-all <?php echo ($active_brand === '') ? 'is-active' : ''; ?>"
+                       data-track="cta_plp_brand_chip">
                         Tất cả &middot; <?php echo $brand_all_count; ?>
                     </a>
                     <?php foreach ($all_brands as $br):
@@ -224,7 +225,8 @@ if ($event_mode !== 'all') {
                         $chip_url = $build_filter_url(['brand' => $is_on ? '' : $br_slug]);
                     ?>
                         <a href="<?php echo htmlspecialchars($chip_url); ?>"
-                           class="basc-plp-brand-chip <?php echo $is_on ? 'is-active' : ''; ?>">
+                           class="basc-plp-brand-chip <?php echo $is_on ? 'is-active' : ''; ?>"
+                           data-track="cta_plp_brand_chip">
                             <?php if ($is_on): ?><i class="fa-solid fa-check"></i><?php endif; ?>
                             <?php echo htmlspecialchars($br_name); ?> &middot; <?php echo $br_cnt; ?>
                         </a>
@@ -263,7 +265,7 @@ if ($event_mode !== 'all') {
                                     $c_url  = $build_filter_url(['cat' => $c_on ? '' : $c_slug]);
                                 ?>
                                     <li>
-                                        <a href="<?php echo htmlspecialchars($c_url); ?>" class="basc-plp-check-item <?php echo $c_on ? 'is-checked' : ''; ?>">
+                                        <a href="<?php echo htmlspecialchars($c_url); ?>" class="basc-plp-check-item <?php echo $c_on ? 'is-checked' : ''; ?>" data-track="cta_plp_filter" data-track-label="Danh mục: <?php echo htmlspecialchars($cat['ccat_products']); ?>">
                                             <span class="basc-plp-chkbox"><i class="fa-solid fa-check"></i></span>
                                             <span class="basc-plp-chklabel"><?php echo htmlspecialchars($cat['ccat_products']); ?></span>
                                             <span class="basc-plp-chkcnt"><?php echo $c_cnt; ?></span>
@@ -287,7 +289,7 @@ if ($event_mode !== 'all') {
                                     $b_url  = $build_filter_url(['brand' => $b_on ? '' : $b_slug]);
                                 ?>
                                     <li>
-                                        <a href="<?php echo htmlspecialchars($b_url); ?>" class="basc-plp-check-item <?php echo $b_on ? 'is-checked' : ''; ?>">
+                                        <a href="<?php echo htmlspecialchars($b_url); ?>" class="basc-plp-check-item <?php echo $b_on ? 'is-checked' : ''; ?>" data-track="cta_plp_filter" data-track-label="Thương hiệu: <?php echo htmlspecialchars($br['cbrand_products']); ?>">
                                             <span class="basc-plp-chkbox"><i class="fa-solid fa-check"></i></span>
                                             <span class="basc-plp-chklabel"><?php echo htmlspecialchars($br['cbrand_products']); ?></span>
                                             <span class="basc-plp-chkcnt"><?php echo $b_cnt; ?></span>
@@ -310,7 +312,7 @@ if ($event_mode !== 'all') {
                                     $a_url  = $build_filter_url(['area' => $a_on ? '' : $a_slug]);
                                 ?>
                                     <li>
-                                        <a href="<?php echo htmlspecialchars($a_url); ?>" class="basc-plp-check-item <?php echo $a_on ? 'is-checked' : ''; ?>">
+                                        <a href="<?php echo htmlspecialchars($a_url); ?>" class="basc-plp-check-item <?php echo $a_on ? 'is-checked' : ''; ?>" data-track="cta_plp_filter" data-track-label="Khu vực: <?php echo htmlspecialchars($ar['cname']); ?>">
                                             <span class="basc-plp-chkbox"><i class="fa-solid fa-check"></i></span>
                                             <span class="basc-plp-chklabel"><?php echo htmlspecialchars($ar['cname']); ?></span>
                                             <span class="basc-plp-chkcnt"><?php echo $a_cnt; ?></span>
@@ -453,7 +455,7 @@ if ($event_mode !== 'all') {
                                                 data-icon="fa-box-open">
                                             Thêm vào giỏ
                                         </button>
-                                        <a href="<?php echo base_url('lien-he'); ?>" class="basc-plp-btn-quote">
+                                        <a href="<?php echo base_url('lien-he'); ?>" class="basc-plp-btn-quote" data-track="cta_product_quote">
                                             Báo giá thi công
                                         </a>
                                     </div>
@@ -590,7 +592,7 @@ if ($event_mode !== 'all') {
                     <p><?php echo htmlspecialchars($cfg('prod_list_cta_desc', 'Khảo sát tận nơi, báo giá rõ ràng theo m², nghiệm thu bằng thử nước.')); ?></p>
                 </div>
                 <div class="basc-plp-cta-btns">
-                    <a href="<?php echo base_url('lien-he'); ?>" class="btn-basc btn-basc-cta">
+                    <a href="<?php echo base_url('lien-he'); ?>" class="btn-basc btn-basc-cta" data-track="cta_plp_banner">
                         <i class="fa-solid fa-calendar-check"></i> Đặt Lịch Khảo Sát
                     </a>
                     <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="btn-basc btn-basc-outline-white">

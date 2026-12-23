@@ -242,7 +242,7 @@ $render_other_svcs   = !empty($other_services) ? array_slice($other_services, 0,
                     </div>
 
                     <div class="basc-svcd-hero-btns">
-                        <a href="#svcd-quote-cta" class="btn-basc btn-basc-cta">
+                        <a href="#svcd-quote-cta" class="btn-basc btn-basc-cta" data-track="cta_service_quote">
                             <i class="fa-solid fa-calendar-check"></i> Nhận báo giá miễn phí
                         </a>
                         <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="basc-svcd-btn-call">
@@ -402,7 +402,7 @@ $render_other_svcs   = !empty($other_services) ? array_slice($other_services, 0,
                         <h2 class="basc-title-v2">6 yếu tố ảnh hưởng đến chi phí chà ron</h2>
                         <p class="basc-sub-v2">Báo giá trọn gói minh bạch ngay sau khi khảo sát thực tế công trình, cam kết không phát sinh.</p>
                     </div>
-                    <a href="#svcd-quote-cta" class="btn-basc btn-basc-cta">Nhận báo giá miễn phí</a>
+                    <a href="#svcd-quote-cta" class="btn-basc btn-basc-cta" data-track="cta_service_quote">Nhận báo giá miễn phí</a>
                 </div>
 
                 <div class="basc-cost-grid">
@@ -468,13 +468,13 @@ $render_other_svcs   = !empty($other_services) ? array_slice($other_services, 0,
                         <span class="basc-tiktok-badge"><i class="fa-brands fa-tiktok"></i> TikTok</span>
                         <?php if ($tk_info['url'] !== ''): ?>
                             <a href="<?php echo htmlspecialchars($tk_info['url']); ?>" target="_blank" rel="noopener"
-                               class="basc-tiktok-ext-link" title="Mở trên TikTok" onclick="event.stopPropagation();">
+                               class="basc-tiktok-ext-link" title="Mở trên TikTok" onclick="event.stopPropagation();" data-track="cta_tiktok_ext_link">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         <?php endif; ?>
                     </div>
 
-                    <button type="button" class="basc-tiktok-play-btn" aria-label="Phát video <?php echo htmlspecialchars($u_title); ?>">
+                    <button type="button" class="basc-tiktok-play-btn" aria-label="Phát video <?php echo htmlspecialchars($u_title); ?>" data-track="cta_tiktok_video">
                         <i class="fa-solid fa-play"></i>
                     </button>
 
@@ -607,7 +607,7 @@ $render_other_svcs   = !empty($other_services) ? array_slice($other_services, 0,
                         : '';
                     $os_tag = !empty($os['cauthor']) && stripos($os['cauthor'], 'đội thợ') === false ? $os['cauthor'] : 'Dịch vụ BASE';
                 ?>
-                <a href="<?php echo $os_url; ?>" class="basc-svcd-other-card">
+                <a href="<?php echo $os_url; ?>" class="basc-svcd-other-card" data-track="cta_other_service">
                     <div class="basc-svcd-other-thumb">
                         <?php if ($os_img !== ''): ?>
                             <img src="<?php echo $os_img; ?>" alt="<?php echo htmlspecialchars($os['ctitle']); ?>" loading="lazy">

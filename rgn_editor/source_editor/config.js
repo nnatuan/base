@@ -39,3 +39,28 @@ CKEDITOR.editorConfig = function( config ) {
 	];
 	
 };
+
+// cập nhật xóa sinh script tự động <script data-ts="1785122703656" src="https://cdn.flmngr.com/widgets.js?apiKey=FLMNFLMN"></script> lưu vào csdl và bị hiển thị ngoài frontend 
+CKEDITOR.on('instanceReady', function(ev) {
+	// Filter when loading content into editor
+	ev.editor.dataProcessor.dataFilter.addRules({
+		elements: {
+			script: function(element) {
+				if (element.attributes.src && (element.attributes.src.indexOf('flmngr.com') !== -1 || element.attributes.src.indexOf('n1ed.com') !== -1)) {
+					return false; // Remove the script tag
+				}
+			}
+		}
+	}, 999);
+
+	// Filter when retrieving content from editor
+	ev.editor.dataProcessor.htmlFilter.addRules({
+		elements: {
+			script: function(element) {
+				if (element.attributes.src && (element.attributes.src.indexOf('flmngr.com') !== -1 || element.attributes.src.indexOf('n1ed.com') !== -1)) {
+					return false; // Remove the script tag
+				}
+			}
+		}
+	}, 999);
+});

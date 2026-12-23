@@ -45,9 +45,9 @@ $fallback_banners = [
         'title'       => 'ĐƯỜNG RON <span>SÁNG BÓNG</span> BỀN ĐẸP – CHỐNG THẤM',
         'desc'        => 'Chai đôi A+B tỷ lệ chuẩn, bề mặt bóng mịn như men sứ, không đen ron. Dùng cho nhà tắm, bếp, sân thượng và hồ bơi.',
         'btn1_text'   => '<i class="fa-solid fa-bag-shopping"></i> Mua Keo Ngay',
-        'btn1_link'   => '#san-pham',
+        'btn1_link'   => base_url('san-pham'),
         'btn2_text'   => '<i class="fa-solid fa-calendar-check"></i> Đặt Lịch Khảo Sát',
-        'btn2_link'   => '#bao-gia',
+        'btn2_link'   => '#final-cta',
         'bg_style'    => 'background: radial-gradient(circle at 75% 45%, #8C0501 0%, #4A0200 48%, #180909 100%);',
     ],
     [
@@ -60,7 +60,7 @@ $fallback_banners = [
         'btn1_text'   => '<i class="fa-solid fa-helmet-safety"></i> Xem Dịch Vụ',
         'btn1_link'   => '#services',
         'btn2_text'   => '<i class="fa-solid fa-file-invoice"></i> Nhận Báo Giá',
-        'btn2_link'   => '#bao-gia',
+        'btn2_link'   => '#final-cta',
         'bg_style'    => 'background: radial-gradient(circle at 30% 50%, #15803D 0%, #064E3B 45%, #0F172A 100%);',
     ],
     [
@@ -73,7 +73,7 @@ $fallback_banners = [
         'btn1_text'   => '<i class="fa-solid fa-toolbox"></i> Khám Phá Sản Phẩm',
         'btn1_link'   => base_url('san-pham'),
         'btn2_text'   => '<i class="fa-solid fa-file-invoice-dollar"></i> Báo Giá Sỉ',
-        'btn2_link'   => '#bao-gia',
+        'btn2_link'   => '#final-cta',
         'bg_style'    => 'background: radial-gradient(circle at 65% 50%, #9A3412 0%, #680300 48%, #180909 100%);',
     ],
 ];
@@ -95,6 +95,15 @@ $resolve_banner_img = function($filename) {
     return '';
 };
 
+$resolve_cta_url = function($raw_url, $default_url = '#san-pham') {
+    $u = trim((string)$raw_url);
+    if ($u === '') return $default_url;
+    if (strpos($u, 'http://') === 0 || strpos($u, 'https://') === 0 || strpos($u, '#') === 0 || strpos($u, 'tel:') === 0 || strpos($u, 'mailto:') === 0) {
+        return $u;
+    }
+    return base_url(ltrim($u, '/'));
+};
+
 $render_banners = [];
 if (!empty($banners)) {
     $default_gradients = [
@@ -106,11 +115,39 @@ if (!empty($banners)) {
         $img_desktop = $resolve_banner_img(!empty($b['cimage']) ? $b['cimage'] : '');
         $img_mobile  = $resolve_banner_img(!empty($b['cimage_mobile']) ? $b['cimage_mobile'] : '');
 
-        $link_btn1 = '#san-pham';
         $text_btn1 = '<i class="fa-solid fa-bag-shopping"></i> Mua Keo Ngay';
-        if (!empty($b['ctag'])) {
-            $link_btn1 = (strpos($b['ctag'], 'http') === 0 || strpos($b['ctag'], '#') === 0) ? $b['ctag'] : base_url($b['ctag']);
-            if (strpos($b['ctag'], 'dich-vu') !== false) {
+        $link_btn1 = base_url('san-pham');
+        $text_btn2 = '<i class="fa-solid fa-calendar-check"></i> Đặt Lịch Khảo Sát';
+        $link_btn2 = '#final-cta';
+
+        $ctag_raw = trim((string)(isset($b['ctag']) ? $b['ctag'] : ''));
+        $ctag_json = ($ctag_raw !== '') ? @json_decode($ctag_raw, true) : null;
+
+        if (is_array($ctag_json)) {
+            $b1_t = isset($ctag_json['btn1_text']) ? trim((string)$ctag_json['btn1_text']) : '';
+            $b1_l = isset($ctag_json['btn1_link']) ? trim((string)$ctag_json['btn1_link']) : '';
+            $b2_t = isset($ctag_json['btn2_text']) ? trim((string)$ctag_json['btn2_text']) : '';
+            $b2_l = isset($ctag_json['btn2_link']) ? trim((string)$ctag_json['btn2_link']) : '';
+
+            if ($b1_t === '' && $b1_l === '') {
+                $text_btn1 = '';
+                $link_btn1 = '';
+            } else {
+                $icon1 = (strpos($b1_l, 'dich-vu') !== false) ? '<i class="fa-solid fa-helmet-safety"></i> ' : '<i class="fa-solid fa-bag-shopping"></i> ';
+                $text_btn1 = $icon1 . htmlspecialchars($b1_t !== '' ? $b1_t : 'Mua Keo Ngay');
+                $link_btn1 = $resolve_cta_url($b1_l, base_url('san-pham'));
+            }
+
+            if ($b2_t === '' && $b2_l === '') {
+                $text_btn2 = '';
+                $link_btn2 = '';
+            } else {
+                $text_btn2 = '<i class="fa-solid fa-calendar-check"></i> ' . htmlspecialchars($b2_t !== '' ? $b2_t : 'Đặt Lịch Khảo Sát');
+                $link_btn2 = $resolve_cta_url($b2_l, '#final-cta');
+            }
+        } elseif ($ctag_raw !== '') {
+            $link_btn1 = $resolve_cta_url($ctag_raw, base_url('san-pham'));
+            if (strpos($ctag_raw, 'dich-vu') !== false) {
                 $text_btn1 = '<i class="fa-solid fa-helmet-safety"></i> Xem Dịch Vụ';
             }
         }
@@ -124,8 +161,8 @@ if (!empty($banners)) {
             'desc'        => !empty($b['cnote']) ? $b['cnote'] : '',
             'btn1_text'   => $text_btn1,
             'btn1_link'   => $link_btn1,
-            'btn2_text'   => '<i class="fa-solid fa-calendar-check"></i> Đặt Lịch Khảo Sát',
-            'btn2_link'   => '#bao-gia',
+            'btn2_text'   => $text_btn2,
+            'btn2_link'   => $link_btn2,
             'bg_style'    => $default_gradients[$idx % 3],
         ];
     }
@@ -578,14 +615,20 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
                             <?php endif; ?>
 
                             <!-- 2 nút CTA nổi luôn giữ trên ảnh banner -->
+                            <?php if (!empty($slide['btn1_text']) || !empty($slide['btn2_text'])): ?>
                             <div class="basc-slide-cta-row">
-                                <a href="<?php echo $slide['btn1_link']; ?>" class="btn-basc btn-basc-cta">
+                                <?php if (!empty($slide['btn1_text'])): ?>
+                                <a href="<?php echo htmlspecialchars($slide['btn1_link']); ?>" class="btn-basc btn-basc-cta" data-track="cta_hero_primary">
                                     <?php echo $slide['btn1_text']; ?>
                                 </a>
-                                <a href="<?php echo $slide['btn2_link']; ?>" class="btn-basc btn-basc-outline-white">
+                                <?php endif; ?>
+                                <?php if (!empty($slide['btn2_text'])): ?>
+                                <a href="<?php echo htmlspecialchars($slide['btn2_link']); ?>" class="btn-basc btn-basc-outline-white" data-track="cta_hero_secondary">
                                     <?php echo $slide['btn2_text']; ?>
                                 </a>
+                                <?php endif; ?>
                             </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -695,6 +738,7 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
                         ?>
                         <a href="<?php echo $b_href; ?>"
                            class="basc-brand-tile"
+                           data-track="cta_brand_tile"
                            <?php echo ($loop > 0) ? 'tabindex="-1" aria-hidden="true"' : ''; ?>
                            title="Xem sản phẩm hãng <?php echo htmlspecialchars($b_name); ?>">
                             <?php if ($b_logo !== ''): ?>
@@ -728,7 +772,8 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
             <div class="basc-brand-tabs-row">
                 <div class="basc-brand-tabs" role="tablist" aria-label="Lọc sản phẩm theo hãng keo">
                     <button type="button" class="basc-brand-tab is-active" role="tab" aria-selected="true"
-                            data-brand="all" data-brand-name="" data-brand-href="<?php echo base_url('san-pham'); ?>">
+                            data-brand="all" data-brand-name="" data-brand-href="<?php echo base_url('san-pham'); ?>"
+                            data-track="cta_product_brand_filter">
                         Tất cả
                     </button>
                     <?php foreach ($render_brands as $br):
@@ -740,7 +785,8 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
                             data-brand="<?php echo htmlspecialchars(strtolower($b_slug)); ?>"
                             data-brand-id="<?php echo $b_id; ?>"
                             data-brand-name="<?php echo htmlspecialchars($b_name); ?>"
-                            data-brand-href="<?php echo base_url('san-pham/thuong-hieu/' . $b_slug); ?>">
+                            data-brand-href="<?php echo base_url('san-pham/thuong-hieu/' . $b_slug); ?>"
+                            data-track="cta_product_brand_filter">
                         <?php echo htmlspecialchars($b_name); ?>
                     </button>
                     <?php endforeach; ?>
@@ -905,7 +951,7 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
                         $srv_img = base_url('upload/image_article/' . $srv['cimage_thumb']);
                     }
                 ?>
-                <a href="<?php echo $srv_url; ?>" class="basc-srv-thumb-card">
+                <a href="<?php echo $srv_url; ?>" class="basc-srv-thumb-card" data-track="cta_service_detail">
                     <div class="basc-srv-thumb-media">
                         <?php if ($srv_img !== ''): ?>
                             <img src="<?php echo $srv_img; ?>" alt="<?php echo htmlspecialchars($srv['ctitle']); ?>" loading="lazy">
@@ -933,7 +979,7 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
                     <span><?php echo htmlspecialchars($cfg('home_srv_banner_desc', 'Vật tư chính hãng, đội thợ nhà BASE, không phát sinh sau khi chốt giá. Miễn phí khảo sát tại TP.HCM & các tỉnh lân cận.')); ?></span>
                 </div>
                 <div class="basc-srv-cta-btns">
-                    <a href="#bao-gia" class="btn-basc btn-basc-cta">
+                    <a href="#bao-gia" class="btn-basc btn-basc-cta" data-track="cta_service_banner">
                         <i class="fa-solid fa-calendar-check"></i> Đặt lịch khảo sát miễn phí
                     </a>
                     <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="btn-basc btn-basc-outline-white">
@@ -956,7 +1002,7 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
                     <p class="basc-sub-v2"><?php echo htmlspecialchars($cfg('home_sec_ugc_desc', 'Video thi công thật từ kênh TikTok của BASE.')); ?></p>
                 </div>
                 <?php $tiktok_channel_url = ($cfg_tiktok !== '' && $cfg_tiktok !== '#') ? $cfg_tiktok : 'https://www.tiktok.com/'; ?>
-                <a href="<?php echo htmlspecialchars($tiktok_channel_url); ?>" target="_blank" rel="noopener" class="basc-tiktok-channel-btn">
+                <a href="<?php echo htmlspecialchars($tiktok_channel_url); ?>" target="_blank" rel="noopener" class="basc-tiktok-channel-btn" data-track="cta_tiktok_channel">
                     <i class="fa-brands fa-tiktok"></i> Xem thêm trên TikTok
                 </a>
             </div>
@@ -1002,7 +1048,7 @@ $render_home_news = !empty($home_news) ? $home_news : $fallback_home_news;
                         <?php endif; ?>
                     </div>
 
-                    <button type="button" class="basc-tiktok-play-btn" aria-label="Phát video <?php echo htmlspecialchars($u_title); ?>">
+                    <button type="button" class="basc-tiktok-play-btn" aria-label="Phát video <?php echo htmlspecialchars($u_title); ?>" data-track="cta_tiktok_video">
                         <i class="fa-solid fa-play"></i>
                     </button>
 

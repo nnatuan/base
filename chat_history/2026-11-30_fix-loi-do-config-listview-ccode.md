@@ -366,3 +366,33 @@
 
 ### Trạng thái / Lưu ý
 - Đã hoàn tất, chỉ cần upload `css/style.css`. Nên upload lại ảnh banner gốc đúng kích thước 1920px chiều ngang để sắc nét nhất.
+
+
+## [2026-12-17] Tạo `robots.txt` tạm chặn bot khi deploy live & cấu hình 301 redirect `basegroup.vn` -> `www.basegroup.vn`
+
+### Yêu cầu
+- Tạo file `robots.txt` chặn tạm toàn bộ bot (`User-agent: *` / `Disallow: /`) trong lúc khách hoàn thiện nội dung trên domain live.
+- Kiểm tra và cấu hình auto 301 redirect từ `https://basegroup.vn` về `https://www.basegroup.vn`.
+
+### Giải pháp & Thay đổi
+- `robots.txt`: Tạo file mới tại gốc workspace với nội dung `User-agent: *` và `Disallow: /`.
+- `.htaccess`: Thêm rule 301 redirect cho `HTTP_HOST` `^basegroup\.vn$` về `https://www.basegroup.vn/$1` và ép HTTPS cho `www.basegroup.vn` (đặt trước rule rewrite `index.php`, không ảnh hưởng `localhost` hay domain demo).
+
+### Trạng thái / Lưu ý
+- Đã hoàn tất. Cần upload 2 file `robots.txt` và `.htaccess` lên thư mục gốc của domain live `basegroup.vn`.
+
+
+## [2026-12-23] Cấu hình URL & Text 2 nút CTA Hero Banner trong CMS + Fix alignment, responsive & zoom
+
+### Yêu cầu
+- Cho phép cấu hình URL (và chữ hiển thị) cho từng nút CTA trên Hero Banner trang chủ và chỉnh link mặc định về đúng trang đích (`/san-pham`, `/dich-vu`, `#bao-gia`).
+- Khắc phục lỗi 2 nút CTA trên Hero Banner bị lệch sát mép trái, không khớp alignment `.basc-container` toàn site, và bị lỗi bố cục khi zoom / responsive.
+
+### Giải pháp & Thay đổi
+- `admin/application/controllers/Do_banner_edit.php` + `admin/application/views/banner_images_view/tkb_banner_images.php`: Bổ sung 4 trường cấu hình (`Nút CTA 1: Chữ nút & URL`, `Nút CTA 2: Chữ nút & URL`), lưu JSON vào cột `ctag` có sẵn (tương thích ngược với dữ liệu cũ, không cần ALTER TABLE).
+- `application/views/home.php`: Parse JSON từ `ctag` để render đúng chữ & URL cho cả 2 nút CTA (hỗ trợ URL tương đối, `#anchor`, `https://...`, `tel:...`; ẩn nút nếu để trống cả chữ và URL); fix slide 1 mặc định về `/san-pham` thay vì `#san-pham`.
+- `css/style.css`: Khôi phục `.basc-slide-content-wrap.basc-container` đúng `max-width: 1220px; margin: 0 auto; padding: 0 20px` thẳng hàng trục toàn site; dùng `clamp()` cho `padding-bottom` và kích thước 2 nút CTA để co giãn tỷ lệ khi zoom (125%–175%) và responsive mượt trên tablet/mobile.
+- `chat_history/sql/2026-12-23_update_hero_banner_cta_urls.sql`: SQL đồng bộ sẵn CTA cho 3 slide hiện tại.
+
+### Trạng thái / Lưu ý
+- Đã hoàn tất. Upload 4 file (`Do_banner_edit.php`, `tkb_banner_images.php`, `home.php`, `css/style.css`) và chạy file SQL nếu muốn cập nhật sẵn 3 slide trong DB.

@@ -1,0 +1,72 @@
+##sitemap chung, chỉ cần set up đúng như các code dưới đây là ok. URL: https://www.basegroup.vn/sitemap.xml
+
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap>
+<loc>https://www.basegroup.vn/static-sitemap.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://www.basegroup.vn/san-pham-dich-vu-sitemap.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://www.basegroup.vn/tin-tuc-sitemap.xml</loc>
+</sitemap>
+</sitemapindex>
+
+
+
+
+##sitemap static, các URL em đã để sẵn, còn phần ngày tháng thì để auto update giúp em nhen
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url>
+<locl>https://www.basegroup.vn</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+<url>
+<locl>https://www.basegroup.vn/gioi-thieu</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+<url>
+<locl>https://www.basegroup.vn/san-pham</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+<url>
+<locl>https://www.basegroup.vn/dich-vu</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+<url>
+<locl>https://www.basegroup.vn/tin-tuc</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+<url>
+<locl>https://www.basegroup.vn/lien-he</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+</urlset>
+
+
+
+
+
+##sitemap sản phẩm, dịch vụ => có bao nhiêu URL gắn self-canonical thì auto catch add vào sitemap giúp em. ngày tháng cũng auto luôn ạ
+
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url>
+<locl>{url}</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+</urlset>
+
+
+
+
+##sitemap tin tức => apply tương tự với sitemap sản phẩm, dịch vụ
+
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url>
+<locl>{url}</loc>
+<lastmod>{auto update, date time follow iso format}</lastmod>
+</url>
+</urlset>

@@ -1,4 +1,14 @@
 RewriteEngine on
+
+# Auto 301 redirect basegroup.vn (HTTP/HTTPS) -> https://www.basegroup.vn
+RewriteCond %{HTTP_HOST} ^basegroup\.vn$ [NC]
+RewriteRule ^(.*)$ https://www.basegroup.vn/$1 [R=301,L]
+
+# Ep HTTPS cho www.basegroup.vn neu truy cap bang http://
+RewriteCond %{HTTP_HOST} ^www\.basegroup\.vn$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://www.basegroup.vn/$1 [R=301,L]
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 #RewriteRule ^(.*)$ index.php/$1 [L,QSA] 

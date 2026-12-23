@@ -57,7 +57,7 @@
                 <a href="tel:<?php echo $hotline_main; ?>" class="btn-cta-white">
                     <i class="fas fa-phone-alt"></i> Hotline: <?php echo $hotline_main; ?>
                 </a>
-                <a href="<?php echo base_url(); ?>san-pham" class="btn-cta-outline">
+                <a href="<?php echo base_url(); ?>san-pham" class="btn-cta-outline" data-track="cta_about_products">
                     <i class="fas fa-cubes"></i> <?php echo htmlspecialchars($about_cta_btn); ?>
                 </a>
             </div>

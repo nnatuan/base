@@ -189,7 +189,7 @@ $render_faqs = !empty($faqs) ? $faqs : $fallback_faqs;
                 </div>
 
                 <div class="basc-svc-hero-actions">
-                    <a href="#svc-quote-cta" class="btn-basc btn-basc-cta">
+                    <a href="#svc-quote-cta" class="btn-basc btn-basc-cta" data-track="cta_service_quote">
                         <i class="fa-solid fa-calendar-check"></i> Đặt Lịch Khảo Sát
                     </a>
                     <a href="tel:<?php echo htmlspecialchars($hotline_tel); ?>" class="btn-basc btn-basc-outline-white">
@@ -286,8 +286,8 @@ $render_faqs = !empty($faqs) ? $faqs : $fallback_faqs;
                         </div>
 
                         <div class="basc-svc-full-actions">
-                            <a href="<?php echo $s_url; ?>" class="basc-svc-btn-detail">Xem chi tiết</a>
-                            <a href="<?php echo $s_quote_url; ?>" class="basc-svc-btn-quote">Nhận báo giá</a>
+                            <a href="<?php echo $s_url; ?>" class="basc-svc-btn-detail" data-track="cta_service_detail">Xem chi tiết</a>
+                            <a href="<?php echo $s_quote_url; ?>" class="basc-svc-btn-quote" data-track="cta_service_quote">Nhận báo giá</a>
                         </div>
                     </div>
                 </article>
@@ -383,7 +383,7 @@ $render_faqs = !empty($faqs) ? $faqs : $fallback_faqs;
                         <h2 class="basc-title-v2">6 yếu tố ảnh hưởng đến chi phí chà ron</h2>
                         <p class="basc-sub-v2">Mỗi công trình có kích thước gạch, tình trạng ron cũ và loại keo khác nhau. Khảo sát tận nơi giúp báo giá trọn gói chính xác, cam kết không phát sinh.</p>
                     </div>
-                    <a href="#svc-quote-cta" class="btn-basc btn-basc-cta">
+                    <a href="#svc-quote-cta" class="btn-basc btn-basc-cta" data-track="cta_service_quote">
                         Nhận báo giá miễn phí
                     </a>
                 </div>
@@ -458,13 +458,13 @@ $render_faqs = !empty($faqs) ? $faqs : $fallback_faqs;
                         <span class="basc-tiktok-badge"><i class="fa-brands fa-tiktok"></i> TikTok</span>
                         <?php if ($tk_info['url'] !== ''): ?>
                             <a href="<?php echo htmlspecialchars($tk_info['url']); ?>" target="_blank" rel="noopener"
-                               class="basc-tiktok-ext-link" title="Mở trên TikTok" onclick="event.stopPropagation();">
+                               class="basc-tiktok-ext-link" title="Mở trên TikTok" onclick="event.stopPropagation();" data-track="cta_tiktok_ext_link">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         <?php endif; ?>
                     </div>
 
-                    <button type="button" class="basc-tiktok-play-btn" aria-label="Phát video <?php echo htmlspecialchars($u_title); ?>">
+                    <button type="button" class="basc-tiktok-play-btn" aria-label="Phát video <?php echo htmlspecialchars($u_title); ?>" data-track="cta_tiktok_video">
                         <i class="fa-solid fa-play"></i>
                     </button>
 

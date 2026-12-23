@@ -160,14 +160,14 @@ $ft_srvs   = ($ft_srvs_q && $ft_srvs_q->num_rows() > 0) ? $ft_srvs_q->result_arr
         <i class="fa-solid fa-chevron-up"></i>
     </button>
 
-    <a href="tel:<?php echo htmlspecialchars($sticky_hotline_tel); ?>" class="basc-sticky-item basc-sticky-call" aria-label="Gọi tư vấn <?php echo htmlspecialchars($sticky_hotline_display); ?>">
+    <a href="tel:<?php echo htmlspecialchars($sticky_hotline_tel); ?>" class="basc-sticky-item basc-sticky-call" aria-label="Gọi tư vấn <?php echo htmlspecialchars($sticky_hotline_display); ?>" data-track="cta_sticky_call">
         <span class="basc-sticky-label">Gọi tư vấn <?php echo htmlspecialchars($sticky_hotline_display); ?></span>
         <span class="basc-sticky-circle basc-sticky-circle-call">
             <i class="fa-solid fa-phone"></i>
         </span>
     </a>
 
-    <a href="<?php echo htmlspecialchars($sticky_zalo_url); ?>" target="_blank" rel="noopener" class="basc-sticky-item basc-sticky-zalo" aria-label="Tư vấn qua Zalo">
+    <a href="<?php echo htmlspecialchars($sticky_zalo_url); ?>" target="_blank" rel="noopener" class="basc-sticky-item basc-sticky-zalo" aria-label="Tư vấn qua Zalo" data-track="cta_sticky_zalo">
         <span class="basc-sticky-label">Tư vấn qua Zalo</span>
         <span class="basc-sticky-circle basc-sticky-circle-zalo">Zalo</span>
     </a>
@@ -377,6 +377,12 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(function (res) { return res.json(); })
             .then(function (data) {
                 if (data && data.status === 'success') {
+                    gtmEvent('generate_lead', {
+                        form_name: 'quick_quote_bar',
+                        lead_status: 'success',
+                        service: qqServiceInput ? qqServiceInput.value : '',
+                        page_path: window.location.pathname
+                    });
                     qqForm.style.display = 'none';
                     if (qqSuccess) qqSuccess.style.display = 'flex';
                     qqForm.reset();
@@ -453,6 +459,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function openCartModal() {
         renderCartModal();
+        var vc = getCart();
+        if (vc.length) {
+            var vcValue = vc.reduce(function (s, it) {
+                return s + (parseFloat(it.price) || 0) * (parseInt(it.qty, 10) || 1);
+            }, 0);
+            gtmEvent('view_cart', {
+                currency: 'VND',
+                value: vcValue,
+                items: vc.map(gtmEcItem)
+            });
+        }
         if (cartModal) {
             cartModal.classList.add('is-open');
             cartModal.setAttribute('aria-hidden', 'false');
@@ -514,6 +531,16 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         saveCart(cart);
+        gtmEvent('add_to_cart', {
+            currency: 'VND',
+            value: (price || 0) * (qty || 1),
+            items: [{
+                item_id: (id > 0) ? String(id) : name,
+                item_name: name,
+                price: price || 0,
+                quantity: qty
+            }]
+        });
         if (showNotification !== false) {
             showToast('Đã thêm ' + (qty > 1 ? qty + ' x ' : '') + '"' + name + '" vào giỏ hàng!');
         }
@@ -699,6 +726,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     return;
                 }
 
+                var checkoutValue = currentCart.reduce(function (s, it) {
+                    return s + (parseFloat(it.price) || 0) * (parseInt(it.qty, 10) || 1);
+                }, 0);
+                gtmEvent('begin_checkout', {
+                    currency: 'VND',
+                    value: checkoutValue,
+                    items: currentCart.map(gtmEcItem)
+                });
+
                 if (submitBtn) {
                     submitBtn.disabled = true;
                     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang tạo đơn hàng...';
@@ -714,6 +750,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(function (res) { return res.json(); })
                 .then(function (data) {
                     if (data.status === 'success') {
+                        gtmEvent('purchase', {
+                            transaction_id: data.order_code || '',
+                            value: checkoutValue,
+                            currency: 'VND',
+                            items: currentCart.map(gtmEcItem),
+                            customer_type: 'guest'
+                        });
                         // Xóa giỏ hàng khi đặt thành công
                         saveCart([]);
                         cartContent.innerHTML = 
@@ -1180,6 +1223,11 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 if (data && data.status === 'success') {
+                    gtmEvent('generate_lead', {
+                        form_name: 'schedule_booking',
+                        lead_status: 'success',
+                        page_path: window.location.pathname
+                    });
                     frm.reset();
                     showToast(data.message || 'Đã nhận yêu cầu! BASE sẽ liên hệ sớm nhất.');
                 } else {
@@ -1244,6 +1292,141 @@ document.addEventListener('DOMContentLoaded', function () {
                 pdpToggleBtn.innerHTML = collapsed
                     ? 'Xem thêm nội dung <i class="fa-solid fa-chevron-down"></i>'
                     : 'Thu gọn <i class="fa-solid fa-chevron-up"></i>';
+            });
+        }
+    }
+
+    // ==========================================
+    // 14. TRACKING: GTM / GA4 dataLayer (CTA + Ecommerce)
+    // ==========================================
+    window.dataLayer = window.dataLayer || [];
+    function gtmPush(payload) {
+        try { window.dataLayer.push(payload); } catch (e) {}
+    }
+    function gtmEvent(name, params) {
+        var payload = { event: name };
+        if (params) {
+            for (var k in params) {
+                if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
+            }
+        }
+        gtmPush(payload);
+    }
+    function gtmEcItem(it) {
+        var idNum = parseInt(it.id != null ? it.id : (it.item_id || 0), 10);
+        var qtyNum = parseInt(it.qty != null ? it.qty : (it.quantity || 1), 10);
+        return {
+            item_id: (idNum > 0) ? String(idNum) : (it.name || it.item_name || 'item'),
+            item_name: it.name || it.item_name || '',
+            price: parseFloat(it.price || 0) || 0,
+            quantity: (isNaN(qtyNum) || qtyNum < 1) ? 1 : qtyNum
+        };
+    }
+    window.BASE_TRACK = { push: gtmPush, event: gtmEvent };
+
+    // 14a. Theo dõi click toàn bộ CTA: tự nhận diện tel / zalo / mailto / nút mua / form / data-track
+    document.addEventListener('click', function (e) {
+        var el = (e.target && e.target.closest) ? e.target.closest('a,button,[data-track]') : null;
+        if (!el || el.id === 'basc-scroll-top') return;
+
+        var ctaType = el.getAttribute('data-track') || '';
+        var href = el.getAttribute('href') || '';
+        var cls = (typeof el.className === 'string') ? el.className : '';
+
+        if (!ctaType) {
+            if (el.classList.contains('js-quick-quote-trigger')) {
+                ctaType = 'product_quote_cta';
+            } else if (el.classList.contains('basc-pdp-btn-buy') || el.classList.contains('basc-pdp-final-btn-buy')) {
+                ctaType = 'buy_now';
+            } else if (el.classList.contains('basc-srv-thumb-card')) {
+                ctaType = 'service_detail_click';
+            } else if (el.classList.contains('basc-brand-tile')) {
+                ctaType = 'brand_tile_click';
+            } else if (el.classList.contains('basc-brand-tab')) {
+                ctaType = 'product_brand_filter';
+            } else if (el.classList.contains('js-tiktok-card')) {
+                ctaType = 'tiktok_video_play';
+            } else if (el.id === 'basc-cart-btn') {
+                ctaType = 'open_cart';
+            } else if (href.indexOf('tel:') === 0) {
+                ctaType = 'call_hotline';
+            } else if (href.indexOf('mailto:') === 0) {
+                ctaType = 'click_email';
+            } else if (href.toLowerCase().indexOf('zalo') !== -1 || cls.indexOf('zalo') !== -1) {
+                ctaType = (href.indexOf('sp.zalo.me') !== -1 || cls.indexOf('share') !== -1) ? 'share_zalo' : 'click_zalo';
+            }
+        }
+        if (!ctaType) return;
+
+        var sec = el.closest('section,header,footer,.basc-floating');
+        var ctaText = (el.getAttribute('data-track-label') || el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.textContent || '')
+            .replace(/\s+/g, ' ').trim().slice(0, 80);
+
+        gtmEvent('cta_click', {
+            cta_type: ctaType,
+            cta_text: ctaText,
+            cta_url: href,
+            page_path: window.location.pathname,
+            page_title: document.title,
+            section_id: sec ? (sec.id || '') : '',
+            section_class: sec ? String(sec.className || '').slice(0, 60) : ''
+        });
+    });
+
+    // 14b. Chọn sản phẩm (click vào card sản phẩm -> sang trang chi tiết)
+    document.addEventListener('click', function (e) {
+        var card = (e.target && e.target.closest) ? e.target.closest('.basc-pcard-v2, .basc-plp-card, .basc-product-card') : null;
+        if (!card) return;
+        var addBtn = card.querySelector('.js-add-cart');
+        if (!addBtn) return;
+        gtmEvent('select_item', {
+            item_list_id: 'products',
+            item_list_name: document.title,
+            items: [{
+                item_id: addBtn.getAttribute('data-id') || '',
+                item_name: addBtn.getAttribute('data-name') || '',
+                price: parseFloat(addBtn.getAttribute('data-price') || '0') || 0
+            }]
+        });
+    });
+
+    // 14c. Form lead không-AJAX (POST thường, ví dụ form Đặt lịch cuối trang chủ): bắn generate_lead khi submit
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (!f || !f.action) return;
+        var isAjaxLead = f.classList && (
+            f.classList.contains('js-ajax-schedule-form') ||
+            f.id === 'basc-quick-quote-form' ||
+            f.id === 'basc-contact-v2-form' ||
+            f.id === 'basc-cart-form'
+        );
+        if (isAjaxLead) return;
+        var act = f.action || '';
+        if (act.indexOf('schedule/book') !== -1 || act.indexOf('lien-he') !== -1) {
+            gtmEvent('generate_lead', {
+                form_name: f.id || String(f.className || 'lead_form'),
+                lead_status: 'submit',
+                page_path: window.location.pathname
+            });
+        }
+    });
+
+    // 14d. view_item_list: đẩy danh sách sản phẩm khi vào trang listing sản phẩm
+    var listItemBtns = document.querySelectorAll('#basc-home-products-grid .js-add-cart, .basc-plp-grid .js-add-cart');
+    if (listItemBtns.length) {
+        var listItems = [];
+        listItemBtns.forEach(function (b) {
+            listItems.push({
+                item_id: b.getAttribute('data-id') || '',
+                item_name: b.getAttribute('data-name') || '',
+                price: parseFloat(b.getAttribute('data-price') || '0') || 0
+            });
+        });
+        if (listItems.length) {
+            gtmEvent('view_item_list', {
+                item_list_id: 'products',
+                item_list_name: document.title,
+                items: listItems.slice(0, 50)
             });
         }
     }
